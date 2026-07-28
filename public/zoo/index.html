@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>snikfiZoo | Fiz Islami</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="description" content="See what Koko, Puddles, Pebbles & Ginger are up to."/>
+  <meta name="keywords" content="user interface design, user experience design, zoo, interface design, experience design, designer, UI design, UX design, snikfi, Fiz, Islami, Fiz Islami, snikfi design, design, portfolio, london, united kingdom"/>
+  <meta name="author" content="snikfi.com by Fiz Islami"/>
+
+  <meta property="og:title" content="snikfi | Zoo">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="See what Koko, Puddles, Pebbles & Ginger are up to.">
+  <meta property="og:site_name" content="snikfi | Fiz Islami">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:author" content="https://www.linkedin.com/in/fiz-i/">
+  <meta property="article:section" content="Home">
+  <meta property="og:url" content="https://www.snikfi.com/zoo">
+  <meta property="og:image" content="assets/snikfiZoo.png"/>
+
+  <script type="text/javascript" src="../js/jquery-3.1.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <meta http-equiv="refresh" content="60" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-icon.png" />
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-180930687-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'UA-180930687-1');
+  </script>
+
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org/",
+      "@type": "Article",
+      "url": "https://snikfi.com/zoo/",
+      "publisher": {
+          "@type": "Person",
+          "name": "snikfiZoo | Fiz Islami",
+          "logo": {
+              "@type": "ImageObject",
+              "url": "https://snikfi.com/zoo/assets/snikfiZoo.png"
+          }
+      },
+      "datePublished": "2024-09-14T15:30:00Z",
+      "dateModified": "2024-09-14T15:30:00Z",
+      "headline": "snikfiZoo | Fiz Islami",
+      "image": {
+          "@type": "ImageObject",
+          "url": "https://snikfi.com/zoo/assets/snikfiZoo.png",
+          "width": 1921,
+          "height": 1081
+      },
+      "author": {
+          "@type": "Person",
+          "name": "Fiz Islami"
+      },
+      "mainEntityOfPage": "https://snikfi.com/zoo/"
+  }
+  </script>
+
+  <style type="text/css">
+    html {
+      background-color: rgb(19, 19, 19);
+      color: #ffffff;
+      font-family: "Lexend", sans-serif;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .my-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 20px;
+      box-sizing: border-box;
+    }
+
+    .my-container a{
+      width: 100% !important;
+    }
+
+    .camera-feed {
+      position: relative;
+      width: 34%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .camera-feed:hover {
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    .cam-name {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: #000000;
+      color: white;
+      text-align: center;
+      padding: 5px 0;
+      font-size: 14px;
+      box-sizing: border-box;
+      text-transform: capitalize;
+    }
+
+    span{
+      margin: 0;
+      padding: 0;
+    }
+
+    .message h1{
+      text-align: center;
+      margin: 0;
+      margin-top: 30px;
+    }
+
+    .message #snikfi{
+      display: inline-block;
+      font-family: "Lexend", sans-serif;
+      font-weight: 400;
+    }
+
+    .message #zoo{
+      display: inline-block;
+      font-family: "Lexend", sans-serif;
+      font-weight: 900;
+    }
+
+    .enlarged {
+      width: 100vw !important;
+      height: 100vh !important;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .enlarged video {
+      width: 100%;
+      height: 100%;
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 1);
+      z-index: 999;
+    }
+
+    /* Media query for tablet view */
+    @media (min-width: 801px) and (max-width: 1024px) {
+      .container {
+        gap: 8px;
+      }
+
+      .camera-feed {
+        width: 40%;
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 800px) {
+      .container {
+        gap: 8px;
+      }
+
+      .camera-feed {
+        width: 45%;
+      }
+    }
+
+    /* Media query for phone view */
+    @media (max-width: 700px) {
+      .container {
+        gap: 8px;
+      }
+
+      .camera-feed {
+        width: 90%;
+      }
+
+      .camera-feed:hover {
+        opacity: 1;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div id="overlay"></div>
+
+  <div class="message">
+    <h1>
+      <div id="snikfi">
+        <a href="https://www.snikfi.com/">
+          snikfi
+        </a>
+      </span>
+      <div id="zoo">Zoo</span>
+    </h1>
+  </div>
+  
+  <div class="my-container">
+
+    
+    <div class="camera-feed">
+      <a href="koko/">
+        <div class="cam-name">Koko the Koala</div>
+        <video class="no-hover" id="koalaCam" autoplay loop muted width="100%" style="margin: auto" poster="assets/koko.png"></video>
+      </a>
+    </div>
+
+    <div class="camera-feed">
+      <a href="puddles/">
+        <div class="cam-name">Puddles the Platypus</div>
+        <video class="no-hover" id="platypusCam" autoplay loop muted width="100%" style="margin: auto" poster="assets/puddles.png"></video>
+      </a>
+    </div>
+
+    <div class="camera-feed">
+      <a href="pebbles/">
+        <div class="cam-name">Pebbles the Penguin</div>
+        <video class="no-hover" id="penguinCam" autoplay loop muted width="100%" style="margin: auto" poster="assets/pebbles.png"></video>
+      </a>
+    </div>
+
+    <div class="camera-feed">
+      <a href="ginger/">
+        <div class="cam-name">Ginger the Giraffe</div>
+        <video class="no-hover" id="giraffeCam" autoplay loop muted width="100%" style="margin: auto" poster="assets/ginger.png"></video>
+      </a>
+    </div>
+    
+  </div>
+
+  <script>
+
+    const cameraFeeds = document.querySelectorAll('.camera-feed');
+
+    cameraFeeds.forEach(feed => {
+      feed.addEventListener('mouseover', () => {
+        cameraFeeds.forEach(otherFeed => {
+          if (otherFeed !== feed) {
+            otherFeed.style.opacity = '0.3';
+          }
+        });
+      });
+
+      feed.addEventListener('mouseout', () => {
+        cameraFeeds.forEach(otherFeed => {
+          if (otherFeed !== feed) {
+            otherFeed.style.opacity = '1';
+          }
+        });
+      });
+    });
+
+    // const videos = document.querySelectorAll('.camera-feed video');
+    // const overlay = document.getElementById('overlay');
+
+    // videos.forEach(video => {
+    // video.addEventListener('click', () => {
+    //     if (video.classList.contains('enlarged')) {
+    //       video.classList.remove('enlarged');
+    //       overlay.style.display = 'none';
+    //     } else {
+    //       videos.forEach(v => {
+    //         v.classList.remove('enlarged');
+    //       });
+    //       video.classList.add('enlarged');
+    //       overlay.style.display = 'block';
+    //     }
+    //   });
+    // });
+
+    if (Hls.isSupported()) {
+      var video = document.getElementById('koalaCam');
+      var hls = new Hls();
+      hls.loadSource('https://zssd-koala.hls.camzonecdn.com/CamzoneStreams/zssd-koala/Playlist.m3u8');
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play();
+      });
+    }
+
+    if (Hls.isSupported()) {
+      var video = document.getElementById('platypusCam');
+      var hls = new Hls();
+      hls.loadSource('https://zssd-platypus.hls.camzonecdn.com/CamzoneStreams/zssd-platypus/Playlist.m3u8');
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play();
+      });
+    }
+
+    if (Hls.isSupported()) {
+      var video = document.getElementById('penguinCam');
+      var hls = new Hls();
+      hls.loadSource('https://zssd-penguin.hls.camzonecdn.com/CamzoneStreams/zssd-penguin/Playlist.m3u8');
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play();
+      });
+    }
+
+    if (Hls.isSupported()) {
+      var video = document.getElementById('giraffeCam');
+      var hls = new Hls();
+      hls.loadSource('https://zssd-kijami.hls.camzonecdn.com/CamzoneStreams/zssd-kijami/Playlist.m3u8');
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play();
+      });
+    }
+  </script>
+</body>
+
+</html>

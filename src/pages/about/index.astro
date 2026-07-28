@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Fiz Islami"
+  description="Learn more about Fiz Islami, multidisciplinary designer and entrepreneur with experience across fashion, music, VR, and software development."
+  currentPage="about"
+>
+  <div class="about container">
+
+    <!-- Page header with scramble -->
+    <div class="page-header">
+      <h1 class="page-title-placeholder" aria-hidden="true">About</h1>
+      <h1 class="page-title-scramble" id="page-title" aria-live="polite"></h1>
+    </div>
+
+    <!-- Bio -->
+    <div class="about-body reveal">
+
+      <p class="body-text body-text--lead">
+        Hi there, my name is Fiz.
+      </p>
+
+      <p class="body-text">
+        I'm a multidisciplinary designer and entrepreneur with experience across the fashion, music,
+        virtual reality, and software development industries. Currently, I work as a Senior UX/UI
+        Designer at <a href="https://www.mendix.com/" class="gradient-link" target="_blank" rel="noopener noreferrer">Siemens Digital Industries Software</a>,
+        where I focus on creating user-centric digital experiences. My role spans user research,
+        journey mapping, prototyping, and design implementation. I've worked on numerous customer
+        projects, crafting user personas, building user journeys, and designing both low- and
+        high-fidelity wireframes. I also implement high-fidelity designs and design systems using
+        low-code tools, CSS/SCSS for the web, and React Native styling for native applications.
+      </p>
+
+      <p class="body-text">
+        Prior to Siemens, I've had the privilege of working with innovative companies such as
+        <a href="https://www.cyberdog.net/" class="gradient-link" target="_blank" rel="noopener noreferrer">Cyberdog</a>,
+        a UK cult fashion label, and
+        <a href="https://www.linkedin.com/company/kitayah-music-ltd/" class="gradient-link" target="_blank" rel="noopener noreferrer">Kitayah Music</a>,
+        a production company that bridges connections across the music industry. At Cyberdog, I
+        contributed to the release of their
+        <a href="http://virtual.cyberdog.net/" class="gradient-link" target="_blank" rel="noopener noreferrer">Virtual Shopping experience</a>,
+        a VR replica of the iconic flagship Mothership store in Camden Market.
+      </p>
+
+      <p class="body-text">
+        Academically, I hold a
+        <a href="https://www.arts.ac.uk/subjects/animation-interactive-film-and-sound/undergraduate/ba-hons-user-experience-design-lcc" class="gradient-link" target="_blank" rel="noopener noreferrer">BA (Hons) in Information &amp; Interface Design</a>
+        from the University of the Arts London and an
+        <a href="https://www.gold.ac.uk/pg/msc-user-experience-engineering/" class="gradient-link" target="_blank" rel="noopener noreferrer">MSc in User Experience Engineering</a>
+        from Goldsmiths, University of London. My research has focused on services that support
+        neurodivergent users in navigating the digital world. My Master's thesis,
+        <a href="/goldsmiths/thesis/" class="gradient-link">Abstraction against Comprehension</a>,
+        explored how visual abstraction in interface design affects neurodivergent users.
+      </p>
+
+      <p class="body-text">
+        I'm driven by a desire to address accessibility challenges and deliver thoughtful, inclusive
+        design solutions. This motivation is reflected in my latest entrepreneurial project,
+        <a href="/arti/" class="gradient-link">Arti</a>,
+        an AI-powered communication tool that enhances sentence structure for non-verbal individuals,
+        and the next major venture I'm building.
+      </p>
+
+      <p class="body-text">
+        ❤️ Some things I love: working with data 📊 and coding interactive webpages 👨🏻‍💻
+      </p>
+
+      <p class="body-text">
+        If you'd like to start a conversation, feel free to reach out via my
+        <a href="/contact/" class="gradient-link">social channels</a>.
+      </p>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.about {
+  padding-top: calc(var(--nav-height) + var(--space-16));
+  padding-bottom: var(--space-32);
+}
+
+.page-header {
+  margin-bottom: var(--space-12);
+}
+
+/* Hidden placeholder keeps layout stable before scramble runs */
+.page-title-placeholder {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-title-scramble {
+  font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  min-height: 1.2em;
+}
+
+.about-body {
+  max-width: 740px;
+}
+
+.body-text {
+  font-size: var(--text-base);
+  font-weight: var(--weight-light);
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.body-text--lead {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-light);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+</style>
+
+<script>
+  import { TextScramble } from '../../scripts/text-scramble';
+
+  type PageScrambleState = {
+    timerId?: number;
+    runId: number;
+  };
+
+  declare global {
+    interface Window {
+      __aboutTitleScrambleState?: PageScrambleState;
+    }
+  }
+
+  function initPage() {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (path !== '/about') return;
+
+    const el = document.getElementById('page-title');
+    if (!el) return;
+
+    const fx = new TextScramble(el as HTMLElement);
+    const phrases = ['About', 'Fiz Islami', 'snikfi', 'Fiz', 'Nik', ':)'];
+
+    const state = window.__aboutTitleScrambleState ?? { runId: 0 };
+    if (state.timerId) {
+      window.clearTimeout(state.timerId);
+    }
+    state.runId += 1;
+    window.__aboutTitleScrambleState = state;
+
+    const thisRun = state.runId;
+    let counter = 0;
+
+    const next = () => {
+      if (window.__aboutTitleScrambleState?.runId !== thisRun) return;
+
+      fx.setText(phrases[counter]).then(() => {
+        if (window.__aboutTitleScrambleState?.runId !== thisRun) return;
+
+        state.timerId = window.setTimeout(next, 1000);
+      });
+      counter = (counter + 1) % phrases.length;
+    };
+
+    next();
+  }
+
+  document.addEventListener('astro:page-load', initPage);
+</script>

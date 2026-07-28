@@ -1,0 +1,77 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+---
+
+<ProjectLayout
+  title="IoT Surveillance Tool | Fiz Islami"
+  description="An IoT surveillance tool allowing users to monitor their smart devices — with AR data visualisation."
+  projectTitle="IoT Surveillance Tool"
+  ogImage="IoT-surveillance-interface.png"
+>
+
+  <div class="project-actions">
+    <a href="https://snikfi.wixsite.com/mysite/blog/categories/iot-surveillance" class="btn" target="_blank" rel="noopener noreferrer">Read Blog Posts</a>
+    <a href="https://amazing-golick-8943f4.netlify.app/" class="btn" target="_blank" rel="noopener noreferrer">Mobile Website Prototype</a>
+  </div>
+
+  <h2 class="section-title">As smart homes gain popularity, privacy issues surrounding them do too, but often go unnoticed by the general consumer. Expose these issues in an engaging way.</h2>
+
+  <img src="/iot-surveillance/iot-surveillance-interface.png" alt="IoT Surveillance Interface" class="project-img" />
+
+  <p class="prose">
+    For this project, I've explored the surveillance of the smart home. How are IoT devices, such as smart speakers, TVs, lighting systems and cameras, behaving in our network environments? We connect these systems to our networks without second-guessing their security. Whilst devices sit on our countertops, on 'stand-by', what are they actually doing? Are they communicating? I have developed an IoT surveillance tool allowing users to monitor their smart devices.
+  </p>
+  <p class="prose">
+    During my research, I discovered a huge market for services allowing users to monitor their IoT devices. I explored some of these existing services and decided to develop my tool, which introduces features lacking in existing systems. One of these features includes an in-depth breakdown of connections and the ratio of secured and unsecured data.
+  </p>
+
+  <h3 class="section-subtitle">Interactive Prototype</h3>
+  <div class="video-wrap">
+    <video src="/iot-surveillance/iot-ar-demo-full.mp4" controls title="IoT AR Demo Full">
+      Your browser does not support the video element.
+    </video>
+  </div>
+  <p class="prose">
+    I have developed a working prototype using HTML, CSS &amp; JavaScript. First, the user is presented with a landing page where they are onboarded on how to use the tool. I have developed iconography and animations which demonstrate the capabilities of the tool.
+  </p>
+
+  <h3 class="section-subtitle">Iconography &amp; Animations</h3>
+  <div class="img-grid-3">
+    <img src="/iot-surveillance/iot-surveillance-animation-1.gif" alt="IoT Surveillance Animation 1" />
+    <img src="/iot-surveillance/iot-surveillance-animation-2.gif" alt="IoT Surveillance Animation 2" />
+    <img src="/iot-surveillance/iot-surveillance-animation-3.gif" alt="IoT Surveillance Animation 3" />
+    <img src="/iot-surveillance/iot-surveillance-animation-4.gif" alt="IoT Surveillance Animation 4" />
+    <img src="/iot-surveillance/iot-surveillance-animation-5.gif" alt="IoT Surveillance Animation 5" />
+  </div>
+
+  <h3 class="section-subtitle">Data visualisations through Augmented Reality</h3>
+  <div class="video-wrap">
+    <video src="/iot-surveillance/iot-ar-demo.mp4" controls title="IoT AR Demo">
+      Your browser does not support the video element.
+    </video>
+  </div>
+  <p class="prose">
+    The tool uses Augmented Reality to visualise data, a unique approach for an IoT surveillance tool which no existing systems utilise. I went with an AR approach because I felt it would be interesting to see something initially intangible through augmented elements on your screen, making them tangible digitally.
+  </p>
+  <p class="prose">
+    I used a-frame.js to code the AR elements. The tool shows the total data transmitted from the device to servers worldwide. Whether this data was unsecured, HTTP, or secured HTTPS traffic packets. I play with shapes, colour and size to represent the different elements. Cubes flying into the device represent traffic packets entering the device. Red cubes represent data going in, and blue data going out. A green sphere around the device illustrates a forcefield, meaning your data is secured and protected.
+  </p>
+
+  <h3 class="section-subtitle">Style Guide</h3>
+  <img src="/iot-surveillance/iot-style-guide.png" alt="IoT Interface Style Guide" class="project-img" />
+
+  <h3 class="section-subtitle">Wireframes</h3>
+  <img src="/iot-surveillance/iot-surveillance-wireframe.png" alt="IoT Surveillance Interface Wireframe" class="project-img" />
+
+  <h3 class="section-subtitle">Developing the Idea</h3>
+  <p class="prose">
+    The tool could be developed further. For example, users could point their phone to a smart device in their home, and by utilising AR capabilities, the tool could present the data elements in the user's physical environment, as the images below visualise.
+  </p>
+  <div class="img-grid-2">
+    <img src="/iot-surveillance/iot-surveillance-tool-ar-example-1.jpg" alt="IoT Surveillance AR example 1" />
+    <img src="/iot-surveillance/iot-surveillance-tool-ar-example-2.jpg" alt="IoT Surveillance AR example 2" />
+    <img src="/iot-surveillance/iot-surveillance-tool-ar-example-3.jpg" alt="IoT Surveillance AR example 3" />
+    <img src="/iot-surveillance/iot-surveillance-tool-ar-example-4.jpg" alt="IoT Surveillance AR example 4" />
+  </div>
+
+</ProjectLayout>

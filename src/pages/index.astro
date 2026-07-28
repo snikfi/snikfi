@@ -1,0 +1,572 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+interface Project {
+  id: string;
+  title: string;
+  href: string;
+  categories: string[];
+  filters: string[];
+  image: string;
+  alt: string;
+  external?: boolean;
+  hidden?: boolean;
+}
+
+const projects: Project[] = [
+  {
+    id: 'aac',
+    title: 'Augmentative & Alternative Communication',
+    href: '/aac/project/',
+    categories: ['UI', 'UX', 'Thesis Research Project'],
+    filters: ['ux'],
+    image: '/assets/project-thumbnails/aac-by-snikfi-fisnik-islami.png',
+    alt: 'Augmentative and Alternative Communication Interface for children on the Autism Spectrum',
+  },
+  {
+    id: 'masters-thesis',
+    title: 'Abstraction against Comprehension',
+    href: '/goldsmiths/thesis/',
+    categories: ['UI', 'UX', 'Thesis Research Project'],
+    filters: ['ux'],
+    image: '/assets/project-thumbnails/masters-thesis-by-fisnik-islami.png',
+    alt: 'Abstraction against Comprehension – Masters Thesis Project',
+  },
+  {
+    id: 'smart-home',
+    title: 'Visualising the Noisy Smart Home.',
+    href: '/goldsmiths/idv/visualising-the-smart-home',
+    categories: ['Data Collection', 'Data Analysis', 'Data Vis', 'Interactive', 'Front-end Dev'],
+    filters: ['dv'],
+    image: '/assets/project-thumbnails/bickering%20smart%20home%20by%20snikfi%20design%20fisnik%20islami.gif',
+    alt: "What's all that bickering? Visualising the Noisy Smart Home.",
+  },
+  {
+    id: 'cam-wars',
+    title: 'Cam Wars',
+    href: '/cam-wars/',
+    categories: ['UI', 'UX', 'Research', 'Interactive', 'Front-end Dev'],
+    filters: ['ui'],
+    image: '/assets/project-thumbnails/cam%20wars%20by%20snikfi%20design%20fisnik%20islami.jpg',
+    alt: 'Cam Wars – Exposing Unsecured Web-Connected Cameras',
+  },
+  {
+    id: 'dod',
+    title: 'Digital Omniscience Dashboard',
+    href: '/surveillance-capitalism',
+    categories: ['UI', 'UX', 'Research', 'Interactive', 'Data Vis', 'Front-end Dev'],
+    filters: ['ui', 'dv'],
+    image: '/assets/project-thumbnails/d-o-d-2%20by%20snikfi%20dsign%20fisnik%20islami.gif',
+    alt: 'Digital Omniscience Dashboard – Final Major Project exposing Surveillance Capitalism',
+  },
+  {
+    id: 'gaming-2020',
+    title: 'How gaming became mainstream in 2020',
+    href: 'https://www.doc.gold.ac.uk/~fisla002/gaming-2020/',
+    categories: ['Data Collection', 'Data Analysis', 'Data Vis', 'Interactive', 'Front-end Dev'],
+    filters: ['dv'],
+    image: '/assets/project-thumbnails/gaming-2020-by-fisnik-islami.gif',
+    alt: 'Exploring the ups and downs of the gaming industry in 2020',
+    external: true,
+  },
+  {
+    id: 'twitter-analysis',
+    title: 'Twitter Data Analysis',
+    href: 'https://www.doc.gold.ac.uk/~fisla002/twitter-analysis/',
+    categories: ['Data Collection', 'Data Analysis', 'Data Vis', 'Interactive', 'Front-end Dev'],
+    filters: ['dv'],
+    image: '/assets/project-thumbnails/twitter-analysis-by-fisnik-islami.gif',
+    alt: 'Gathering Twitter data from #Apple & #AirPodsMax and visualising it',
+    external: true,
+  },
+  {
+    id: 'iot',
+    title: 'Internet of Things Surveillance Tool',
+    href: '/iot-surveillance/',
+    categories: ['UI', 'UX', 'Research', 'Interactive', 'Data Vis', 'a-frame.js'],
+    filters: ['ui'],
+    image: '/assets/project-thumbnails/iot%20surveillance%20tool%20by%20snikfi%20design%20fisnik%20islami.jpg',
+    alt: 'IoT Surveillance Tool – see data transmitted through augmented reality',
+  },
+  {
+    id: 'kosovo',
+    title: 'Kosovo & Its Border(s)',
+    href: '/kosovo-borders-project',
+    categories: ['UI', 'UX', 'User Research', 'Interactive', 'Politics', 'Front-end Dev', 'P5.JS'],
+    filters: ['ui'],
+    image: '/assets/project-thumbnails/kosovo-and-its-borders-by-fisnik-islami.gif',
+    alt: 'Kosovo & Its Border(s) – where should the new border be drawn?',
+  },
+  {
+    id: 'mars',
+    title: 'Mars Right Now',
+    href: 'https://www.doc.gold.ac.uk/~fisla002/mars/',
+    categories: ['UI', 'UX', 'Research', 'Interactive', 'Data Vis', 'Front-end Dev', 'APIs'],
+    filters: ['dv'],
+    image: '/assets/project-thumbnails/mars-data-dashboard-by-fisnik-islami.gif',
+    alt: 'Mars Right Now – dashboard visualising data on Mars from NASA APIs',
+    external: true,
+  },
+  {
+    id: 'pollution-powder',
+    title: 'Pollution Powder',
+    href: '/pollution-powder',
+    categories: ['Graphic Design', 'Magazine Design', 'Data Collection', 'Data Visualisation'],
+    filters: ['gd'],
+    image: '/assets/project-thumbnails/pollution%20powder%20by%20snikfi%20design%20fisnik%20islami.png',
+    alt: 'Pollution Powder – visualising pollution data in London',
+  },
+  {
+    id: 'lady-leshurr',
+    title: 'Top 5 Songs by Lady Leshurr',
+    href: '/goldsmiths/idv/lady-leshurr/top-5-songs.html',
+    categories: ['Data Collection', 'Data Vis', 'Interactive'],
+    filters: ['dv'],
+    image: '/assets/project-thumbnails/top%205%20lady%20leshurr%20songs%20by%20snikfi%20design%20fisnik%20islami.gif',
+    alt: 'Top 5 Songs by Lady Leshurr – interactive table',
+    hidden: true,
+  },
+  {
+    id: 'hobbyistlist',
+    title: 'Hobbyistlist',
+    href: '/hobbyistlist/',
+    categories: ['UI', 'UX', 'Product Design'],
+    filters: ['ui'],
+    image: '/assets/project-thumbnails/hobbyistlist%20by%20snikfi%20design%20fisnik%20islami.jpg',
+    alt: 'Hobbyistlist – find a new hobby',
+    hidden: true,
+  },
+  {
+    id: 'tickero',
+    title: 'Tickero',
+    href: '/tickero/',
+    categories: ['UI', 'UX', 'Product Design', 'Mental Health'],
+    filters: ['ux'],
+    image: '/assets/project-thumbnails/tickero%20by%20snikfi%20design%20fisnik%20islami.jpg',
+    alt: 'Tickero – digital currency promoting improved mental health',
+    hidden: true,
+  },
+  {
+    id: 'hate-speech',
+    title: 'Hate Speech in the Cameroon',
+    href: '/hate-speech/',
+    categories: ['Data Collection', 'Data Visualisation', 'Politics', 'Hate Speech', 'Front-end Dev'],
+    filters: ['dv'],
+    image: '/assets/project-thumbnails/cameroon%20hate%20speech%20visualisation%20by%20snikfi%20design%20fisnik%20islami.jpg',
+    alt: 'Data visualising hate speech in the Cameroon',
+    hidden: true,
+  },
+];
+---
+
+<BaseLayout
+  title="snikfi | Fiz Islami"
+  description="Explore the portfolio of Fiz Islami, a multidisciplinary UX/UI designer specialising in research, front-end development, and design systems."
+  currentPage="home"
+>
+
+  <!-- ── Hero ──────────────────────────────── -->
+  <section class="hero container">
+    <h1 class="hero-greeting">Hey! I'm Fiz.</h1>
+    <p class="hero-description reveal">
+      I'm a Senior UX/UI designer and consultant with experience delivering user-centered solutions.
+      Currently, at Siemens Digital Industries Software, I work with customers to design and implement
+      high-fidelity interfaces and design systems using low-code platforms, CSS/SCSS, and React Native.
+      My multidisciplinary background allows me to bridge design and development, providing end-to-end
+      solutions that enhance user experiences.
+    </p>
+  </section>
+
+  <!-- ── Featured: Arti banner ─────────────── -->
+  <section class="arti-section container reveal">
+    <a href="/arti/" class="arti-link" aria-label="View Arti Speech project">
+      <img
+        src="/arti/assets/arti-banner.png"
+        class="arti-desktop"
+        alt="Arti Speech — an advanced AAC app crafted to improve communication for individuals with speech challenges."
+      />
+      <img
+        src="/arti/assets/arti-banner-mobile.png"
+        class="arti-mobile"
+        alt="Arti Speech AAC app"
+      />
+    </a>
+  </section>
+
+  <!-- ── Filter bar ─────────────────────────── -->
+  <div class="filter-section container" id="work">
+    <div class="filter-bar reveal">
+      <span class="filter-label">Filter</span>
+      <div class="filter-btns" role="group" aria-label="Filter projects">
+        <button class="filter-btn filter-btn--active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ux">UX</button>
+        <button class="filter-btn" data-filter="ui">UI</button>
+        <button class="filter-btn" data-filter="dv">Data Vis</button>
+        <button class="filter-btn" data-filter="gd">Graphic Design</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Project grid ───────────────────────── -->
+  <section class="project-grid container" aria-label="Portfolio projects">
+    {projects.map((project, i) => (
+      <div
+        class:list={['grid-item', 'reveal', { 'grid-item--hidden': project.hidden }]}
+        data-categories={project.filters.join(',')}
+        style={`transition-delay: ${(i % 3) * 70}ms`}
+      >
+        <ProjectCard
+          title={project.title}
+          href={project.href}
+          image={project.image}
+          alt={project.alt}
+          categories={project.categories}
+          external={project.external}
+        />
+      </div>
+    ))}
+  </section>
+
+  <!-- Show hidden projects toggle -->
+  <div class="show-more-wrap container">
+    <button class="btn" id="show-more-btn" aria-expanded="false">
+      Show more projects
+    </button>
+  </div>
+
+  <!-- ── Other sections ─────────────────────── -->
+  <div class="options-grid container reveal">
+    <a
+      href="https://www.instagram.com/snikfi.snaps/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="option-card"
+    >
+      <img src="/assets/project-thumbnails/snikfi-snaps-thumbnail.jpeg" alt="snikfi snaps photography gallery" />
+      <div class="option-label">Photography ↗</div>
+    </a>
+    <a href="/zoo/index.html" class="option-card">
+      <img src="/assets/images/snikfi-zoo.png" alt="Enter snikfi Zoo" />
+      <div class="option-label">Enter the Zoo</div>
+    </a>
+  </div>
+
+</BaseLayout>
+
+<style>
+/* ── Hero ─────────────────────────────── */
+.hero {
+  padding-top: calc(var(--nav-height) + var(--space-20));
+  padding-bottom: var(--space-20);
+}
+
+.hero-greeting {
+  font-size: clamp(var(--text-4xl), 9vw, var(--text-5xl));
+  font-weight: var(--weight-thin);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-8);
+}
+
+.hero-description {
+  max-width: 700px;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-light);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+/* ── Arti banner ──────────────────────── */
+.arti-section {
+  margin-bottom: var(--space-16);
+}
+
+.arti-link {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition:
+    border-color var(--ease-base),
+    transform var(--ease-base),
+    box-shadow var(--ease-base);
+}
+
+.arti-link:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.arti-desktop { display: block; width: 100%; }
+.arti-mobile  { display: none;  width: 100%; }
+
+@media (max-width: 600px) {
+  .arti-desktop { display: none; }
+  .arti-mobile  { display: block; }
+}
+
+/* ── Filter bar ───────────────────────── */
+.filter-section {
+  margin-bottom: var(--space-8);
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.filter-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-subtle);
+  font-style: italic;
+  flex-shrink: 0;
+}
+
+.filter-btns {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background var(--ease-fast),
+    border-color var(--ease-fast),
+    color var(--ease-fast),
+    transform var(--ease-fast);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-text);
+  transform: translateY(-1px);
+}
+
+.filter-btn--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.filter-btn--active:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+/* ── Project grid ─────────────────────── */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.grid-item {
+  transition: opacity var(--ease-base), transform var(--ease-base);
+}
+
+.grid-item.is-filtered-out {
+  display: none;
+}
+
+.grid-item--hidden {
+  display: none;
+}
+
+.grid-item--hidden.is-shown {
+  display: block;
+}
+
+/* ── Show more ────────────────────────── */
+.show-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8) 0 var(--space-12);
+}
+
+/* ── Options grid ─────────────────────── */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.option-card {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  aspect-ratio: 16 / 9;
+  transition:
+    border-color var(--ease-base),
+    transform var(--ease-base),
+    box-shadow var(--ease-base);
+}
+
+.option-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.option-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--ease-slow);
+}
+
+.option-card:hover img {
+  transform: scale(1.04);
+}
+
+.option-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--ease-base), transform var(--ease-base);
+}
+
+.option-card:hover .option-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ───────────────────────── */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .project-grid,
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+  function initHomePage() {
+    const SHOW_MORE_STORAGE_KEY = 'home:projectsExpanded';
+    const HOME_SCROLL_STORAGE_KEY = 'home:scrollY';
+    const HOME_SCROLL_RESTORE_KEY = 'home:restoreScrollOnReturn';
+
+    const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+    if (normalizePath(window.location.pathname) !== '/') return;
+
+    const shouldRestoreScroll = window.sessionStorage.getItem(HOME_SCROLL_RESTORE_KEY) === 'true';
+    // Consume the flag so only an explicit project click can trigger future restores.
+    window.sessionStorage.setItem(HOME_SCROLL_RESTORE_KEY, 'false');
+
+    // ── Project filter ──────────────────────
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const gridItems  = document.querySelectorAll<HTMLElement>('.grid-item[data-categories]');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'all';
+
+        filterBtns.forEach((b) => b.classList.remove('filter-btn--active'));
+        btn.classList.add('filter-btn--active');
+
+        gridItems.forEach((item) => {
+          if (item.classList.contains('grid-item--hidden') && !item.classList.contains('is-shown')) return;
+          const cats = item.dataset.categories?.split(',') ?? [];
+          const show = filter === 'all' || cats.includes(filter);
+          item.classList.toggle('is-filtered-out', !show);
+        });
+      });
+    });
+
+    // ── Show more button ────────────────────
+    const showMoreBtn    = document.getElementById('show-more-btn');
+    const hiddenItems    = document.querySelectorAll<HTMLElement>('.grid-item--hidden');
+    const projectLinks = document.querySelectorAll<HTMLAnchorElement>('.project-grid .card, .arti-link');
+
+    projectLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        window.sessionStorage.setItem(HOME_SCROLL_STORAGE_KEY, String(window.scrollY));
+        window.sessionStorage.setItem(HOME_SCROLL_RESTORE_KEY, 'true');
+      });
+    });
+
+    if (showMoreBtn) {
+      const applyExpandedState = (expanded: boolean) => {
+        if (expanded) {
+          hiddenItems.forEach((item) => {
+            item.classList.add('is-shown', 'reveal', 'visible');
+          });
+          showMoreBtn.textContent = 'Show fewer projects';
+          showMoreBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          hiddenItems.forEach((item) => {
+            item.classList.remove('is-shown', 'visible');
+          });
+          showMoreBtn.textContent = 'Show more projects';
+          showMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      const storedExpanded = window.sessionStorage.getItem(SHOW_MORE_STORAGE_KEY) === 'true';
+      applyExpandedState(storedExpanded);
+
+      showMoreBtn.addEventListener('click', () => {
+        const isExpanded = showMoreBtn.getAttribute('aria-expanded') === 'true';
+        if (!isExpanded) {
+          hiddenItems.forEach((item) => {
+            item.classList.add('is-shown', 'reveal');
+            // Trigger reveal animation
+            requestAnimationFrame(() => item.classList.add('visible'));
+          });
+          showMoreBtn.textContent  = 'Show fewer projects';
+          showMoreBtn.setAttribute('aria-expanded', 'true');
+          window.sessionStorage.setItem(SHOW_MORE_STORAGE_KEY, 'true');
+        } else {
+          applyExpandedState(false);
+          window.sessionStorage.setItem(SHOW_MORE_STORAGE_KEY, 'false');
+        }
+      });
+    }
+
+    const storedScrollY = Number(window.sessionStorage.getItem(HOME_SCROLL_STORAGE_KEY));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (shouldRestoreScroll && Number.isFinite(storedScrollY) && storedScrollY > 0) {
+          window.scrollTo({ top: storedScrollY, behavior: 'auto' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initHomePage);
+</script>

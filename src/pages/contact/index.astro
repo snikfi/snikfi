@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact | Fiz Islami"
+  description="Get in touch with Fiz Islami — connect on LinkedIn or schedule a call."
+  currentPage="contact"
+>
+  <div class="contact container">
+
+    <div class="page-header">
+      <h1 class="page-title-placeholder" aria-hidden="true">Contact</h1>
+      <h1 class="page-title-scramble" id="page-title" aria-live="polite"></h1>
+    </div>
+
+    <div class="contact-links reveal">
+      <a
+        href="https://www.linkedin.com/in/fiz-i/"
+        class="contact-link gradient-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Connect on LinkedIn ↗
+      </a>
+
+      <a
+        href="https://calendly.com/snikfi/meeting-with-fiz"
+        class="contact-link gradient-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Schedule time for a chat ↗
+      </a>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+.contact {
+  padding-top: calc(var(--nav-height) + var(--space-16));
+  padding-bottom: var(--space-32);
+}
+
+.page-header {
+  margin-bottom: var(--space-12);
+}
+
+.page-title-placeholder {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-title-scramble {
+  font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  min-height: 1.2em;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.contact-link {
+  display: inline-block;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+}
+</style>
+
+<script>
+  import { TextScramble } from '../../scripts/text-scramble';
+
+  type PageScrambleState = {
+    timerId?: number;
+    runId: number;
+  };
+
+  declare global {
+    interface Window {
+      __contactTitleScrambleState?: PageScrambleState;
+    }
+  }
+
+  function initPage() {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (path !== '/contact') return;
+
+    const el = document.getElementById('page-title');
+    if (!el) return;
+
+    const fx = new TextScramble(el as HTMLElement);
+    const phrases = ['Contact', '📇', '☎️', '📞', '📨', '📟'];
+
+    const state = window.__contactTitleScrambleState ?? { runId: 0 };
+    if (state.timerId) {
+      window.clearTimeout(state.timerId);
+    }
+    state.runId += 1;
+    window.__contactTitleScrambleState = state;
+
+    const thisRun = state.runId;
+    let counter = 0;
+
+    const next = () => {
+      if (window.__contactTitleScrambleState?.runId !== thisRun) return;
+
+      fx.setText(phrases[counter]).then(() => {
+        if (window.__contactTitleScrambleState?.runId !== thisRun) return;
+
+        state.timerId = window.setTimeout(next, 1000);
+      });
+      counter = (counter + 1) % phrases.length;
+    };
+
+    next();
+  }
+
+  document.addEventListener('astro:page-load', initPage);
+</script>
