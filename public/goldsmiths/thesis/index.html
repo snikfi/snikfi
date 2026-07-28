@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Abstraction against Comprehension | Fiz Islami</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <meta name="description" content="Abstraction against Comprehension: Investigating visual abstraction in interface design and the effect on cognitively challenged users." />
+    <meta name="keywords" content="user interface design, user experience design, user research, interface design, experience design, designer, UI design, UX design, snikfi, Fisnik, Islami, Fiz Islami, snikfi design, design, portfolio, london, united kingdom, goldsmiths university, goldsmiths, masters, thesis" />
+    <meta name="author" content="snikfi.com by Fiz Islami" />
+
+    <meta property="og:title" content="Abstraction against Comprehension | Fiz Islami">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Abstraction against Comprehension: Investigating visual abstraction in interface design and the effect on cognitively challenged users.">
+    <meta property="og:site_name" content="Abstraction against Comprehension | Fiz Islami">
+    <meta property="og:locale" content="en_GB">
+    <meta property="article:author" content="https://www.linkedin.com/in/fiz-i/">
+    <meta property="article:section" content="Home">
+    <meta property="og:url" content="https://snikfi.com/goldsmiths/thesis/index.html">
+    <meta property="og:image" content="../thesis/assets/Masters-Thesis.png"/>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-180930687-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-180930687-1');
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-icon.png">
+    
+     
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin&family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+
+    <link href="../../js/jqcloud.min.css">
+    <script src="../../js/jquery-3.1.1.min.js"></script>
+    <script src="../../js/jqcloud.min.js"></script>
+    
+    <link rel="stylesheet" href="../../assets/main.css">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org/",
+            "@type": "Article",
+            "url": "https://snikfi.com/goldsmiths/thesis/",
+            "publisher": {
+                "@type": "Person",
+                "name": "Abstraction against Comprehension | Fiz Islami",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://snikfi.com/goldsmiths/thesis/assets/Masters-Thesis.png"
+                }
+            },
+            "datePublished": "2024-09-14T15:30:00Z",
+            "dateModified": "2024-09-14T15:30:00Z",
+            "headline": "Abstraction against Comprehension | Fiz Islami",
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://snikfi.com/goldsmiths/thesis/assets/Masters-Thesis.png",
+                "width": 1920,
+                "height": 1080
+            },
+            "author": {
+                "@type": "Person",
+                "name": "Fiz Islami"
+            },
+            "mainEntityOfPage": "https://snikfi.com/goldsmiths/thesis/"
+        }
+        </script>
+    
+</head>
+
+<body>
+
+    <div id="menu-bar">
+        <div id="menu-bar-content">
+            <ul class="siteMenuList">
+                <h1 class="site-title-menu">
+                    <a href="https://www.snikfi.com/">Fiz Islami</a>
+                </h1>
+                <li class="siteMenuListItems">
+                    <a href="https://www.snikfi.com/" class="site-header-socials-anchor" id="webPortfolio">Portfolio</a>
+                </li>
+
+                <div class="socials-seperator"></div>
+
+                <li class="siteMenuListItems">
+                    <a href="../../about" class="site-header-socials-anchor">About</a>
+                </li>
+
+                <div class="socials-seperator"></div>
+                
+                <li class="siteMenuListItems">
+                    <a href="../../contact" class="site-header-socials-anchor">Contact</a>
+                </li>
+                                    
+                <div class="socials-seperator"></div>
+                
+                <li class="siteMenuListItems">
+                    <a href="../../cv" class="site-header-socials-anchor">Résumé</a>
+                </li>
+                
+                <div id="site-logo">
+                    <a href="https://www.snikfi.com/">
+                        <img src="../../assets/logo/snikfi.design-logo-white.svg" alt="snikfi design logo">
+                    </a>
+                </div>
+            </ul>
+
+            <div class="siteMenuListMobile">
+                <h1 class="site-title-menu">
+                    <a href="https://www.snikfi.com/">
+                        Fiz Islami
+                    </a>
+                </h1>
+      
+                <div class="siteMenuListItems menu-icon">
+                    <a href="#">
+                        <img src="../../assets/menu.png" alt="Open menu icon"/>
+                    </a>
+                </div>
+      
+                <div class="siteMenuListMobilePopUp">
+                    <a href="https://www.snikfi.com/"
+                        id="webPortfolioMobile">
+                        <div class="siteMenuListItemsMobile siteMenuListItemsMobilePortfolio menu-selected-mobile">
+                            Portfolio
+                        </div>
+                    </a>
+      
+                    <a href="../../about" class="">
+                        <div class="siteMenuListItemsMobile">
+                            About
+                        </div>
+                    </a>
+      
+                    <a href="../../contact" class="">
+                        <div class="siteMenuListItemsMobile">
+                            Contact
+                        </div>
+                    </a>
+      
+                    <a href="../../cv" class="">
+                        <div class="siteMenuListItemsMobile">
+                            Résumé
+                        </div>
+                    </a>
+      
+                    <div class="siteMenuListItemsMobile menu-collapse" style="border: none;">
+                        <img src="../../assets/close.png" alt="Close menu icon"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-body" id="site-project-body">
+        
+        <div class="site-header">
+            <h1 id="site-project-titles">Abstraction against Comprehension</h1>
+            <h2 class="thesisTitle">Investigating visual abstraction in interface design and the effect on cognitively challenged users.</h2>
+            <!-- <h3>Research Question</h3> -->
+            <!-- <h2 class="thesisTitle">How can visual abstraction affect neurodivergent users' ability to navigate interfaces, and how may this impact their independence?</h2> -->
+        </div>
+
+        <div class="project-post">
+            
+            <div class="project-content">
+
+                <a href="https://drive.google.com/file/d/1pBN-MDaDA4f7zzXvESzZ6O-BsxMeaPjm/view?usp=sharing" target="_blank">
+                    <button class="project-buttons" id="mastersThesisButtons">
+                        Download PDF
+                    </button>
+                </a>
+            
+                <a href="https://drive.google.com/file/d/1LPrlPVDFbj5vFXSFL0yA4c-gYY89NYEY/view?usp=sharing" target="_blank">
+                    <button class="project-buttons" id="mastersThesisButtons">
+                        Read my Thesis
+                    </button>
+                </a>
+                
+                <a href="https://app.maze.co/report/20wslwokqr4eaiq" target="_blank">
+                    <button class="project-buttons" id="mastersThesisButtons">
+                        Maze Report
+                    </button>
+                </a>
+
+                <a href="#conferencePoster">
+                    <button class="project-buttons" id="mastersThesisButtons">
+                        Conference Poster
+                    </button>
+                </a>
+
+                <!-- <a href="#finalPresentationMasters">
+                    <button class="project-buttons" id="mastersThesisButtons">
+                        Presentataion Slides
+                    </button>
+                </a> -->
+
+                <a href="#thesis-presentation">
+                    <button class="project-buttons" id="mastersThesisButtons">
+                        Watch Presentation
+                    </button>
+                </a>
+
+                <h2 class="overviewRoleTitle">Overview of role as a UX Researcher</h2>
+
+                <ul class="overviewList">
+                    <li>Explored secondary research into topics visual abstraction, conceptual models & designing accessibly for neurodiverse users.</li>
+                    <li>Explored issues presented by current messaging interfaces such as Messages app on iPhone, WhatsApp, et cetera.</li>
+                    <li>Identified use cases for neurodiverse users needing an understanding of messaging interfaces to ensure independence.</li>
+                    <li>Recruited neurodiverse participants through a Prolific pre-screening survey.</li>
+                    <li>Designed a remote study through Figma and hosted it on Maze.co.</li>
+                    <li>The study tested participants ability to complete tasks and presented the most common actions on a messaging interface.</li>
+                    <li>The study presented five levels of abstraction, with ten tasks for each level.</li>
+                    <li>Data collected was analysed using Excel, Pivot Tables, graphs and charts to validate against study hypothesis.</li>
+                    <li>Research results were presented in a written report as conclusions and recommendations.</li>
+                </ul>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/bee-abstraction-image.png" alt="Bee abstraction, 1 step at a time"/>
+                </div>
+
+                <h2 class="overviewRoleTitle">The research question:</h2>
+
+                <p class="project-paragraph-text">
+                    <strong>Research question: How can visual abstraction affect neurodivergent users' ability to navigate interfaces, and how may this impact their independence?</strong>
+                </p>
+
+                <p class="project-paragraph-text">
+                    A gap in literature and scientific research was discovered. It was challenging to identify studies investigating specific conceptual models and how those with disabilities understand them.
+                </p>
+
+                <p class="project-paragraph-text">
+                    There was sufficient research on design guidelines for disabilities, but nothing linked to conceptual models and the impact on users. 
+                </p>
+
+                <p class="project-paragraph-text">
+                    Abstraction/visual design is important to consider for users with cognitive challenges as increasing aspects of society require citizens to use online services. Therefore navigation must be facilitated for all, as failure for citizens to comply could impact independence.
+                </p>
+
+                <p class="project-paragraph-text">
+                    A user must be competent in accessing information online. Mundane services, such as reporting an appliance repair or paying for your rent, could once upon a time be done in person, but then with the widespread introduction of landlines and mobile phones, these moved to call and report/pay services. With the widespread use of smartphones and internet connectivity, these are yet again on the move to websites and apps. 
+                </p>
+
+                <p class="project-paragraph-text">
+                    For most neurotypical individuals, this is not a problem. They can search for and access the relevant information they require, usually not needing outside assistance. On the other hand, those neurodivergent users, people with Autism, ADHD, Dyslexia, and, depending on the severity level, may not be able to complete such tasks over the phone or through a digital service. Many may struggle navigating websites because of their cognitive limitations.
+                </p>
+
+                <p class="project-paragraph-text">
+                    The project reviewed the design of messaging interfaces and how 'abstracted' they may be, represented in the research through the phrase 'visual abstraction', the first facet of the project. The project focused on individuals with cognitive challenges, setting the scope of traits for participants recruited. Conceptual models are the philosophical context for the project, highlighting the designers influence and how their choices can impact the user. Finally, the level of user independence is essential in understanding the effect of interface design on independence.
+                </p>
+
+                <h2 class="overviewRoleTitle">Hypothesis</h2>
+
+                <p class="project-paragraph-text">
+                    <strong>Visual abstraction in interface design will make it difficult for a neurodivergent user to progress through a journey</strong>
+                </p>
+
+                <p class="project-paragraph-text">
+                    An experimental research method was implemented through quantitative research techniques. Scientific variables acted as the foundation of the study creation, helping inform the studies design.
+                </p>
+
+                <p class="project-paragraph-text">
+                    Scientific variables were essential in aiding the studies’ development and ensuring the hypothesis could be tested.
+                </p>
+
+                <table>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Description</th>
+                    </tr>
+                    <tr>
+                      <td>Independent variable</td>
+                      <td>Visual abstraction and Conceptual Models within interface design.</td>
+                    </tr>
+                    <tr>
+                      <td>Dependant variable</td>
+                      <td>Participants ability to complete tasks within an interface as a result of abstraction and conceptual models.</td>
+                    </tr>
+                    <tr>
+                      <td>Moderator variable</td>
+                      <td>Level of participants cognitive disability.</td>
+                    </tr>
+                    <tr>
+                        <td>Mediator variable</td>
+                        <td>Interface design - depending on design and level of abstraction, this affects the dependant variable.</td>
+                      </tr>
+                      <tr>
+                        <td>Control variable</td>
+                        <td>Level of academic education.</td>
+                      </tr>
+                  </table>
+
+                <h2 class="overviewRoleTitle">Study 1 (Pilot)</h2>
+
+                <p class="project-paragraph-text">
+                    <strong>Pilot survey, distributed to neurodivergent and neurotypical participants, recruited through Prolific.</strong>
+                </p>
+
+                <ul class="overviewList">
+                    <li>Gain an understanding of what can influence a user’s ability to navigate an interface.</li>
+                    <li>Use information identified to categorise the conceptual model’s participants are recalling.</li>
+                    <li>Identify whether neurodivergent users have an effective conceptual model when it comes to communication interfaces.</li>
+                    <li>To inform the creation of the main study.</li>
+                    <li>The pilot also tested how a remote study could work and whether it was feasible to collect the data required for the research project.</li>
+                </ul>
+
+                <h2 class="overviewRoleTitle">iconography / concepts presented <br> multiple-choice selection</h2>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/pilot-study.png" alt="Pilot Study Survey"/>
+                </div>
+
+                <p class="project-paragraph-text">
+                    The study presented iconography and concepts found in messaging interfaces through real-life representations and elements. Participants selected from a multiple-choice list what they believed was presented.
+                <p>
+
+                <p class="project-paragraph-text">
+                    The most notable results were that all participants answered the survey themselves. All interacted with websites and apps at least once a day using their own mobile devices, showing that there already was an established form of independence in the neurodivergent sample group.
+                <p>
+
+                <p class="project-paragraph-text">
+                    In retrospect, it was okay for the pilot study to achieve an initial insight into the topic and understand whether running a more extensive study could be beneficial. However, the pilot did not connect well to the conceptual models’ aspect of the research question because elements were presented stand-alone, outside of the context of an interface.
+                <p>
+
+                <p class="project-paragraph-text">
+                    Nonetheless, the results helped inform the main study creation.
+                <p>
+
+                <h2 class="overviewRoleTitle">Study 2 (Main)</h2>
+
+                <h2 class="overviewRoleTitle">
+                    50 tasks distributed to neurodivergent individuals
+                    <br>
+                    Participants click on interface to complete task
+                    <br>
+                    Designed in Figma, hosted on Maze - remote
+                </h2>
+
+                <p class="project-paragraph-text">
+                    Tasks: recording a voice note; sending a message; making a video call; making a voice call; attaching an emoji; dictating a message; attaching a photo; reacting to a message; viewing contact details; exiting a text chat
+                <p>
+                
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-sections.png" alt="Main study sections"/>
+                </div>
+
+                <ul class="overviewList">
+                    <li>50 short tasks were designed and presented through 5 sections for the main study.</li>
+                    <li>Tasks were set around the primary functions of a messaging interface and included: recording a voice note; sending a message; making a voice call, et cetra.</li>
+                    <li>The study was held online, designed through Figma, and hosted on Maze.co, which facilitated data collection.</li>
+                    <li>44 participants were recruited through Prolific by employing pre-screening parameters to ensure relevent users were tested.</li>
+                    <li>A remote study was essential as it was not ethical to bring people with disabilities on location to conduct the research during a health emergency.</li>
+                </ul>
+
+                <h2 class="overviewRoleTitle">Study Sections</h2>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-section-descriptions.png" alt="Main study sections"/>
+                </div>
+
+                <p class="project-paragraph-text">
+                    As this is a scientific thesis, the outcome is not a designed artefact but rather the outcome of a research study. I employed research methods such as surveys and tasks for participants to complete and then analyse the results.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    My study presented 5 levels to participants; the study was designed using Figma and presented screens that required the participant to have an underlying knowledge of conceptual models.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    For example, level 0 would require the participant to have a pre-existing knowledge of where to find specific icons on a messaging interface, essentially testing the participant's conceptual models for messaging interfaces.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Level 1 tested the participant's ability to connect actions to words, testing the users understanding of words on an interface and whether they can pick the right word to complete the task being asked for.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Level 2 presents an interface you would see today with familiar iconography. This level tested the participant's ability to navigate an interface, similar to level 0; however, this time, the participant could use the location of elements to assist them in selecting the correct icon to complete the task.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Level 3 tested the participant's ability to navigate an interface through images. Investigating whether the participant could understand what images depict and what action they may perform on the interface.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Finally, level four presents significantly abstracted icons to test whether participants could select the correct icon to complete the task from a list of unfamiliar icons.
+                </p>
+
+                <h2 class="overviewRoleTitle">Study Results</h2>
+                
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-section-1-results.png" class="mastersProjectResultsImages" alt="Main study section 1 results"/>
+                </div>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-section-2-results.png" class="mastersProjectResultsImages" alt="Main study section 2 results"/>
+                </div>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-section-3-results.png" class="mastersProjectResultsImages" alt="Main study section 3 results"/>
+                </div>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-section-4-results.png" class="mastersProjectResultsImages" alt="Main study section 4 results"/>
+                </div>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-section-5-results.png" class="mastersProjectResultsImages" alt="Main study section 5 results"/>
+                </div>
+
+                <h2 class="overviewRoleTitle">Project Conclusions</h2>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/main-study-all-section-results.png" class="mastersProjectResultsImages" alt="Main study all results"/>
+                </div>
+
+                <p class="project-paragraph-text">
+                    It's clear that abstraction; the design of iconography and elements, had a significant impact on neurodivergent users’ ability to complete tasks and navigate a messaging interface.
+                <p>
+
+                <p class="project-paragraph-text">
+                    One discovery was that users could complete tasks and navigate to an already great extent in current communication interfaces, as section 3 scored the highest at 86%. This tells us that current communication interfaces are already understood and generally navigable for users with cognitive challenges, but there is room for improvement. 
+                <p>
+
+                <p class="project-paragraph-text">
+                    On the other hand, the procedure of the study could be adapted if I were to rerun it by recruiting participants who are low functioning with disabilities. To some extent, those recruited had to have been confident in using web interfaces as they had to sign up to the participant recruitment service I used. Additionally, I don’t think recruiting more participants in the hundreds or thousands, would have benefited the study in a major way. I had already recruited nearly 50% of the available sample on prolific, which means the results would have been highly representative of this particular user group.
+
+                </p>
+
+                <p class="project-paragraph-text">
+                    Another interesting discovery was that photography aided participants in scoring higher, more so than location and design. (section 4 versus section 1) These findings could be explored further through tasks that combine the different concepts. 
+                <p>
+
+                <h2 class="overviewRoleTitle">Sumamry</h2>
+                
+                <p class="project-paragraph-text">
+                    This experimentally focused thesis project investigated the incorporation of design abstraction within mobile interfaces, specifically for messaging interfaces. The project had a human-computer interaction focus on how those with cognitive challenges could lead independent lifestyles through the assistance of everyday interfaces, such as messaging – which was a significant use case to my research question as the underlying research aspect was investigating whether a neurodivergent person can lead an independent lifestyle through the use of digital services as nowadays this is what is most commonly associated with how well you can have an independent life, how well you can navigate through the digital domain.
+                </p>
+                
+                <h2 class="overviewRoleTitle" id="conferencePoster">Conference Poster</h2>
+
+                <div class="project-initial-image">
+                    <img src="../thesis/assets/Conference-Poster.png" alt="Masters Thesis Conference Poster"/>
+                </div>
+
+                <!-- <h2 class="overviewRoleTitle" id="finalPresentationMasters">Final Presentation</h2>
+                
+                <iframe src="../thesis/assets/Thesis-Presentation.pdf" style="width: 100%; height: 45vw;"></iframe> -->
+
+                <div id="thesis-presentation" style="margin-top:5vh; padding:56.25% 0 0 0;position:relative;">
+                    <iframe src="https://player.vimeo.com/video/634535755?byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+            </div>
+        
+        </div>
+        
+    </div>
+
+    <div id="site-footer">
+        
+        <div id="site-footer-content">
+        
+            <div class="site-footer-container" id="site-footer-left">
+    
+                <div id="footer-title">Thank you for visiting.</div>
+    
+                <div id="footer-subtitle">Let's stay connected.</div>
+    
+                <div id="footer-socials">
+    
+                                        <div class="social-icon">
+                        <a href="https://www.linkedin.com/in/fiz-i/" target="_blank">
+                            <img src="../../assets/social-icons/linkedin-social-icon.png" alt="LinkedIn">
+                        </a>
+                    </div>
+                    <div class="social-icon">
+                        <a href="https://www.instagram.com/snikfi.design/" target="_blank">
+                            <img src="../../assets/social-icons/instagram-social-icon.png" alt="Instagram">
+                        </a>
+                    </div>
+                    <div class="social-icon">
+                        <a href="https://www.youtube.com/@snikfi" target="_blank">
+                            <img src="../../assets/social-icons/youtube-social-icon.png" alt="YouTube">
+                        </a>
+                    </div>
+
+                    
+    
+                </div>
+    
+                 
+    
+                <div id="footer-copyright">
+                    <div class="copyright-info">
+                        
+                        Copyright &copy; <span id="copyright-date"></span> Fiz Islami. All Rights Reserved.<br><br>Images found on this site are not for public or private use or distribution.
+
+                    </div>
+                </div>
+    
+            </div>
+    
+            <div class="site-footer-container" id="site-footer-right">
+    
+                <div id="footer-logo">
+                    <a href="https://snikfi.com/"><img src="../../assets/logo/snikfi.design-logo-white.svg" alt="snikfi design logo"></a>
+                </div>
+    
+            </div>
+            
+        </div>
+    
+    </div>
+
+    <script src="../../js/menu.js"></script>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script src="../../js/smooth-scrolling.js"></script>
+    <script src="../../js/console-caption.js"></script>
+
+</body>
+
+</html>

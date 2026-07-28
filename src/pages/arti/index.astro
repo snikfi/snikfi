@@ -1,0 +1,177 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+---
+
+<ProjectLayout
+  title="Arti | Fiz Islami"
+  description="Arti Speech is an advanced AAC app crafted to improve communication for individuals with speech challenges."
+  projectTitle="Arti Speech"
+  ogImage="../arti/assets/arti-banner-mobile.png"
+>
+
+  <!-- Featured banner -->
+  <div class="arti-banner-wrap">
+    <img src="/arti/assets/arti-banner.png" class="arti-banner-desktop" alt="Arti Speech banner" />
+    <img src="/arti/assets/arti-banner-mobile.png" class="arti-banner-mobile" alt="Arti Speech banner" />
+  </div>
+
+  <!-- Actions -->
+  <div class="project-actions">
+    <a href="/aac/project/" class="btn">Background Research</a>
+  </div>
+
+  <h2 class="section-title">Project Overview</h2>
+  <p class="prose">
+    Arti Speech is an innovative augmentative and alternative communication (AAC) app designed to improve communication for individuals with speech challenges. Arti offers a user-friendly, structured approach that simplifies expression and enhances clarity. Set to launch in early 2025, Arti Speech will be available for individuals and educational institutions in the UK.
+  </p>
+
+  <h2 class="section-title">Background</h2>
+  <p class="prose">
+    Arti is a continuation of my undergraduate thesis titled <a href="/aac/project/" class="gradient-link">"How Can User Interface and Experience Design Aid the Development of Good Communication Through Augmentative and Alternative Communication Devices?"</a> During my undergraduate studies, I focused on:
+  </p>
+
+  <h3 class="section-subtitle">Research</h3>
+  <ul class="project-list">
+    <li>Conducted interviews with speech and language therapists and AAC coordinators, and performed ethnographic research by observing children's reactions to AAC interfaces in a school environment.</li>
+  </ul>
+
+  <h3 class="section-subtitle">Prototyping</h3>
+  <ul class="project-list">
+    <li>Developed low-fidelity prototypes using wireframes in Sketch &amp; Adobe XD and high-fidelity interactive interfaces with HTML5, CSS3, and jQuery.</li>
+  </ul>
+
+  <h3 class="section-subtitle">Design</h3>
+  <ul class="project-list">
+    <li>Created a UI for a three-step communication process using grid layouts and squares for input.</li>
+  </ul>
+
+  <h3 class="section-subtitle">User Testing</h3>
+  <ul class="project-list">
+    <li>Analysed how prototypes were received by neurodiverse children, and gathered feedback through sessions with teachers at a special needs school in North London.</li>
+  </ul>
+
+  <h2 class="section-title">Solution</h2>
+  <p class="prose">Arti Speech addresses communication barriers through a user-friendly app that employs a structured three-step communication approach:</p>
+
+  <h3 class="section-subtitle">Select the Subject</h3>
+  <ul class="project-list"><li>Choose who the conversation is directed towards.</li></ul>
+
+  <h3 class="section-subtitle">Choose the Verb</h3>
+  <ul class="project-list"><li>Select an action or category, such as feelings or food.</li></ul>
+
+  <h3 class="section-subtitle">Pick the Object</h3>
+  <ul class="project-list"><li>Complete the message with the final word or phrase.</li></ul>
+
+  <!-- Interactive AAC demo tiles -->
+  <div class="arti-demo" aria-label="Interactive AAC tile demo — click tiles to hear them spoken">
+    <button class="arti-tile arti-tile--subject" data-word="i" aria-label="Subject: I">
+      <div class="arti-tile-img"><img src="/arti/assets/person.png" alt="person symbol" /></div>
+      <div class="arti-tile-label">i</div>
+    </button>
+    <button class="arti-tile arti-tile--action" data-word="love" aria-label="Verb: love">
+      <div class="arti-tile-img"><img src="/arti/assets/heart.png" alt="heart symbol" /></div>
+      <div class="arti-tile-label">love</div>
+    </button>
+    <button class="arti-tile arti-tile--object" data-word="pizza" aria-label="Object: pizza">
+      <div class="arti-tile-img"><img src="/arti/assets/pizza.png" alt="pizza symbol" /></div>
+      <div class="arti-tile-label">pizza</div>
+    </button>
+  </div>
+  <p class="prose" style="text-align:center; font-size: var(--text-sm);">Click a tile — it speaks aloud.</p>
+  <p class="prose">This process simplifies communication, making it more accessible and effective.</p>
+
+  <h2 class="section-title">Unique Selling Points</h2>
+
+  <h3 class="section-subtitle">Progressive Web App</h3>
+  <ul class="project-list">
+    <li>Fully responsive design for seamless mobile, tablet, and desktop use.</li>
+    <li>Built with React.js and React Native: ensures a robust, high-performance platform experience.</li>
+  </ul>
+
+  <h3 class="section-subtitle">Companion Native App</h3>
+  <ul class="project-list"><li>Provides additional functionality and integration for users.</li></ul>
+
+  <h3 class="section-subtitle">SaaS Solution for Educational Institutions</h3>
+  <ul class="project-list"><li>Facilitates management of communication dashboards for pupils, with real-time updates.</li></ul>
+
+  <h3 class="section-subtitle">Teacher and Parent/Carer Integration</h3>
+  <ul class="project-list">
+    <li>Allows teachers to manage communication dashboards and parents/carers to access their own accounts, with changes automatically reflected on the non-verbal person's dashboard.</li>
+  </ul>
+
+  <h3 class="section-subtitle">AI-Driven Sentence Enhancement</h3>
+  <ul class="project-list">
+    <li>Utilises AI to add filler words and improve sentence structure, such as converting "I want toilet" to "I want to go to the toilet" for clearer communication.</li>
+  </ul>
+
+  <h2 class="section-title">Current Development Status</h2>
+  <p class="prose">
+    Arti Speech is currently under active development. The team is working to build and refine the app's features, ensuring that it meets the highest standards of usability and functionality. We are focused on integrating feedback from ongoing user testing and preparing for a launch in early 2025.
+  </p>
+
+  <h2 class="section-title">Design Process</h2>
+
+  <h3 class="section-subtitle">Research and User Insights</h3>
+  <ul class="project-list">
+    <li>Built upon insights gained from undergraduate research, including interviews and ethnographic studies.</li>
+    <li>Gathered feedback from therapists, educators, and users to understand their needs and pain points.</li>
+  </ul>
+
+  <h3 class="section-subtitle">Wireframing and Prototyping</h3>
+  <ul class="project-list"><li>Created wireframes and interactive prototypes to test and refine the user experience.</li></ul>
+
+  <h3 class="section-subtitle">User Testing</h3>
+  <ul class="project-list">
+    <li>Conducted usability tests to ensure the app's functionality and accessibility.</li>
+    <li>Iterated on design based on feedback to enhance usability and effectiveness.</li>
+  </ul>
+
+  <h3 class="section-subtitle">Final Design</h3>
+  <ul class="project-list">
+    <li>Designed a clean, intuitive interface with easy navigation and clear visual cues.</li>
+    <li>Implemented accessible design principles to cater to diverse user needs.</li>
+  </ul>
+
+  <h2 class="section-title">Impact</h2>
+  <p class="prose">
+    Arti Speech aims to transform how individuals with communication difficulties interact with the world. By providing a tool that is both accessible and adaptable, the app empowers users to express themselves more effectively and confidently.
+  </p>
+
+  <h2 class="section-title">Looking Ahead</h2>
+  <p class="prose">
+    The official release of Arti Speech is scheduled for early 2025. We are excited to bring this solution to those who need it and to continue evolving the app based on user feedback and technological advancements.
+  </p>
+
+</ProjectLayout>
+
+<style>
+.arti-banner-wrap {
+  margin-bottom: var(--space-10);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.arti-banner-desktop { display: block; width: 100%; }
+.arti-banner-mobile  { display: none;  width: 100%; }
+@media (max-width: 600px) {
+  .arti-banner-desktop { display: none; }
+  .arti-banner-mobile  { display: block; }
+}
+</style>
+
+<script>
+  // AAC tile speak-on-click (Web Speech API, no jQuery)
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('.arti-tile[data-word]').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        tile.classList.toggle('selected');
+        const word = tile.dataset.word;
+        if (word && 'speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(word);
+          utterance.lang = 'en-GB';
+          window.speechSynthesis.speak(utterance);
+        }
+      });
+    });
+  });
+</script>

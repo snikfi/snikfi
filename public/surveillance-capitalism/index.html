@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Surveillance Capitalism | Fiz Islami</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="Exposing surveillance capitalism through an interactive dashboard displaying the types of data which can be collected on a person."/>
+    <meta name="keywords"
+        content="data visualisation, data, graphic design, user interface design, user experience design, interface design, experience design, designer, UI design, UX design, snikfi, Fisnik, Islami, Fiz Islami, snikfi design, design, portfolio, london, united kingdom, Surveillance Capitalism, Fiz Islami, Shoshana Zuboff, Exposed"/>
+    <meta name="author" content="snikfi.com by Fiz Islami"/>
+    
+    <meta property="og:title" content="Surveillance Capitalism - Digital Omniscience Dashboard">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Exposing surveillance capitalism through an interactive dashboard displaying the types of data which can be collected on a person.">
+    <meta property="og:site_name" content="snikfi design">
+    <meta property="og:locale" content="en_GB">
+    <meta property="article:author" content="https://www.linkedin.com/in/fiz-i/">
+    <meta property="article:section" content="Home">
+    <meta property="og:url" content="https://snikfi.com/surveillance-capitalism/">
+    <meta property="og:image" content="../assets/project-thumbnails/D-O-D-2%20by%20snikfi%20dsign%20Fisnik%20Islami.gif"/>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-180930687-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-180930687-1');
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-icon.png">
+    
+     
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin&family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    
+    <link href="../js/jqcloud.min.css">
+    <script src="../js/jquery-3.1.1.min.js"></script>
+    <script src="../js/jqcloud.min.js"></script>
+    
+    <link rel="stylesheet" href="../assets/main.css">
+
+    <script type="application/ld+json">
+      {
+          "@context": "https://schema.org/",
+          "@type": "Article",
+          "url": "https://snikfi.com/surveillance-capitalism/",
+          "publisher": {
+              "@type": "Person",
+              "name": "Surveillance Capitalism | Fiz Islami",
+              "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://snikfi.com/assets/project-thumbnails/D-O-D-2%20by%20snikfi%20dsign%20Fisnik%20Islami.gif"
+              }
+          },
+          "datePublished": "2024-09-14T15:30:00Z",
+          "dateModified": "2024-09-14T15:30:00Z",
+          "headline": "Surveillance Capitalism | Fiz Islami",
+          "image": {
+              "@type": "ImageObject",
+              "url": "https://snikfi.com/assets/project-thumbnails/D-O-D-2%20by%20snikfi%20dsign%20Fisnik%20Islami.gif",
+              "width": 480,
+              "height": 480
+          },
+          "author": {
+              "@type": "Person",
+              "name": "Fiz Islami"
+          },
+          "mainEntityOfPage": "https://snikfi.com/surveillance-capitalism/"
+      }
+      </script>
+    
+</head>
+
+<body>
+
+  <div id="menu-bar">
+    <div id="menu-bar-content">
+        <ul class="siteMenuList">
+            <h1 class="site-title-menu">
+                <a href="https://www.snikfi.com/">Fiz Islami</a>
+            </h1>
+            <li class="siteMenuListItems">
+                <a href="https://www.snikfi.com/" class="site-header-socials-anchor" id="webPortfolio">Portfolio</a>
+            </li>
+
+            <div class="socials-seperator"></div>
+
+            <li class="siteMenuListItems">
+                <a href="../about" class="site-header-socials-anchor">About</a>
+            </li>
+
+            <div class="socials-seperator"></div>
+            
+            <li class="siteMenuListItems">
+                <a href="../contact" class="site-header-socials-anchor">Contact</a>
+            </li>
+                                
+            <div class="socials-seperator"></div>
+            
+            <li class="siteMenuListItems">
+                <a href="../cv" class="site-header-socials-anchor">Résumé</a>
+            </li>
+            
+            <div id="site-logo">
+                <a href="https://www.snikfi.com/">
+                    <img src="../assets/logo/snikfi.design-logo-white.svg" alt="snikfi design logo">
+                </a>
+            </div>
+        </ul>
+
+        <div class="siteMenuListMobile">
+          <h1 class="site-title-menu">
+              <a href="https://www.snikfi.com/">
+                  Fiz Islami
+              </a>
+          </h1>
+
+          <div class="siteMenuListItems menu-icon">
+              <a href="#">
+                  <img src="../assets/menu.png" alt="Open menu icon"/>
+              </a>
+          </div>
+
+          <div class="siteMenuListMobilePopUp">
+              <a href="https://www.snikfi.com/"
+                  id="webPortfolioMobile">
+                  <div class="siteMenuListItemsMobile siteMenuListItemsMobilePortfolio menu-selected-mobile">
+                      Portfolio
+                  </div>
+              </a>
+
+              <a href="../about" class="">
+                  <div class="siteMenuListItemsMobile">
+                      About
+                  </div>
+              </a>
+
+              <a href="../contact" class="">
+                  <div class="siteMenuListItemsMobile">
+                      Contact
+                  </div>
+              </a>
+
+              <a href="../cv" class="">
+                  <div class="siteMenuListItemsMobile">
+                      Résumé
+                  </div>
+              </a>
+
+              <div class="siteMenuListItemsMobile menu-collapse" style="border: none;">
+                  <img src="../assets/close.png" alt="Close menu icon"/>
+              </div>
+          </div>
+      </div>
+    </div>
+</div>
+
+    <div class="welcome-body" id="site-project-body">
+        
+        <div class="site-header">
+
+            <h1 id="site-project-titles">Surveillance Capitalism</h1>
+
+        </div>
+
+        <div class="project-post">
+            
+            <div class="project-content">
+            
+                <a href="https://snikfi.wixsite.com/mysite/blog/categories/major-digital-project" target="_blank">
+                    <button class="project-buttons">
+                        Blog Posts
+                    </button>
+                </a>
+                
+                <a href="https://d-o-d.netlify.app/" target="_blank">
+                    <button class="project-buttons">
+                        Interactive Website
+                    </button>
+                </a>
+
+                <div class="project-initial-image">
+                    <img src="surveillance-capitalism-images/d.o.d-header-image.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                </div>
+
+                <p class="project-paragraph-text">
+                    EXPLORE SURVEILLANCE CAPITALISM AND THE TECHNIQUES EMPLOYED TO GATHER DATA. EXPOSE THESE THROUGH AN ENGAGING WAY.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Surveillance Capitalism: A form of capitalism using technology for its purposes. Providing free services that monitor user’s behaviour, often without their consent. The user’s personal information is commodified by businesses claiming their experience as a free raw material, this can then be used to predict how the user will behave in the future.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Newly available data sources have dramatically increased the quantity and variety of data available. Therefore, increasing economies of scope: increasing the variety of data that can be collected, and increasing economies of scale: a lot of these different data can be collected.
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Shoshana Zuboff’s, the main theorist in the subject, argues this is what Surveillance Capitalism needs to flourish, also that our emerging ‘sensor-based society’ will make surveillance capitalism more embedded and pervasive in our lives.
+                </p>
+                
+                <h2 class="project-post-subheading">My response to the brief</h2>
+                
+                <p class="project-paragraph-text">
+                    A Digital Omniscience Interface  – The State of Knowing everything, in this case, digital data collected about a user through the use of free services. This is what Surveillance Capitalists, such as Facebook and Google, aim to achieve, and this is what I will show through my project. 
+                </p>
+                
+                <p class="project-paragraph-text">
+                    Should we accept this data collection as the new normal in continuous data surveillance? 
+                </p>
+                
+                <p class="project-paragraph-text">
+                    My project aims to expose the variety and scale of data collection which can be used by surveillance capitalists. I place digital self at the centre of this exposé, revealing my digital self through social media, CCTV surveillance images, recorded audio data, online activity and wearable technology. 
+                </p>
+                
+                <h2 class="project-post-subheading">Website UX Flow</h2>
+                
+                <div class="project-post-image project-post-images-single">
+                    <img src="surveillance-capitalism-images/UX-flow-d.o.d.png"  alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(19)">
+                </div>
+                
+                <h2 class="project-post-subheading">Style Guide</h2>
+                
+                <div class="project-post-image project-post-images-single">
+                    <img src="surveillance-capitalism-images/Style-Guide-by-Fisnik-Islami.png" alt="Surveillance Capitalism Project by Fiz Islami"onclick="openModal();currentSlide(17)">
+                </div>  
+                
+                <div class="project-post-image project-post-images-single">
+                    <img src="surveillance-capitalism-images/Style-Guide-2-by-Fisnik-Islami.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(18)">
+                </div>
+                
+                <h2 class="project-post-subheading">Wireframes</h2>
+                
+                <div class="row">
+                    
+                    <div class="column">
+                        <img src="surveillance-capitalism-images/dashboard_overview_page%C2%80%C2%93_wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(1)">
+                        
+                        <img src="surveillance-capitalism-images/view-all-inferences-wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(2)">
+                        
+                        <img src="surveillance-capitalism-images/tutorial-wireframe-part-1.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(3)">
+                        
+                        <img src="surveillance-capitalism-images/tutorial-wireframe-part-3.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(4)">
+                    </div>
+                    
+                    <div class="column">
+                        <img src="surveillance-capitalism-images/Submit-an-inference-wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(5)">
+                        
+                        <img src="surveillance-capitalism-images/create-an-advert-wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(6)">
+                        
+                        <img src="surveillance-capitalism-images/tutorial-wireframe-part-2.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(7)">
+                        
+                    </div>
+                    
+                </div>
+                
+                <div id="myModal" class="modal">
+                  <span class="close cursor" onclick="closeModal()">&times;</span>
+                  <div class="modal-content">
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/dashboard_overview_page%C2%80%C2%93_wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>                   
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/view-all-inferences-wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>                 
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/tutorial-wireframe-part-1.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>               
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/tutorial-wireframe-part-3.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>             
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Submit-an-inference-wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>           
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/create-an-advert-wireframe.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>          
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/tutorial-wireframe-part-2.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Tutorial-Design.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Submit-an-Inference-Page-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Create-An-Advert-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Tutorial-Wireframe-Part-2-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Data-Overview-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/View-All-Inferences-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Tutorial-Wireframe-Part-1-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Tutorial-Wireframe-Part-3-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/D.O.D-Mobile.Designs.By.Fisnik.Islami.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Style-Guide-by-Fisnik-Islami.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/Style-Guide-2-by-Fisnik-Islami.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+                      
+                    <div class="mySlides">
+                      <div class="numbertext"></div>
+                      <img src="surveillance-capitalism-images/UX-flow-d.o.d.png" alt="Surveillance Capitalism Project by Fiz Islami">
+                    </div>
+
+                    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+                    <div class="caption-container">
+                      <p id="caption"></p>
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/dashboard_overview_page%C2%80%C2%93_wireframe.png" style="width:100%" onclick="currentSlide(1)" alt="Dashboard Overview Wireframe">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/view-all-inferences-wireframe.png" style="width:100%" onclick="currentSlide(2)" alt="View All Inferences Wireframe">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/tutorial-wireframe-part-1.png" style="width:100%" onclick="currentSlide(3)" alt="Tutorial Wireframe Part 1">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/tutorial-wireframe-part-3.png" style="width:100%" onclick="currentSlide(4)" alt="Tutorial Wireframe Part 3">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Submit-an-inference-wireframe.png" style="width:100%" onclick="currentSlide(5)" alt="Submit an Inference Wireframe">
+                    </div>
+                      
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/create-an-advert-wireframe.png" style="width:100%" onclick="currentSlide(6)" alt="Create an Advert Wireframe">
+                    </div>
+                      
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/tutorial-wireframe-part-2.png" style="width:100%" onclick="currentSlide(7)" alt="Tutorial Wireframe Part 2">
+                    </div>
+                      
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Tutorial-Design.png" style="width:100%" onclick="currentSlide(8)" alt="Tutorial page with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Submit-an-Inference-Page-with-style.png" style="width:100%" onclick="currentSlide(9)" alt="Submit an inference page with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Create-An-Advert-with-style.png" style="width:100%" onclick="currentSlide(10)" alt="Create an advert page with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Tutorial-Wireframe-Part-2-with-style.png" style="width:100%" onclick="currentSlide(11)" alt="Tutorial wireframe part 2 with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Data-Overview-with-style.png" style="width:100%" onclick="currentSlide(12)" alt="Dashboard overview with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/View-All-Inferences-with-style.png" style="width:100%" onclick="currentSlide(13)" alt="View all inferences page with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Tutorial-Wireframe-Part-1-with-style.png" style="width:100%" onclick="currentSlide(14)" alt="Tutorial wireframe part 1 with style">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Tutorial-Wireframe-Part-3-with-style.png" style="width:100%" onclick="currentSlide(15)" alt="Tutorial wireframe part 3 with style">
+                    </div>
+                      
+<!--
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/D.O.D-Mobile.Designs.By.Fisnik.Islami.png" style="width:100%" onclick="currentSlide(16)" alt="Mobile design">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Style-Guide-by-Fisnik-Islami.png" style="width:100%" onclick="currentSlide(17)" alt="Mobile design">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/Style-Guide-2-by-Fisnik-Islami.png" style="width:100%" onclick="currentSlide(18)" alt="Mobile design">
+                    </div>
+
+                    <div class="column-preview">
+                      <img class="demo cursor" src="surveillance-capitalism-images/UX-flow-d.o.d.png" style="width:100%" onclick="currentSlide(19)" alt="Mobile design">
+                    </div>
+-->
+                      
+                  </div>
+                </div>
+                
+                <h2 class="project-post-subheading">Incorporated Visual Design</h2>
+                
+                <div class="row">
+                    
+                    <div class="column">
+                        <img src="surveillance-capitalism-images/Tutorial-Design.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(8)">
+                        
+                        <img src="surveillance-capitalism-images/Submit-an-Inference-Page-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(9)">
+                        
+                        <img src="surveillance-capitalism-images/Create-An-Advert-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(10)">
+                        
+                        <img src="surveillance-capitalism-images/Tutorial-Wireframe-Part-2-with-style.png"  alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(11)">
+                    </div>
+                    
+                    <div class="column">
+                        <img src="surveillance-capitalism-images/Data-Overview-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(12)">
+                        
+                        <img src="surveillance-capitalism-images/View-All-Inferences-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(13)">
+                        
+                        <img src="surveillance-capitalism-images/Tutorial-Wireframe-Part-1-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(14)">
+                        
+                        <img src="surveillance-capitalism-images/Tutorial-Wireframe-Part-3-with-style.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(15)">
+                    </div>
+                    
+                </div>
+                
+                <h2 class="project-post-subheading">Mobile Design</h2>
+                
+                <div class="project-post-image project-post-images-single">
+                    <img src="surveillance-capitalism-images/D.O.D-Mobile.Designs.By.Fisnik.Islami.png" alt="Surveillance Capitalism Project by Fiz Islami" onclick="openModal();currentSlide(16)">
+                </div>
+                
+            </div>
+        
+        </div>
+        
+    </div>
+    
+    <div id="site-footer">
+        
+        <div id="site-footer-content">
+        
+            <div class="site-footer-container" id="site-footer-left">
+
+                <div id="footer-title">Thank you for visiting.</div>
+
+                <div id="footer-subtitle">Let's stay connected.</div>
+
+                <div id="footer-socials">
+
+                    <div class="social-icon">
+                        <a href="https://www.instagram.com/snikfi.design/" target="_blank">
+                            <img src="../assets/social-icons/instagram-social-icon.png" alt="Instagram">
+                        </a>
+                    </div>
+                    <div class="social-icon">
+                        <a href="https://www.linkedin.com/in/fiz-i/" target="_blank">
+                            <img src="../assets/social-icons/linkedin-social-icon.png" alt="LinkedIn">
+                        </a>
+                    </div>
+                    
+                    <div class="social-icon">
+                        <a href="https://www.youtube.com/channel/UCsTi08-4f5IOzDQbLODvpzg" target="_blank">
+                            <img src="../assets/social-icons/youtube-social-icon.png" alt="YouTube">
+                        </a>
+                    </div>
+                    
+
+                </div>
+
+                 
+
+                <div id="footer-copyright">
+                    <div class="copyright-info">
+                        Copyright &copy; <span id="copyright-date"></span> Fiz Islami. All Rights Reserved.<br><br>Images found on this site are not for public or private use or distribution.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="site-footer-container" id="site-footer-right">
+
+                <div id="footer-logo">
+                    <a href="https://snikfi.com/"><img src="../assets/logo/snikfi.design-logo-white.svg" alt="snikfi design logo"></a>
+                </div>
+
+            </div>
+            
+        </div>
+    
+    </div>
+    
+    <script>
+        
+            $(".project-post-images-single").click(function(){
+                $('.column-preview').hide();   
+                $('.caption-container').hide();   
+                $('.prev').hide();   
+                $('.next').hide();   
+//                $('.project-post-images-single img').css("margin-bottom", "200px"); 
+            });               
+        
+            $(".column").click(function(){
+                $('.column-preview').show();
+                $('.caption-container').show();
+                $('.prev').show();   
+                $('.next').show();
+            });   
+        
+            function openModal() {
+                document.getElementById("myModal").style.display = "block";
+            }
+
+            function closeModal() {
+              document.getElementById("myModal").style.display = "none";
+            }
+
+            var slideIndex = 1;
+            showSlides(slideIndex);
+
+            function plusSlides(n) {
+              showSlides(slideIndex += n);
+            }
+
+            function currentSlide(n) {
+              showSlides(slideIndex = n);
+            }
+
+            function showSlides(n) {
+              var i;
+              var slides = document.getElementsByClassName("mySlides");
+              var dots = document.getElementsByClassName("demo");
+              var captionText = document.getElementById("caption");
+              if (n > slides.length) {slideIndex = 1}
+              if (n < 1) {slideIndex = slides.length}
+              for (i = 0; i < slides.length; i++) {
+                  slides[i].style.display = "none";
+              }
+              for (i = 0; i < dots.length; i++) {
+                  dots[i].className = dots[i].className.replace(" active", "");
+              }
+              slides[slideIndex-1].style.display = "block";
+              dots[slideIndex-1].className += " active";
+              captionText.innerHTML = dots[slideIndex-1].alt;
+            }  
+    
+    </script>
+
+    <script src="../js/menu.js"></script>
+    <script src="../js/console-caption.js"></script>
+
+</body>
+
+</html>

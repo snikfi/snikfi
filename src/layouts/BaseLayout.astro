@@ -1,0 +1,230 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPage?: 'home' | 'about' | 'contact' | 'cv';
+  ogImage?: string;
+  ogImageAlt?: string;
+  articleSection?: string;
+  ogUpdatedTime?: string;
+}
+
+const {
+  title,
+  description = 'Explore the portfolio of Fiz Islami, a multidisciplinary UX/UI designer specialising in research, front-end development, and design systems.',
+  currentPage = 'home',
+  ogImage = '/assets/favicon/snikfi-thumbnail.jpg',
+  ogImageAlt = title,
+  articleSection = currentPage === 'home' ? 'Portfolio' : 'Home',
+  ogUpdatedTime = new Date().toISOString(),
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="index, follow" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Fiz Islami, UX/UI Designer and Developer" />
+  <meta name="keywords" content="UX design, UI design, front-end development, user research, design systems, Fiz Islami, portfolio, London" />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={ogImageAlt} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="snikfi | Fiz Islami" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="article:author" content="https://www.linkedin.com/in/fiz-i/" />
+  <meta property="article:section" content={articleSection} />
+  <meta property="og:updated_time" content={ogUpdatedTime} />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-180930687-1"></script>
+  <script is:inline data-astro-rerun>
+    const themeStorageKey = 'snikfi-theme';
+    const root = document.documentElement;
+
+    function applyStoredTheme() {
+      try {
+        const storedTheme = window.localStorage.getItem(themeStorageKey);
+        const theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
+        root.dataset.theme = theme;
+      } catch {
+        root.dataset.theme = 'dark';
+      }
+    }
+
+    function getCurrentTheme() {
+      try {
+        const storedTheme = window.localStorage.getItem(themeStorageKey);
+        return storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
+      } catch {
+        return 'dark';
+      }
+    }
+
+    function syncIncomingDocumentTheme(event) {
+      const incomingDocument = event?.newDocument;
+      if (!incomingDocument) return;
+
+      const theme = getCurrentTheme();
+      incomingDocument.documentElement.dataset.theme = theme;
+
+      const colorSchemeMeta = incomingDocument.querySelector('meta[name="color-scheme"]');
+      if (colorSchemeMeta) {
+        colorSchemeMeta.setAttribute('content', theme === 'light' ? 'light dark' : 'dark light');
+      }
+    }
+
+    applyStoredTheme();
+
+    document.addEventListener('astro:before-swap', syncIncomingDocumentTheme);
+    document.addEventListener('astro:page-load', applyStoredTheme);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'UA-180930687-1');
+  </script>
+
+  <ViewTransitions />
+</head>
+<body>
+  <a href="#main-content" class="skip-to-main">Skip to main content</a>
+  <Nav currentPage={currentPage} />
+  <main id="main-content">
+    <slot />
+  </main>
+  <Footer />
+
+  <!-- Scroll reveal observer — runs on every page load including navigations -->
+  <script>
+    function initReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.07, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener('astro:page-load', initReveal);
+  </script>
+
+  <script>
+    type TabTitleScrambleState = {
+      switchIntervalId?: number;
+      scrambleIntervalId?: number;
+      runId: number;
+    };
+
+    declare global {
+      interface Window {
+        __tabTitleScrambleState?: TabTitleScrambleState;
+      }
+    }
+
+    function initTabTitleScrambler() {
+      const titles = ['snikfi | Fiz Islami', 'fisnik | Fiz Islami'];
+      const scrambleChars = '!<>-_\\/[]{}=+*^?#________';
+
+      const state = window.__tabTitleScrambleState ?? { runId: 0 };
+      if (state.switchIntervalId) window.clearInterval(state.switchIntervalId);
+      if (state.scrambleIntervalId) window.clearInterval(state.scrambleIntervalId);
+
+      state.runId += 1;
+      window.__tabTitleScrambleState = state;
+
+      const thisRun = state.runId;
+      let currentTitle = 0;
+
+      const scrambleText = (original: string, target: string, step: number) => {
+        let scrambled = '';
+        const length = Math.max(original.length, target.length);
+
+        for (let i = 0; i < length; i++) {
+          const targetChar = target[i] || '';
+          if (i < step && targetChar) {
+            scrambled += targetChar;
+          } else if (targetChar) {
+            scrambled += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+          }
+        }
+
+        return scrambled;
+      };
+
+      const changeTitle = (targetTitle: string) => {
+        if (window.__tabTitleScrambleState?.runId !== thisRun) return;
+
+        const originalTitle = document.title;
+        let scrambleStep = 0;
+
+        if (state.scrambleIntervalId) window.clearInterval(state.scrambleIntervalId);
+
+        state.scrambleIntervalId = window.setInterval(() => {
+          if (window.__tabTitleScrambleState?.runId !== thisRun) {
+            if (state.scrambleIntervalId) window.clearInterval(state.scrambleIntervalId);
+            return;
+          }
+
+          if (scrambleStep <= targetTitle.length) {
+            document.title = scrambleText(originalTitle, targetTitle, scrambleStep);
+            scrambleStep++;
+          } else {
+            if (state.scrambleIntervalId) window.clearInterval(state.scrambleIntervalId);
+          }
+        }, 100);
+      };
+
+      state.switchIntervalId = window.setInterval(() => {
+        if (window.__tabTitleScrambleState?.runId !== thisRun) return;
+
+        currentTitle = (currentTitle + 1) % titles.length;
+        changeTitle(titles[currentTitle]);
+      }, 5000);
+    }
+
+    document.addEventListener('astro:page-load', initTabTitleScrambler);
+  </script>
+</body>
+</html>

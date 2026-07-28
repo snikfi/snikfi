@@ -1,0 +1,181 @@
+html{
+    font-family: Helvetica, sans-serif;
+    background-image: url("LL5.png");
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: black;
+}
+
+.video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%; 
+    min-height: 100%;
+}
+
+#lady-l-q-s-4:hover, #lady-l-q-s-5:hover, #lady-l-q-s-3:hover, #lady-l-q-s-6:hover, #lady-l-q-s-1:hover{
+    background-color: black;
+    color: white;
+}
+
+#lady-l-q-s-4:hover a, #lady-l-q-s-5:hover a, #lady-l-q-s-3:hover a, #lady-l-q-s-6:hover a, #lady-l-q-s-1:hover a{
+    color: white;
+}
+
+h1{
+    font-size: 2em;
+    color: white;
+}
+
+h4{
+    color: white;
+    font-weight: 100;
+    font-size: 0.9em;
+}
+
+.snifki{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    padding: 8px;
+    font-size: 0.8em;
+    background-color: rgba(0,0,0,0.2);
+    color: white;
+    border-radius: 10px 10px 0 0;;
+}
+
+.snifki-mobile{
+    visibility: hidden;
+}
+
+.container{
+    width: 50%;
+    margin-top: 10vh;
+    margin-left: auto;;
+    margin-right: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+#main-table{
+    font-size: 1em;
+}
+
+.table-container{
+    padding: 32px;
+    box-shadow: 0 0 1rem 0 rgba(0,0,0,0.2);
+    position: relative;
+    background: inherit;
+    overflow: hidden;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.table-container:before{
+    content: "";
+    position: absolute;
+    background: inherit;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    box-shadow: inset 0 0 200px rgba(255,255,255,0.5);
+    filter: blur(10px);
+    margin: -20px;
+    z-index: -1;
+}
+
+table{
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+tr{
+  height: 4vw;
+}
+
+
+    /*  if the TABLE is 100% why doesn't it fill the whole width of the browser?
+    If you look at the HTML you will see that the table is INSIDE a DIV and that DIV has a fixed width
+    controlled by the style class 'centre_column' */
+
+    /*  aligns the labels and cell contents to the left, but pushed them away from the edges
+    this makes them quicker to read than if they were pushed hard to the edges. Try modifying the padding
+    and see hwat happens */
+    th,
+    td {
+      text-align: left;
+      padding: 16px;
+    }
+
+    /* All elements in an HTML document are NODES in a TREE called the Document Object Model (DOM)
+    So every element is the child of some other element and the PARENT of any element contained inide it.
+    See this page for more details https://www.w3schools.com/js/js_htmldom.asp*/
+    tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #cacaca;
+    }
+
+    /*  the Table Heading, note that to change the font colour you just say 'color' as this applies to all
+    FOREGROUND elements, background-color should be obvious*/
+    th {
+      background-color: #2C68F9;
+      color: white;
+    }
+
+a{
+    color: black;
+}
+
+#name{
+    color: white;
+    text-decoration: none;
+}
+
+@media (max-width: 1000px){
+    
+    .container{
+        width: 90%;
+        margin: auto;
+        padding: 0;
+    }
+    
+    .table-container{
+        margin-top: 5vh;
+        padding: 12px;
+    }
+    
+    table{
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+    }
+    
+    th, td {
+        text-align: left;
+        padding: 12px;
+    }
+    
+    .snifki{
+        visibility: hidden;
+    }
+    
+    .snifki-mobile{
+        visibility: visible;
+        position: absolute;
+        bottom: 0;
+        margin-left: 4vw;
+        margin-top: 4vw;
+        padding: 8px;
+        font-size: 0.8em;
+        background-color: rgba(0,0,0,0.2);
+        color: white;
+        border-radius: 10px 10px 0 0;;
+    }
+
+}

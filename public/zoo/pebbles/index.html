@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pebbles | snikfiZoo</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="See what Pebbles is up to." />
+    <meta name="keywords"
+        content="user interface design, user experience design, zoo, interface design, experience design, designer, UI design, UX design, snikfi, Fiz, Islami, Fiz Islami, snikfi design, design, portfolio, london, united kingdom" />
+    <meta name="author" content="snikfi.com by Fiz Islami" />
+
+    <meta property="og:title" content="Pebbles | snikfi Zoo">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="See what Pebbles is up to.">
+    <meta property="og:site_name" content="snikfi | Fiz Islami">
+    <meta property="og:locale" content="en_GB">
+    <meta property="article:author" content="https://www.linkedin.com/in/fiz-i/">
+    <meta property="article:section" content="Home">
+    <meta property="og:url" content="https://www.snikfi.com/zoo">
+    <meta property="og:image" content="../assets/pebbles.png" />
+
+    <script type="text/javascript" src="../js/jquery-3.1.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <meta http-equiv="refresh" content="60" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-icon.png" />
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-180930687-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-180930687-1');
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Article",
+        "url": "https://snikfi.com/zoo/pebbles/",
+        "publisher": {
+            "@type": "Person",
+            "name": "Pebbles | snikfiZoo",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://snikfi.com/zoo/assets/pebbles.png"
+            }
+        },
+        "datePublished": "2024-09-14T15:30:00Z",
+        "dateModified": "2024-09-14T15:30:00Z",
+        "headline": "Pebbles | snikfiZoo",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://snikfi.com/zoo/assets/pebbles.png",
+            "width": 1921,
+            "height": 1081
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Fiz Islami"
+        },
+        "mainEntityOfPage": "https://snikfi.com/zoo/pebbles/"
+    }
+    </script>
+
+    <style type="text/css">
+        html {
+            background-color: rgb(19, 19, 19);
+            color: #ffffff;
+            font-family: "Lexend", sans-serif;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .camera-feed {
+            position: relative;
+        }
+
+        .enlarged {
+            width: 100vw !important;
+            height: 100vh !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .enlarged video {
+            width: 100%;
+            height: 100%;
+        }
+
+        .cam-name {
+            position: absolute;
+            width: 30%;
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 32px 0;
+            font-size: 26px;
+            box-sizing: border-box;
+            text-transform: capitalize;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 40px;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+        }
+
+        .back {
+            position: absolute;
+            width: 30%;
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 32px 0;
+            font-size: 26px;
+            box-sizing: border-box;
+            text-transform: capitalize;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 40px;
+            bottom: 0;
+            z-index: 999;
+        }
+
+        /* Media query for tablet view */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .cam-name {
+                width: 30%;
+                padding: 32px 0;
+                font-size: 16px;
+                border-top-left-radius: 100px;
+                border-bottom-left-radius: 40px;
+            }
+
+            .back {
+                width: 30%;
+                padding: 32px 0;
+                font-size: 16px;
+            }
+        }
+
+
+        /* Media query for phone view */
+        @media (max-width: 600px) {
+            .cam-name {
+                width: 40%;
+                padding: 26px 0;
+                font-size: 14px;
+                border-top-left-radius: 100px;
+                border-bottom-left-radius: 40px;
+            }
+
+            .back {
+                width: 40%;
+                padding: 26px 0;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="my-container">
+        <div class="camera-feed enlarged">
+            <a href="../">
+                <div class="back">Go Back to the Zoo</div>
+            </a>
+            <div class="cam-name">Pebbles the Penguin</div>
+            <video class="no-hover" id="penguinCam" autoplay loop muted width="100%" style="margin: auto"
+                poster="../assets/pebbles-loading.png"></video>
+        </div>
+    </div>
+
+    <script>
+        if (Hls.isSupported()) {
+            var video = document.getElementById('penguinCam');
+            var hls = new Hls();
+            hls.loadSource('https://zssd-penguin.hls.camzonecdn.com/CamzoneStreams/zssd-penguin/Playlist.m3u8');
+            hls.attachMedia(video);
+            hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                video.play();
+            });
+        }
+    </script>
+</body>
+
+</html>

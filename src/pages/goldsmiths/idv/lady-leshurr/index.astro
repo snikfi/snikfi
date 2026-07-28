@@ -1,0 +1,182 @@
+---
+import ProjectLayout from '../../../../layouts/ProjectLayout.astro';
+---
+
+<ProjectLayout
+  title="Top 5 Songs by Lady Leshurr | Fiz Islami"
+  description="Interactive table displaying Lady Leshurr's top 5 songs with video previews."
+  projectTitle="Top 5 Songs by Lady Leshurr"
+  ogImage="../../../assets/project-thumbnails/Top%205%20Lady%20Leshurr%20Songs%20by%20snikfi%20design%20Fisnik%20Islami.gif"
+>
+
+  <div class="project-actions">
+    <a href="https://www.instagram.com/imladyleshurr/" class="btn" target="_blank" rel="noopener noreferrer">Lady Leshurr Instagram</a>
+  </div>
+
+  <p class="prose">
+    This project presents an interactive table displaying Lady Leshurr's top 5 songs ranked by YouTube views and engagement metrics. Hover over each row to preview a clip from the music video.
+  </p>
+
+  <div class="lady-leshurr-container">
+    <video autoplay loop class="lady-leshurr-video" id="ll4">
+      <source src="/goldsmiths/idv/lady-leshurr/assets/ll4.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <video autoplay loop class="lady-leshurr-video" id="ll5">
+      <source src="/goldsmiths/idv/lady-leshurr/assets/ll5.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <video autoplay loop class="lady-leshurr-video" id="ll3">
+      <source src="/goldsmiths/idv/lady-leshurr/assets/ll3.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <video autoplay loop class="lady-leshurr-video" id="ll6">
+      <source src="/goldsmiths/idv/lady-leshurr/assets/ll6.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <video autoplay loop class="lady-leshurr-video" id="ll1">
+      <source src="/goldsmiths/idv/lady-leshurr/assets/ll1.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <table class="lady-leshurr-table">
+      <thead>
+        <tr>
+          <th>Song</th>
+          <th>YouTube Views</th>
+          <th>Like to Dislike Ratio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="lady-l-song" data-video="ll4">
+          <td><a href="https://www.youtube.com/watch?v=FyodeHtVvkA&ab_channel=LadyLeshurr" target="_blank" rel="noopener noreferrer">Queen's Speech 4</a></td>
+          <td>61 million</td>
+          <td>27:1</td>
+        </tr>
+        <tr class="lady-l-song" data-video="ll5">
+          <td><a href="https://www.youtube.com/watch?v=7DCXiaXa6ow" target="_blank" rel="noopener noreferrer">Queen's Speech 5</a></td>
+          <td>30 million</td>
+          <td>44:1</td>
+        </tr>
+        <tr class="lady-l-song" data-video="ll3">
+          <td><a href="https://www.youtube.com/watch?v=PVeT27F8CPY" target="_blank" rel="noopener noreferrer">Queen's Speech 3</a></td>
+          <td>17 million</td>
+          <td>50:1</td>
+        </tr>
+        <tr class="lady-l-song" data-video="ll6">
+          <td><a href="https://www.youtube.com/watch?v=Twetae-HwCE" target="_blank" rel="noopener noreferrer">Queen's Speech 6</a></td>
+          <td>9.2 million</td>
+          <td>41:1</td>
+        </tr>
+        <tr class="lady-l-song" data-video="ll1">
+          <td><a href="https://www.youtube.com/watch?v=9yyZBLvLDFE" target="_blank" rel="noopener noreferrer">Queen's Speech 1</a></td>
+          <td>8.2 million</td>
+          <td>55:1</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="lady-leshurr-hint">Hover over table rows for song preview</p>
+  </div>
+
+  <style>
+    .lady-leshurr-container {
+      position: relative;
+      margin: var(--space-8) 0;
+    }
+
+    .lady-leshurr-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-4) 0;
+      background: var(--color-bg-hover);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .lady-leshurr-table thead {
+      background: var(--color-bg-active);
+    }
+
+    .lady-leshurr-table th {
+      padding: var(--space-3);
+      text-align: left;
+      font-weight: var(--weight-semibold);
+      color: var(--color-accent);
+      border-bottom: 2px solid var(--color-accent);
+    }
+
+    .lady-leshurr-table td {
+      padding: var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-text);
+    }
+
+    .lady-leshurr-table a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: opacity var(--ease-base);
+    }
+
+    .lady-leshurr-table a:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .lady-l-song {
+      cursor: pointer;
+      transition: background-color var(--ease-base);
+    }
+
+    .lady-l-song:hover {
+      background-color: var(--color-bg-active);
+    }
+
+    .lady-leshurr-video {
+      display: none;
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-4);
+    }
+
+    .lady-leshurr-hint {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-style: italic;
+    }
+  </style>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const videos = document.querySelectorAll<HTMLVideoElement>('.lady-leshurr-video');
+      const rows = document.querySelectorAll<HTMLTableRowElement>('.lady-l-song');
+
+      rows.forEach((row) => {
+        const videoId = row.dataset.video;
+        const video = document.getElementById(videoId) as HTMLVideoElement;
+
+        row.addEventListener('mouseover', () => {
+          if (video) {
+            videos.forEach((v) => (v.style.display = 'none'));
+            video.style.display = 'block';
+            video.play();
+          }
+        });
+
+        row.addEventListener('mouseout', () => {
+          if (video) {
+            video.pause();
+          }
+        });
+      });
+    });
+  </script>
+
+</ProjectLayout>
