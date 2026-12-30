@@ -1,0 +1,3 @@
+# The first Arti page lost its styling, so send people to the current one
+/arti/arti      /arti/  301!
+/arti/arti/     /arti/  301!

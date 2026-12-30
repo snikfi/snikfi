@@ -1,0 +1,66 @@
+---
+// Defa's five rating faces, drawn with the same shapes and colours as the app.
+const shape = 'M166 108H248A148 148 0 0 1 248 404H166A34 34 0 0 1 132 370V142A34 34 0 0 1 166 108Z';
+const faces = [
+  { label: 'Very difficult', mouth: 'M190 322C208 232 304 232 322 322' },
+  { label: 'Difficult exit', mouth: 'M196 306C216 254 296 254 316 306' },
+  { label: 'Okay', mouth: 'M196 280H316' },
+  { label: 'Good', mouth: 'M190 256C210 330 302 330 322 256' },
+  { label: 'Satisfying', mouth: 'M184 238H328C322 356 190 356 184 238Z' },
+];
+---
+
+<ul class="faces" aria-label="Defa’s five ratings">
+  {faces.map(({ label, mouth }, i) => (
+    <li class={`face-${i + 1}`}>
+      <svg viewBox="132 108 264 296" aria-hidden="true">
+        <path class="shape" d={shape} />
+        <path class="mouth" d={mouth} />
+      </svg>
+      <span>{label}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+.faces {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.faces li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.faces svg { width: 100%; max-width: 4.5rem; height: auto; }
+.mouth { fill: none; stroke: #0c2b28; stroke-width: 38; stroke-linecap: round; }
+.face-1 .shape { fill: #c2473d; }
+.face-2 .shape { fill: #ef9a5b; }
+.face-3 .shape { fill: #f0c95c; }
+.face-4 .shape { fill: #7cc4ba; }
+.face-5 .shape { fill: #1b9b90; }
+:global(html[data-theme='light']) .face-5 .shape { fill: #0f766e; }
+.face-1 .mouth { stroke: #ffffff; }
+.face-5 .mouth { fill: #ffffff; stroke: #ffffff; stroke-width: 16; stroke-linejoin: round; }
+
+@media (max-width: 40em) {
+  .faces { gap: var(--space-2); }
+  .faces li { font-size: var(--text-xs); }
+}
+
+/* A small phone with very large text */
+@media (max-width: 16em) {
+  .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>

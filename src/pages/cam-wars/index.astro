@@ -1,49 +1,60 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Tldr from '../../components/Tldr.astro';
 ---
 
 <ProjectLayout
   title="Exposing Unsecured CCTV | Fiz Islami"
   description="Cam Wars — an interface that exposes unsecured CCTV feeds from around the world."
-  projectTitle="Cam Wars — Exposing Unsecured CCTV"
+  projectTitle="Cam Wars"
+  projectSubtitle="Explore and expose surveillance methods in our society today, and how they may impact our privacy."
   ogImage="cam-wars-responsive-design.jpg"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://snikfi.wixsite.com/mysite/blog/categories/unsecured-cctv" class="btn" target="_blank" rel="noopener noreferrer">Read Blog Posts</a>
     <a href="https://cam-wars.netlify.app/" class="btn" target="_blank" rel="noopener noreferrer">Website Outcome</a>
     <a href="#interface-film" class="btn">Interface Film</a>
     <a href="#graduation-showcase" class="btn">Graduation Showcase</a>
-  </div>
+  </Fragment>
 
-  <h2 class="section-title">Explore and expose surveillance methods in our society today, and how they may impact our privacy.</h2>
+  <img src="/cam-wars/cam-wars.jpg" alt="Cam Wars Interface" class="project-img" width="1920" height="1080" />
 
-  <img src="/cam-wars/cam-wars.jpg" alt="Cam Wars Interface" class="project-img" />
+  <Tldr>
+    <li>Cam Wars is an interface that exposes unsecured CCTV feeds from around the world.</li>
+    <li>The owners of these cameras usually don’t realise that anybody can watch them.</li>
+    <li>Six feeds play at once, and you vote on questions such as ‘Whose house is prettier?’</li>
+    <li>I also directed a film about the issue.</li>
+    <li>I wanted people to remember to change the default login on their cameras.</li>
+  </Tldr>
 
+  <h2 class="section-title">The problem</h2>
   <p class="prose">
     A quick internet search of 'view online CCTV cameras' exposes lists of unsecured cameras streaming, usually without the realisation of the CCTV owners. You can log into these systems using default security credentials. It's worrying to see these websites exposing the live visual feeds as well as the IP address, location coordinates and postcode of these victims, making them readily available online for anybody to view.
   </p>
   <p class="prose">
     Mark Zuckerberg argues we live in a post-privacy world where privacy shouldn't be a concern since it no longer exists anymore. To what extent is this true? Privacy concerns are dominating current affairs. Think about how many CCTV cameras you walked past today. If you walked along a high street, got on the bus, or even passed your neighbour's house, you've probably been snapped. Doesn't this concern you? Whilst this may be a form of privacy being breached, many may not realise these systems are present and go about their day normally. What does this say about the society we live in, and how the public views these systems?
   </p>
+
+  <h2 class="section-title">The idea</h2>
   <p class="prose">
     I have developed an interface which exposes CCTV feeds from around the world, categorising them into groups such as house cams, office cams, road cams and public spaces cameras. The interface displays six feeds in one go and poses novelty questions such as 'Whose house is prettier?' and 'Whose slacking off?' — questions aiming to gamify the interface.
   </p>
 
-  <h2 class="section-title">The Interface</h2>
-  <img src="/cam-wars/cam-wars-interface.jpg" alt="Cam Wars Interface" class="project-img" />
+  <h2 class="section-title">The interface</h2>
+  <img src="/cam-wars/cam-wars-interface.jpg" alt="Cam Wars Interface" class="project-img" width="1920" height="1126" loading="lazy" decoding="async" />
   <p class="prose">
     The interface takes inspiration from CCTV viewing interfaces. I discovered that camera feeds usually take up the majority of the screen, leaving limited white space. Interface elements, such as buttons and menus, are hidden and only displayed when the mouse is moved in close proximity to the element. In my design, the vote buttons are hidden till the mouse moves over the particular feed.
   </p>
-  <img src="/cam-wars/cam-wars.gif" alt="Cam Wars Interface animated" class="project-img" />
+  <img src="/cam-wars/cam-wars.gif" alt="Cam Wars Interface animated" class="project-img" width="480" height="306" loading="lazy" decoding="async" />
 
-  <h2 class="section-title">Responsive Design</h2>
-  <img src="/cam-wars/cam-wars-responsive-design.jpg" alt="Cam Wars Responsive Design" class="project-img" />
+  <h2 class="section-title">Responsive design</h2>
+  <img src="/cam-wars/cam-wars-responsive-design.jpg" alt="Cam Wars Responsive Design" class="project-img" width="1920" height="956" loading="lazy" decoding="async" />
   <p class="prose">
     I changed how the 'vote' button behaves. It now constantly appears, whereas on the computer interface it disappears and appears on mouseover. The menu is located on the top, with the four categories evenly divided in size based on the viewport width.
   </p>
 
-  <h2 class="section-title" id="interface-film">The Interface Film</h2>
+  <h2 class="section-title" id="interface-film">The interface film</h2>
   <p class="prose">
     I directed an interface film which explores the issue of unsecured cameras, providing statistics, exploring news articles which discuss the issue, and also demonstrating access to unsecured systems.
   </p>
@@ -57,7 +68,7 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     My main intentions with this project were to help those affected by unsecured CCTV. During my research, I found out people buy CCTV systems, plug them in, scan a QR code to access the live feed, and that's it. People didn't realise the possible consequences of connecting these systems to the internet. I hoped that by exposing unsecured cameras, those affected will remember to make sure they change their default login credentials.
   </p>
 
-  <h2 class="section-title" id="graduation-showcase">Graduation Showcase</h2>
+  <h2 class="section-title" id="graduation-showcase">Graduation showcase</h2>
   <div class="video-wrap">
     <iframe src="https://player.vimeo.com/video/448711485?h=0470da5d5f" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Cam Wars Graduation Showcase"></iframe>
   </div>

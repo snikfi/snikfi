@@ -1,54 +1,75 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Tldr from '../../components/Tldr.astro';
 ---
 
 <ProjectLayout
   title="Pollution Powder | Fiz Islami"
   description="A data visualisation project exposing individuals to the issue of air pollution through physical powder visualisations."
   projectTitle="Pollution Powder"
+  projectSubtitle="London’s air pollution, shown through coloured powder."
   ogImage="./pollution-powder-images/all-spreads-mockup-pollution-powder.png"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://snikfi.wixsite.com/mysite/blog/categories/data-for-change" class="btn" target="_blank" rel="noopener noreferrer">Blog Posts</a>
     <a href="#pollution-powder-videos" class="btn">Watch Videos</a>
     <a href="#pollution-powder-magazine" class="btn">Magazine Design</a>
-  </div>
+  </Fragment>
 
-  <img src="/pollution-powder/pollution-powder-images/elephant-and-castle-vis-photo.jpg" alt="Pollution Powder Visualisation" class="project-img" />
+  <img src="/pollution-powder/pollution-powder-images/elephant-and-castle-vis-photo.jpg" alt="Pollution Powder Visualisation" class="project-img" width="1920" height="1280" />
 
+  <Tldr>
+    <li>Pollution Powder turns air pollution into something people can see.</li>
+    <li>Each colour of powder shows a different pollutant, such as nitrogen dioxide or ozone.</li>
+    <li>The images show Elephant &amp; Castle, Euston, Old Street and Westminster.</li>
+    <li>The objects in the middle were collected from each place.</li>
+    <li>I designed a magazine for the results, with QR codes that open the videos.</li>
+  </Tldr>
+
+  <h2 class="section-title">The idea</h2>
   <p class="prose">
     Pollution Powder is a data visualisation project which aims to expose individuals to the issue of air pollution in our world today. Pollution Powder takes a physical visualisation approach, showing pollutant data, such as nitrogen dioxide, nitrogen oxide, ozone and particular matter through different coloured powder. Whilst the majority of air pollution is invisible, it may seem difficult for individuals to understand the effects it has on our health and our environment. Therefore I created this project to turn pollution, something usually intangible into something people can see.
   </p>
+
+  <h2 class="section-title">Turning data into powder</h2>
   <p class="prose">
     I have also overexaggerated the look of pollution in my visualisation as all pollutants are shown through powder. I have manifested my results in the form of a series of images as each image visualises the data for a different area. At the centre of each image are some objects I've collected from the areas. For example, the Elephant &amp; Castle image shows some rocks and debris collected from the air pollution monitoring site.
   </p>
 
-  <h2 class="section-title">Visualisation Images</h2>
+  <h2 class="section-title">The four places</h2>
 
-  <h3 class="section-heading-sm">Elephant &amp; Castle</h3>
-  <img src="/pollution-powder/pollution-powder-images/elephant-and-castle-vis-photo.jpg" alt="Elephant & Castle Pollution Powder Visualisation" class="project-img" />
+  <figure class="project-figure">
+    <img src="/pollution-powder/pollution-powder-images/elephant-and-castle-vis-photo.jpg" alt="Elephant & Castle Pollution Powder Visualisation" class="project-img" width="1920" height="1280" loading="lazy" decoding="async" />
+    <figcaption>Elephant &amp; Castle</figcaption>
+  </figure>
 
-  <h3 class="section-heading-sm">Euston</h3>
-  <img src="/pollution-powder/pollution-powder-images/euston-vis-photo.jpg" alt="Euston Pollution Powder Visualisation" class="project-img" />
+  <figure class="project-figure">
+    <img src="/pollution-powder/pollution-powder-images/euston-vis-photo.jpg" alt="Euston Pollution Powder Visualisation" class="project-img" width="1920" height="1080" loading="lazy" decoding="async" />
+    <figcaption>Euston</figcaption>
+  </figure>
 
-  <h3 class="section-heading-sm">Old Street</h3>
-  <img src="/pollution-powder/pollution-powder-images/old-street-vis-photo.jpg" alt="Old Street Pollution Powder Visualisation" class="project-img" />
+  <figure class="project-figure">
+    <img src="/pollution-powder/pollution-powder-images/old-street-vis-photo.jpg" alt="Old Street Pollution Powder Visualisation" class="project-img" width="1920" height="1080" loading="lazy" decoding="async" />
+    <figcaption>Old Street</figcaption>
+  </figure>
 
-  <h3 class="section-heading-sm">Westminster</h3>
-  <img src="/pollution-powder/pollution-powder-images/westminster-vis-photo.jpg" alt="Westminster Pollution Powder Visualisation" class="project-img" />
+  <figure class="project-figure">
+    <img src="/pollution-powder/pollution-powder-images/westminster-vis-photo.jpg" alt="Westminster Pollution Powder Visualisation" class="project-img" width="1920" height="1280" loading="lazy" decoding="async" />
+    <figcaption>Westminster</figcaption>
+  </figure>
 
-  <h2 class="section-title" id="pollution-powder-magazine">The Magazine</h2>
-  <img src="/pollution-powder/pollution-powder-images/mockup-pollution-powder.png" alt="Pollution Powder Magazine Mockup" class="project-img" />
-  <img src="/pollution-powder/pollution-powder-images/all-spreads-mockup-pollution-powder.png" alt="Pollution Powder All Spreads" class="project-img" />
-  <img src="/pollution-powder/pollution-powder-images/magazine-overview.png" alt="Pollution Powder Magazine Overview" class="project-img" />
-  <img src="/pollution-powder/pollution-powder-images/left-and-right-spread-magazine.jpg" alt="Pollution Powder Magazine Spread" class="project-img" />
+  <h2 class="section-title" id="pollution-powder-magazine">The magazine</h2>
+  <img src="/pollution-powder/pollution-powder-images/mockup-pollution-powder.png" alt="Pollution Powder Magazine Mockup" class="project-img" width="1920" height="1073" loading="lazy" decoding="async" />
+  <img src="/pollution-powder/pollution-powder-images/all-spreads-mockup-pollution-powder.png" alt="Pollution Powder All Spreads" class="project-img" width="1920" height="1440" loading="lazy" decoding="async" />
+  <img src="/pollution-powder/pollution-powder-images/magazine-overview.png" alt="Pollution Powder Magazine Overview" class="project-img" width="1211" height="608" loading="lazy" decoding="async" />
+  <img src="/pollution-powder/pollution-powder-images/left-and-right-spread-magazine.jpg" alt="Pollution Powder Magazine Spread" class="project-img" width="1920" height="1358" loading="lazy" decoding="async" />
 
   <p class="prose">
     On the left spread, you see an abstract visualisation of where each powder landed, and how much of it there was out of 100%. Below that there is some information on the objects in the centre and a map showing the location. On the right is the data visualisation image result as well as a QR code you can scan to take you to the video which shows the making of that data visualisation.
   </p>
 
-  <h2 class="section-title" id="pollution-powder-videos">The Videos</h2>
+  <h2 class="section-title" id="pollution-powder-videos">The videos</h2>
   <p class="prose">These videos show the process I took when throwing the powder over the objects.</p>
 
   <div class="video-wrap">

@@ -1,5 +1,6 @@
 ---
 import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import Tldr from '../../../components/Tldr.astro';
 ---
 
 <ProjectLayout
@@ -10,15 +11,28 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
   ogImage="../thesis/assets/Masters-Thesis.png"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://drive.google.com/file/d/1pBN-MDaDA4f7zzXvESzZ6O-BsxMeaPjm/view?usp=sharing" class="btn" target="_blank" rel="noopener noreferrer">Download PDF</a>
     <a href="https://drive.google.com/file/d/1LPrlPVDFbj5vFXSFL0yA4c-gYY89NYEY/view?usp=sharing" class="btn" target="_blank" rel="noopener noreferrer">Read my Thesis</a>
     <a href="https://app.maze.co/report/20wslwokqr4eaiq" class="btn" target="_blank" rel="noopener noreferrer">Maze Report</a>
     <a href="#conferencePoster" class="btn">Conference Poster</a>
     <a href="#thesis-presentation" class="btn">Watch Presentation</a>
+  </Fragment>
+
+  <div class="project-img-bg">
+    <img src="/goldsmiths/thesis/assets/bee-abstraction-image.png" alt="Bee abstraction, 1 step at a time" width="1621" height="258" />
   </div>
 
-  <h2 class="section-title">Overview of role as a UX Researcher</h2>
+  <Tldr>
+    <li>This was my Master’s thesis in User Experience Engineering.</li>
+    <li>I tested how abstract an interface can get before neurodivergent users struggle with it.</li>
+    <li>I recruited 44 participants for the main study, which had 50 short tasks across five levels of abstraction.</li>
+    <li>The interface that looks like today’s messaging apps scored the highest, at 86%.</li>
+    <li>Photographs scored higher than location or unfamiliar icons, at 66%.</li>
+  </Tldr>
+
+  <h2 class="section-title">My role</h2>
+  <p class="prose"><strong>UX Researcher</strong></p>
   <ul class="project-list">
     <li>Explored secondary research into topics visual abstraction, conceptual models &amp; designing accessibly for neurodiverse users.</li>
     <li>Explored issues presented by current messaging interfaces such as Messages app on iPhone, WhatsApp, et cetera.</li>
@@ -31,9 +45,7 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     <li>Research results were presented in a written report as conclusions and recommendations.</li>
   </ul>
 
-  <img src="/goldsmiths/thesis/assets/bee-abstraction-image.png" alt="Bee abstraction, 1 step at a time" class="project-img" />
-
-  <h2 class="section-title">The research question:</h2>
+  <h2 class="section-title">The research question</h2>
   <p class="prose">
     <strong>How can visual abstraction affect neurodivergent users' ability to navigate interfaces, and how may this impact their independence?</strong>
   </p>
@@ -95,7 +107,7 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     </tbody>
   </table>
 
-  <h2 class="section-title">Study 1 (Pilot)</h2>
+  <h2 class="section-title">Study 1, the pilot</h2>
   <p class="prose"><strong>Pilot survey, distributed to neurodivergent and neurotypical participants, recruited through Prolific.</strong></p>
   <ul class="project-list">
     <li>Gain an understanding of what can influence a user's ability to navigate an interface.</li>
@@ -105,8 +117,8 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     <li>The pilot also tested how a remote study could work and whether it was feasible to collect the data required.</li>
   </ul>
 
-  <h2 class="section-title">Iconography / concepts presented — multiple-choice selection</h2>
-  <img src="/goldsmiths/thesis/assets/pilot-study.png" alt="Pilot Study Survey" class="project-img" />
+  <h2 class="section-title">Iconography and concepts</h2>
+  <img src="/goldsmiths/thesis/assets/pilot-study.png" alt="Pilot Study Survey" class="project-img" width="1920" height="711" loading="lazy" decoding="async" />
   <p class="prose">
     The study presented iconography and concepts found in messaging interfaces through real-life representations and elements. Participants selected from a multiple-choice list what they believed was presented.
   </p>
@@ -118,18 +130,17 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
   </p>
   <p class="prose">Nonetheless, the results helped inform the main study creation.</p>
 
-  <h2 class="section-title">Study 2 (Main)</h2>
-  <h2 class="section-title" style="border-color: var(--color-text-subtle); font-size: var(--text-base);">
-    50 tasks distributed to neurodivergent individuals<br />
+  <h2 class="section-title">Study 2, the main study</h2>
+  <p class="prose">
+    <strong>50 tasks distributed to neurodivergent individuals<br />
     Participants click on interface to complete task<br />
-    Designed in Figma, hosted on Maze — remote
-  </h2>
-
+    Designed in Figma, hosted on Maze — remote</strong>
+  </p>
   <p class="prose">
     Tasks: recording a voice note; sending a message; making a video call; making a voice call; attaching an emoji; dictating a message; attaching a photo; reacting to a message; viewing contact details; exiting a text chat.
   </p>
 
-  <img src="/goldsmiths/thesis/assets/main-study-sections.png" alt="Main study sections" class="project-img" />
+  <img src="/goldsmiths/thesis/assets/main-study-sections.png" alt="Main study sections" class="project-img" width="1920" height="700" loading="lazy" decoding="async" />
 
   <ul class="project-list">
     <li>50 short tasks were designed and presented through 5 sections for the main study.</li>
@@ -139,8 +150,8 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     <li>A remote study was essential as it was not ethical to bring people with disabilities on location during a health emergency.</li>
   </ul>
 
-  <h2 class="section-title">Study Sections</h2>
-  <img src="/goldsmiths/thesis/assets/main-study-section-descriptions.png" alt="Main study sections descriptions" class="project-img" />
+  <h2 class="section-title">Study sections</h2>
+  <img src="/goldsmiths/thesis/assets/main-study-section-descriptions.png" alt="Main study sections descriptions" class="project-img" width="1702" height="989" loading="lazy" decoding="async" />
 
   <p class="prose">
     As this is a scientific thesis, the outcome is not a designed artefact but rather the outcome of a research study. I employed research methods such as surveys and tasks for participants to complete and then analysed the results.
@@ -154,20 +165,26 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
   <p class="prose">Level 3 tested the participant's ability to navigate an interface through images. Investigating whether the participant could understand what images depict and what action they may perform on the interface.</p>
   <p class="prose">Finally, level four presents significantly abstracted icons to test whether participants could select the correct icon to complete the task from a list of unfamiliar icons.</p>
 
-  <h2 class="section-title">Study Results</h2>
-  <img src="/goldsmiths/thesis/assets/main-study-section-1-results.png" alt="Main study section 1 results" class="project-img" style="border: 1px solid var(--color-border-hover);" />
-  <img src="/goldsmiths/thesis/assets/main-study-section-2-results.png" alt="Main study section 2 results" class="project-img" style="border: 1px solid var(--color-border-hover);" />
-  <img src="/goldsmiths/thesis/assets/main-study-section-3-results.png" alt="Main study section 3 results" class="project-img" style="border: 1px solid var(--color-border-hover);" />
-  <img src="/goldsmiths/thesis/assets/main-study-section-4-results.png" alt="Main study section 4 results" class="project-img" style="border: 1px solid var(--color-border-hover);" />
-  <img src="/goldsmiths/thesis/assets/main-study-section-5-results.png" alt="Main study section 5 results" class="project-img" style="border: 1px solid var(--color-border-hover);" />
+  <h2 class="section-title">Study results</h2>
+  <img src="/goldsmiths/thesis/assets/main-study-section-1-results.png" alt="Main study section 1 results" class="project-img" style="border: 1px solid var(--color-border-hover);" width="1920" height="1080" loading="lazy" decoding="async" />
+  <img src="/goldsmiths/thesis/assets/main-study-section-2-results.png" alt="Main study section 2 results" class="project-img" style="border: 1px solid var(--color-border-hover);" width="1920" height="1080" loading="lazy" decoding="async" />
+  <img src="/goldsmiths/thesis/assets/main-study-section-3-results.png" alt="Main study section 3 results" class="project-img" style="border: 1px solid var(--color-border-hover);" width="1920" height="1080" loading="lazy" decoding="async" />
+  <img src="/goldsmiths/thesis/assets/main-study-section-4-results.png" alt="Main study section 4 results" class="project-img" style="border: 1px solid var(--color-border-hover);" width="1920" height="1080" loading="lazy" decoding="async" />
+  <img src="/goldsmiths/thesis/assets/main-study-section-5-results.png" alt="Main study section 5 results" class="project-img" style="border: 1px solid var(--color-border-hover);" width="1920" height="1080" loading="lazy" decoding="async" />
 
-  <h2 class="section-title">Project Conclusions</h2>
-  <img src="/goldsmiths/thesis/assets/main-study-all-section-results.png" alt="Main study all results" class="project-img" style="border: 1px solid var(--color-border-hover);" />
+  <h2 class="section-title">Project conclusions</h2>
+  <img src="/goldsmiths/thesis/assets/main-study-all-section-results.png" alt="Main study all results" class="project-img" style="border: 1px solid var(--color-border-hover);" width="1920" height="1080" loading="lazy" decoding="async" />
   <p class="prose">
     It's clear that abstraction — the design of iconography and elements — had a significant impact on neurodivergent users' ability to complete tasks and navigate a messaging interface.
   </p>
   <p class="prose">
     One discovery was that users could complete tasks and navigate to an already great extent in current communication interfaces, as section 3 scored the highest at 86%. This tells us that current communication interfaces are already understood and generally navigable for users with cognitive challenges, but there is room for improvement.
+  </p>
+  <p class="prose">
+    On the other hand, the procedure of the study could be adapted if I were to rerun it by recruiting participants who are low functioning with disabilities. To some extent, those recruited had to have been confident in using web interfaces, as they had to sign up to the participant recruitment service I used.
+  </p>
+  <p class="prose">
+    Additionally, I don't think recruiting more participants, in the hundreds or thousands, would have benefited the study in a major way. I had already recruited nearly 50% of the available sample on Prolific, which means the results would have been highly representative of this particular user group.
   </p>
   <p class="prose">
     Another interesting discovery was that photography aided participants in scoring higher, more so than location and design. (section 4 versus section 1) These findings could be explored further through tasks that combine the different concepts.
@@ -178,8 +195,8 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     This experimentally focused thesis project investigated the incorporation of design abstraction within mobile interfaces, specifically for messaging interfaces. The project had a human-computer interaction focus on how those with cognitive challenges could lead independent lifestyles through the assistance of everyday interfaces, such as messaging — which was a significant use case to my research question as the underlying research aspect was investigating whether a neurodivergent person can lead an independent lifestyle through the use of digital services.
   </p>
 
-  <h2 class="section-title" id="conferencePoster">Conference Poster</h2>
-  <img src="/goldsmiths/thesis/assets/conference-poster.png" alt="Masters Thesis Conference Poster" class="project-img" />
+  <h2 class="section-title" id="conferencePoster">Conference poster</h2>
+  <img src="/goldsmiths/thesis/assets/conference-poster.png" alt="Masters Thesis Conference Poster" class="project-img" width="1920" height="2699" loading="lazy" decoding="async" />
 
   <h2 class="section-title" id="thesis-presentation">Presentation</h2>
   <div class="video-wrap">

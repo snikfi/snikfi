@@ -1,0 +1,104 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import Tldr from '../../components/Tldr.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const groups = ['Tablet', 'Family’s phones'];
+const screens = [
+  { src: '/facebox/screens/ipad-talking', group: groups[0], name: 'On a call', alt: 'Maya fills the screen, with one red button to hang up', width: 1440, height: 1001 },
+  { src: '/facebox/screens/ipad-bye', group: groups[0], name: 'Call ended', alt: 'Maya’s face with a waving hand', width: 1440, height: 1001 },
+  { src: '/facebox/screens/ipad-quiet', group: groups[0], name: 'No one picked up', alt: 'A greyed out face with a phone that’s hung up', width: 1440, height: 1001 },
+  { src: '/facebox/screens/ipad-tall-home', group: groups[0], name: 'Held upright', alt: 'Four large faces, each with a name and a green phone', width: 1080, height: 1554 },
+  { src: '/facebox/screens/ipad-tall-incoming', group: groups[0], name: 'Someone is calling', alt: 'Leo’s face with rings around it and one green button to answer', width: 1080, height: 1554 },
+  { src: '/facebox/screens/ipad-tall-talking', group: groups[0], name: 'On a call, upright', alt: 'Maya fills the upright screen, with one red button to hang up', width: 1080, height: 1554 },
+  { src: '/facebox/screens/phone-recent', group: groups[1], name: 'Recent calls', alt: 'Rosie’s tablet is ready, above a list of recent calls' },
+  { src: '/facebox/screens/phone-talking', group: groups[1], name: 'On a call', alt: 'A video call with Rosie, with Mute, Camera off, Flip and End' },
+  { src: '/facebox/screens/phone-camera-off', group: groups[1], name: 'Camera off', alt: 'A call with the camera off and the note She sees your photo' },
+  { src: '/facebox/screens/phone-missed', group: groups[1], name: 'No answer', alt: 'Rosie didn’t pick up, with a Try again button' },
+  { src: '/facebox/screens/phone-busy', group: groups[1], name: 'On another call', alt: 'Rosie is on another call, try again in a few minutes' },
+  { src: '/facebox/screens/phone-not-ready', group: groups[1], name: 'Tablet not ready', alt: 'The tablet isn’t ready, with the time it was last ready' },
+];
+---
+
+<ProjectLayout
+  title="Facebox | Fiz Islami"
+  description="Video calling with four big faces and almost no words."
+  projectTitle="Facebox"
+  projectSubtitle="Video calls for people who find most apps hard to use. Tap a face to call them."
+  liveNote="Real app, in use today"
+  ogImage="/facebox/facebox-thumbnail-dark.webp"
+  ogImageAlt="Facebox, video calling with four big faces and almost no words."
+>
+  <ThemeImage src="/facebox/ipad-home" alt="Facebox on a tablet, four large coloured cards, each with a face, a name and a green phone" width={1720} height={1290} class="project-img" />
+
+  <Tldr>
+    <li>Facebox is video calling for neurodivergent people with significant cognitive disabilities.</li>
+    <li>Facebox is made for someone who has a tablet but might not have a phone.</li>
+    <li>The neurodivergent user taps a big face to call, with no menus and no reading.</li>
+    <li>The family’s phones handle the harder parts.</li>
+    <li>Facebox is a real app that launched in December 2026.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    I designed Facebox for neurodivergent people with significant cognitive disabilities, including autistic people. They might not have their own phone, but they do have their own tablet.
+  </p>
+  <p class="prose">
+    Calling someone from it can still be difficult. Most apps expect the neurodivergent user to read a contact list and know what all the icons mean. If they press the wrong thing, they have to find their way back. I explored how icons affect neurodivergent users in <a href="/goldsmiths/thesis/" class="gradient-link">my Master’s thesis</a>.
+  </p>
+  <p class="prose">
+    Dexterity can be a problem too. Small buttons are easy to miss and easy to press by mistake, and for some people that’s enough to need help just to say hello.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    Facebox turns the tablet they already have into their phone. I decided to give each end of the call its own interface. The tablet shows the faces of family members and nothing else, whilst the family’s phones have all the detail.
+  </p>
+  <p class="prose">
+    The family members are set up in the back end, so there’s nothing for the neurodivergent user to manage on the tablet. This version shows four people, but it could be more.
+  </p>
+  <div class="img-grid-2">
+    <ThemeImage src="/facebox/ipad-ringing" alt="Calling Maya, one large face and a red button to hang up" width={1720} height={1290} />
+    <ThemeImage src="/facebox/ipad-incoming" alt="Maya is calling, one large face and a green button to answer" width={1720} height={1290} />
+  </div>
+
+  <h2 class="section-title">On the tablet</h2>
+  <p class="prose">
+    I wanted the tablet to be as clear as possible, so there are no menus or settings. With four people, each face fills about a quarter of the screen, meaning there’s no small target to hit. During a call the neurodivergent user sees one face and one button. Green starts a call and red ends it. When someone calls, they can tap anywhere to answer.
+  </p>
+  <p class="prose">
+    If nobody picks up, that person’s face fades to grey. Then the other faces move a little, to suggest trying someone else. None of this needs any reading, as I gave each step its own picture and sound. A hand even waves when the call ends.
+  </p>
+
+  <h2 class="section-title">On the family’s phones</h2>
+  <p class="prose">
+    I moved the harder parts here. For example, before the family call, they can see if the tablet is ready and how much battery it has. While it rings, the phone tells them what the other person can see. If they can’t be on camera, their photo shows instead.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/facebox/phone-home" alt="The family’s phone page, showing that the tablet is ready and its battery level" width={780} height={1688} />
+    <ThemeImage src="/facebox/phone-incoming" alt="Rosie is calling you, with Can’t talk, Answer and Answer without my camera" width={780} height={1688} />
+    <ThemeImage src="/facebox/phone-calling" alt="Ringing Rosie, with a reminder of what she sees" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    Two people with very different needs share each Facebox call, which is why one interface wasn’t enough. On the tablet, the faces are huge and nobody has to read to make a call. The harder parts sit on the family’s phones instead.
+  </p>
+  <p class="prose">
+    This split came out of my research, and I carried it through the design and the build. I built the front end and back end with the help of AI, using Python, HTML, CSS and JavaScript.
+  </p>
+  <p class="prose">
+    Facebox launched in December 2026 and it’s in use by real people. It runs on a Home Assistant box at home.
+  </p>
+  <p class="prose">
+    Calls use WebRTC and nothing is recorded. If two devices can’t reach each other directly, the call goes through a Cloudflare relay I set up. Only people added to the app can call.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    A call can end in a few different ways, so I designed a screen for each one. On the tablet that might be a waving hand or a greyed out face. The family’s phones say a bit more, such as when the tablet isn’t ready. Pick any screen to view it larger.
+  </p>
+  <ScreenGallery label="More Facebox screens" groups={groups} screens={screens} />
+
+</ProjectLayout>

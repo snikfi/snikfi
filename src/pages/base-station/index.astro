@@ -1,0 +1,239 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import Tldr from '../../components/Tldr.astro';
+import BrandBoard from '../../components/BrandBoard.astro';
+import FeatureMenu from '../../components/FeatureMenu.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const B = '/base-station';
+const S = `${B}/screens`;
+const features = [
+  {
+    id: 'climate', name: 'Climate', icon: 'M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0zM12 9v8',
+    text: ['I placed the thermostat next to the temperature and humidity of every room. If a room gets too damp, its card turns blue and the dehumidifier is right there.'],
+    screens: [{ src: `${B}/tablet-climate`, name: 'Climate', alt: 'The thermostat and a card for each room' }],
+  },
+  {
+    id: 'lights', name: 'Lights', icon: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z',
+    text: ['I grouped the lights by room, with brightness and colour on the tile itself. A new lamp shows up by itself, so I don’t have to redesign the page every time something is plugged in.'],
+    screens: [{ src: `${S}/tablet-lights`, name: 'Lights', alt: 'Lights in rooms, with one lamp on and its brightness and colours showing' }],
+  },
+  {
+    id: 'cleaning', name: 'Cleaning', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a3 3 0 1 0 0 6a3 3 0 1 0 0-6M8 18h8',
+    text: ['Tap the rooms on the map and the robot vacuum goes to clean them. The page also says when a brush or a filter is wearing out.'],
+    screens: [{ src: `${B}/tablet-cleaning`, name: 'Cleaning', alt: 'A map of the rooms next to the robot’s controls' }],
+  },
+  {
+    id: 'cameras', name: 'Cameras', icon: 'M3 7h12v10H3zM15 11l6-3.5v9L15 13',
+    text: ['One page shows the cameras from two homes, and you switch between them at the top. Tap a camera and it grows over the others without stopping the picture.'],
+    screens: [{ src: `${B}/tablet-cameras`, name: 'Cameras', alt: 'Four cameras at a second home, drawn as sample pictures' }],
+  },
+  {
+    id: 'alarm', name: 'Alarm', icon: 'M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5c-4.5-1.5-7.5-5-7.5-9.5V6z',
+    text: ['The alarm has three large buttons. If a window is open when you set it, Base Station names the window, so you don’t have to walk around the house to find it.'],
+    screens: [{ src: `${S}/tablet-alarm`, name: 'Alarm', alt: 'The alarm set for a night at home, above a list of doors and windows' }],
+  },
+  {
+    id: 'alerts', name: 'Alerts', icon: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4',
+    text: ['A small message is easy to miss from across the room. I made movement or an open door fill the whole screen instead, in letters you can read from the sofa. Anything that still needs you stays in a list.'],
+    screens: [
+      { src: `${B}/tablet-motion`, name: 'Full screen', alt: 'A full screen alert that says motion was detected in the dining room' },
+      { src: `${S}/tablet-alerts`, name: 'The list', alt: 'Three ongoing alerts next to what happened today' },
+    ],
+  },
+  {
+    id: 'bassbox', name: 'Bassbox', icon: 'M9 18V5l10-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M19 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+    text: [
+      'Bassbox is the music page. I gave it its own name and logo because it feels like an app of its own. If you walk into another room, you can move the song there and it carries on from the same place.',
+      'The songs and playlists come from Spotify through its API. Music Assistant, which runs inside Home Assistant, sends them to the speakers in each room. Bassbox is the screen on top, so you can search Spotify and queue a song without opening another app. It plays live radio too.',
+    ],
+    screens: [
+      { src: `${B}/tablet-music`, name: 'Player', alt: 'Bassbox playing a song, with playlists and what’s up next' },
+      { src: `${S}/tablet-move`, name: 'Choose a speaker', alt: 'A list of rooms the music can move to' },
+    ],
+  },
+  {
+    id: 'lyrics', name: 'Lyrics', icon: 'M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5',
+    text: [
+      'The lyrics move along with the song, and the current line stands out. They come from LRCLIB, a free lyrics library. I made the tablet stay awake whilst they’re open, so you can sing to the end.',
+      'What if a song is missing its lyrics? You can add your own. Paste or type them in, then play the song and tap at the start of each line. Bassbox saves the timing, and next time your lyrics follow the song like any others.',
+    ],
+    screens: [
+      { src: `${B}/tablet-lyrics`, name: 'Lyrics', alt: 'Lyrics next to the player, with the current line in bold' },
+      { src: `${S}/tablet-lyrics-add`, name: 'Add your own', alt: 'An Add lyrics box with four lines typed in, and a button to save and time them' },
+      { src: `${S}/tablet-lyrics-time`, name: 'Time each line', alt: 'The next line of the song above a wide Tap button' },
+    ],
+  },
+  {
+    id: 'bar', name: 'becky’s bar', icon: 'M4 5h16l-8 8.5zM12 13.5V20M8 20h8',
+    text: [
+      'becky’s bar holds recipes for cocktails and mocktails. Choose how many drinks you’re making and it works out the measures.',
+      'Your hands are often wet or full by then, so I designed it to show one step at a time with a wide Next button. For example, if a step says to shake for 15 seconds, the timer is already there.',
+    ],
+    screens: [
+      { src: `${B}/tablet-bar-list`, name: 'Recipes', alt: 'Six drinks in becky’s bar, three of them without alcohol' },
+      { src: `${S}/tablet-bar-recipe`, name: 'One recipe', alt: 'A French Martini with its measures and method' },
+      { src: `${B}/tablet-bar-making`, name: 'Making it', alt: 'Step one of a French Martini, with three measures and a large Next button' },
+      { src: `${S}/tablet-bar-shake`, name: 'Shake timer', alt: 'A step with a countdown for shaking the drink' },
+      { src: `${S}/tablet-bar-add`, name: 'Add your own', alt: 'A form for a new recipe with ingredients and steps' },
+    ],
+  },
+  {
+    id: 'night', name: 'Clock', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2',
+    text: ['When nobody is using it, the tablet turns into a clock with the heating, the alarm and the song that’s playing. At night it dims right down, so it doesn’t light up the room.'],
+    screens: [
+      { src: `${S}/tablet-saver`, name: 'Evening', alt: 'A large clock with the heating, the alarm and a song' },
+      { src: `${B}/tablet-night`, name: 'Night', alt: 'A dim clock with the heating and the alarm' },
+    ],
+  },
+  {
+    id: 'guests', name: 'Guest lock', icon: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+    text: ['I added a guest lock for when friends come over. It hides the private pages behind a PIN, whilst they can still change the music or the lights.'],
+    screens: [{ src: `${S}/tablet-locked`, name: 'Guest lock', alt: 'A PIN pad over the cameras page, with the other pages dimmed' }],
+  },
+];
+
+const groups = ['Around the house', 'Music and drinks'];
+const screens = [
+  { src: `${B}/phone-home`, group: groups[0], name: 'Home', alt: 'Heating and lights on the phone’s home page' },
+  { src: `${B}/phone-lights`, group: groups[0], name: 'Lights', alt: 'A list of lights with a brightness slider and colours' },
+  { src: `${B}/phone-climate`, group: groups[0], name: 'Climate', alt: 'The thermostat above a card for each room' },
+  { src: `${S}/phone-cleaning`, group: groups[0], name: 'Cleaning', alt: 'The robot’s status and a map of the rooms' },
+  { src: `${S}/phone-alarm`, group: groups[0], name: 'Alarm', alt: 'Three alarm buttons above a list of sensors' },
+  { src: `${S}/phone-music`, group: groups[1], name: 'Bassbox', alt: 'The music player' },
+  { src: `${S}/phone-lyrics`, group: groups[1], name: 'Lyrics', alt: 'Lyrics with the current line in bold' },
+  { src: `${S}/phone-bar-list`, group: groups[1], name: 'becky’s bar', alt: 'A list of cocktails and mocktails' },
+  { src: `${S}/phone-bar-recipe`, group: groups[1], name: 'One recipe', alt: 'A French Martini with its ingredients' },
+  { src: `${S}/phone-bar-making`, group: groups[1], name: 'Making it', alt: 'One step of a recipe with a Next button' },
+];
+
+// The logos are shown in both looks at once, whichever one the site is in.
+const logos = [
+  { src: '/base-station/logo-beckys-base', alt: 'becky’s base logo, with base in amber' },
+  { src: '/base-station/logo-bassbox', alt: 'Bassbox logo, with box in blue' },
+  { src: '/base-station/logo-beckys-bar', alt: 'becky’s bar logo, with bar in pink' },
+];
+const palettes = [
+  {
+    label: 'Light mode',
+    colours: [
+      { name: 'Background', hex: '#F3F1EC' },
+      { name: 'Card', hex: '#FFFFFF' },
+      { name: 'Amber', hex: '#805300' },
+      { name: 'Blue', hex: '#2468A6' },
+      { name: 'Green', hex: '#1B6A43' },
+    ],
+  },
+  {
+    label: 'Dark mode',
+    colours: [
+      { name: 'Background', hex: '#0E1012' },
+      { name: 'Card', hex: '#181B1F' },
+      { name: 'Amber', hex: '#F2B544' },
+      { name: 'Blue', hex: '#6FB7F2' },
+      { name: 'Green', hex: '#6FCF97' },
+    ],
+  },
+];
+---
+
+<ProjectLayout
+  title="Base Station | Fiz Islami"
+  description="Base Station runs a whole home from one tablet on the wall, with music, cocktails and an alarm."
+  projectTitle="Base Station"
+  projectSubtitle="One tablet on the wall that runs the whole home."
+  liveNote="Real app, in use today"
+  ogImage="/base-station/base-station-thumbnail-dark.webp"
+  ogImageAlt="Base Station on a wall tablet and a phone."
+>
+  <ThemeImage src="/base-station/tablet-home" alt="Base Station’s home page, with cards for heating, rooms, lights, the alarm, cameras and music" width={1720} height={1195} class="project-img" />
+
+  <Tldr>
+    <li>Base Station is the name of the smart home OS, and it runs on a tablet through Home Assistant.</li>
+    <li>The home page shows the heating, lights, alarm and music at a glance.</li>
+    <li>Each part of the home has its own page, from the cameras to the robot vacuum.</li>
+    <li>Bassbox plays music from Spotify, with lyrics that follow the song.</li>
+    <li>becky’s bar walks you through making a cocktail.</li>
+    <li><a href="/bellbox/" class="gradient-link">Bellbox</a>, <a href="/facebox/" class="gradient-link">Facebox</a> and <a href="/besties/" class="gradient-link">Besties</a> all connect to Base Station.</li>
+    <li>Base Station is a real app and it’s in use every day.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    I’ve written before about <a href="/goldsmiths/idv/visualising-the-smart-home" class="gradient-link">how noisy a smart home can be</a>, and it comes with a pile of apps too. The heating has one and the robot vacuum has another. The speakers and the alarm bring two more. Turning off a lamp can mean finding your phone, unlocking it and remembering which app it lives in.
+  </p>
+  <p class="prose">
+    It’s even harder for anyone who doesn’t have those apps. Visitors, or people who don’t like technology, end up asking someone else to do it.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    I wanted to put the home on one tablet on the wall, where anyone can reach it. The home page answers the questions people ask most. How warm is it? Which lights are on? Is the alarm set? Most cards have one large button for the thing you’re likely to do next.
+  </p>
+
+  <h2 class="section-title">Look around</h2>
+  <p class="prose">
+    I gave each part of the home its own page. Pick one from the menu to see it, the same way you would on the wall.
+  </p>
+  <FeatureMenu label="Base Station’s pages" features={features} width={1720} height={1195} />
+
+  <h2 class="section-title">On your phone</h2>
+  <p class="prose">
+    It was important that Base Station was responsive, for when you’re in bed or away from home. I laid out the pages again for a narrow screen, with the main ones in a bar along the bottom. Tap any of them to make it bigger.
+  </p>
+  <ScreenGallery label="Base Station on a phone" groups={groups} screens={screens} />
+
+  <h2 class="section-title">The other apps</h2>
+  <p class="prose">
+    Some of my other projects connect to Base Station. When someone presses <a href="/bellbox/" class="gradient-link">Bellbox</a>, the tablet rings and you can answer from the wall. <a href="/facebox/" class="gradient-link">Facebox</a> calls can start here. Guests get their own small version of the home through <a href="/besties/" class="gradient-link">Besties</a>.
+  </p>
+
+  <h2 class="section-title">The branding</h2>
+  <p class="prose">
+    becky’s base is the name of the home that Base Station runs, so its logo sits on the home page. I wanted Bassbox and becky’s bar to feel like part of the same family, so their logos share the slanted lettering with a ring of light around the second word. The colour changes with the place. The home is amber, the music is blue and the bar is pink.
+  </p>
+  <BrandBoard name="Base Station" palettes={palettes}>
+    <div class="logos">
+      {['light', 'dark'].map((look) => logos.map(({ src, alt }) => (
+        <img src={`${src}-${look}.webp`} alt={`${alt}, in ${look} mode`} width="1080" height="720" loading="lazy" decoding="async" />
+      )))}
+    </div>
+  </BrandBoard>
+  <p class="prose">
+    I used amber to show that something is on or needs a look, and green to show that the home is safe. The background stays plain so those colours are easy to spot. Bright amber is hard to read on white, so I picked darker shades for the words in light mode.
+  </p>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    I think living with a design every day is a good way to test it. Base Station hangs on a real wall, so anything awkward shows up fast. A pop-up that was hard to close or a label that got cut off would annoy someone by the evening, and I’d fix it.
+  </p>
+  <p class="prose">
+    I drew every screen first and built it with the help of AI, using Python, HTML, CSS and JavaScript. It runs on Home Assistant, which talks to the lights, the heating and everything else. The colours, spacing and buttons come from one design system that the other apps share.
+  </p>
+
+</ProjectLayout>
+
+<style>
+/* Light logos on top and dark ones below. On a phone they sit side by side. */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.logos img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 40em) {
+  .logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    gap: var(--space-3);
+  }
+}
+</style>
