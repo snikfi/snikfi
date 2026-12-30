@@ -535,49 +535,28 @@ const projects: Project[] = [
 </style>
 
 <script>
+  import { applyFilter, EXPANDED_KEY as SHOW_MORE_STORAGE_KEY, FILTER_KEY } from '../scripts/home-return';
+
   function initHomePage() {
-    const SHOW_MORE_STORAGE_KEY = 'home:projectsExpanded';
-    const HOME_SCROLL_STORAGE_KEY = 'home:scrollY';
-    const HOME_SCROLL_RESTORE_KEY = 'home:restoreScrollOnReturn';
 
     const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
     if (normalizePath(window.location.pathname) !== '/') return;
 
-    const shouldRestoreScroll = window.sessionStorage.getItem(HOME_SCROLL_RESTORE_KEY) === 'true';
-    // Consume the flag so only an explicit project click can trigger future restores.
-    window.sessionStorage.setItem(HOME_SCROLL_RESTORE_KEY, 'false');
-
     // ── Project filter ──────────────────────
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-    const gridItems  = document.querySelectorAll<HTMLElement>('.grid-item[data-categories]');
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter ?? 'all';
 
-        filterBtns.forEach((b) => b.classList.remove('filter-btn--active'));
-        btn.classList.add('filter-btn--active');
-
-        gridItems.forEach((item) => {
-          if (item.classList.contains('grid-item--hidden') && !item.classList.contains('is-shown')) return;
-          const cats = item.dataset.categories?.split(',') ?? [];
-          const show = filter === 'all' || cats.includes(filter);
-          item.classList.toggle('is-filtered-out', !show);
-        });
+        applyFilter(filter);
+        window.sessionStorage.setItem(FILTER_KEY, filter);
       });
     });
 
     // ── Show more button ────────────────────
     const showMoreBtn    = document.getElementById('show-more-btn');
     const hiddenItems    = document.querySelectorAll<HTMLElement>('.grid-item--hidden');
-    const projectLinks = document.querySelectorAll<HTMLAnchorElement>('.project-grid .card, .arti-link');
-
-    projectLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        window.sessionStorage.setItem(HOME_SCROLL_STORAGE_KEY, String(window.scrollY));
-        window.sessionStorage.setItem(HOME_SCROLL_RESTORE_KEY, 'true');
-      });
-    });
 
     if (showMoreBtn) {
       const applyExpandedState = (expanded: boolean) => {
@@ -617,16 +596,6 @@ const projects: Project[] = [
       });
     }
 
-    const storedScrollY = Number(window.sessionStorage.getItem(HOME_SCROLL_STORAGE_KEY));
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (shouldRestoreScroll && Number.isFinite(storedScrollY) && storedScrollY > 0) {
-          window.scrollTo({ top: storedScrollY, behavior: 'auto' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }
-      });
-    });
   }
 
   document.addEventListener('astro:page-load', initHomePage);

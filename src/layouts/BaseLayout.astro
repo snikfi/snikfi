@@ -71,7 +71,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-180930687-1"></script>
-  <script is:inline data-astro-rerun>
+  <script is:inline>
     const themeStorageKey = 'snikfi-theme';
     const root = document.documentElement;
 
@@ -148,6 +148,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     }
 
     document.addEventListener('astro:page-load', initReveal);
+  </script>
+
+  <!-- Going back to the landing page puts you where you were -->
+  <script>
+    import { setUpHomeReturn } from '../scripts/home-return';
+
+    setUpHomeReturn();
   </script>
 
   <script>

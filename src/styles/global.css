@@ -176,6 +176,10 @@ ul, ol {
   transition: opacity 580ms ease, transform 580ms ease;
 }
 
+html[data-returning] .reveal {
+  transition: none !important;
+}
+
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
