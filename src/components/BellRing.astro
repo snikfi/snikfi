@@ -1,0 +1,158 @@
+---
+// The bell on Bellbox's square, drawn over the same button in the picture. It gets pressed, rings, and settles again.
+// Measurements are in the picture's own 1080 x 1080 pixels.
+---
+
+<svg class="bell" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs>
+    <radialGradient id="bell-cap" cx="0.35" cy="0.28" r="0.98" fx="0.35" fy="0.28">
+      <stop offset="0" stop-color="#f8d698" />
+      <stop offset="0.62" stop-color="#f2b544" />
+      <stop offset="1" stop-color="#cf9a39" />
+    </radialGradient>
+    <filter id="bell-shade" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15" /></filter>
+    <clipPath id="bell-phone"><rect x="121" y="430" width="408" height="420" /></clipPath>
+  </defs>
+  <g clip-path="url(#bell-phone)">
+    <rect class="bell__page" x="121" y="488" width="408" height="350" />
+    <circle class="bell__wave" cx="325" cy="636" r="120" />
+    <circle class="bell__wave" cx="325" cy="636" r="120" />
+    <circle class="bell__wave" cx="325" cy="636" r="120" />
+    <circle class="bell__shade" cx="325" cy="661" r="103" filter="url(#bell-shade)" />
+    <circle class="bell__plate" cx="325" cy="636" r="119" />
+    <circle class="bell__under" cx="325" cy="655" r="90" filter="url(#bell-shade)" />
+    <circle class="bell__rim" cx="325" cy="646.5" r="94.5" />
+    <g class="bell__cap">
+      <circle cx="325" cy="636" r="94.5" fill="url(#bell-cap)" />
+      <g transform="translate(280.5 591.5) scale(3.7)">
+        <g class="bell__icon">
+          <path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+          <path class="bell__clap" d="M10 21h4" />
+        </g>
+      </g>
+    </g>
+    <text class="bell__say bell__say--press" x="325" y="815">Press to ring</text>
+    <text class="bell__say bell__say--ringing" x="325" y="815">Ringing</text>
+  </g>
+</svg>
+
+<style>
+/* One round takes 6 seconds. Pressed at 30%, ringing until 85%. */
+.bell {
+  --bell-page: #0e1011;
+  --bell-plate: #191b1f;
+  --bell-line: #f2b544;
+  --bell-text: #edeef0;
+  --bell-shade: 0.6;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:global(html[data-theme='light']) .bell {
+  --bell-page: #f3f1ed;
+  --bell-plate: #ffffff;
+  --bell-line: #805300;
+  --bell-text: #1c1d1f;
+  --bell-shade: 0.45;
+}
+
+.bell__page { fill: var(--bell-page); }
+.bell__shade { fill: #000; opacity: var(--bell-shade); }
+.bell__under { fill: #000; opacity: var(--bell-shade); }
+.bell__plate { fill: var(--bell-plate); stroke: rgba(242, 181, 68, 0.45); stroke-width: 2; }
+.bell__rim { fill: #8b672a; }
+
+.bell__wave {
+  fill: none;
+  stroke: var(--bell-line);
+  stroke-width: 3;
+  opacity: 0;
+  transform-origin: 325px 636px;
+  animation: bell-wave 6s linear infinite;
+}
+.bell__wave:nth-of-type(2) { animation-name: bell-wave-2; }
+.bell__wave:nth-of-type(3) { animation-name: bell-wave-3; }
+
+.bell__cap { animation: bell-press 6s ease-out infinite; }
+
+.bell__icon {
+  fill: none;
+  stroke: #121417;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 12px 5px;
+  animation: bell-swing 6s ease-in-out infinite;
+}
+.bell__clap { animation: bell-clap 6s ease-in-out infinite; }
+
+.bell__say {
+  fill: var(--bell-text);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.bell__say--press { animation: bell-say-press 6s linear infinite; }
+.bell__say--ringing { opacity: 0; animation: bell-say-ringing 6s linear infinite; }
+
+@keyframes bell-press {
+  0%, 27% { transform: translateY(0); }
+  30%, 32% { transform: translateY(8.5px); }
+  37%, 100% { transform: translateY(0); }
+}
+
+@keyframes bell-swing {
+  0%, 32% { transform: rotate(0); }
+  37% { transform: rotate(18deg); }
+  43% { transform: rotate(-18deg); }
+  49% { transform: rotate(18deg); }
+  55% { transform: rotate(-18deg); }
+  61% { transform: rotate(16deg); }
+  67% { transform: rotate(-14deg); }
+  73% { transform: rotate(9deg); }
+  79% { transform: rotate(-5deg); }
+  85%, 100% { transform: rotate(0); }
+}
+
+@keyframes bell-clap {
+  0%, 32%, 85%, 100% { transform: translateX(0); }
+  37%, 49%, 61% { transform: translateX(-2.5px); }
+  43%, 55%, 67% { transform: translateX(2.5px); }
+  76% { transform: translateX(-1px); }
+}
+
+@keyframes bell-wave {
+  0%, 32% { transform: scale(1); opacity: 0; }
+  32.1% { transform: scale(1); opacity: 0.8; }
+  62%, 100% { transform: scale(1.33); opacity: 0; }
+}
+@keyframes bell-wave-2 {
+  0%, 42% { transform: scale(1); opacity: 0; }
+  42.1% { transform: scale(1); opacity: 0.8; }
+  72%, 100% { transform: scale(1.33); opacity: 0; }
+}
+@keyframes bell-wave-3 {
+  0%, 52% { transform: scale(1); opacity: 0; }
+  52.1% { transform: scale(1); opacity: 0.8; }
+  82%, 100% { transform: scale(1.33); opacity: 0; }
+}
+
+@keyframes bell-say-press {
+  0%, 31% { opacity: 1; }
+  33%, 86% { opacity: 0; }
+  89%, 100% { opacity: 1; }
+}
+@keyframes bell-say-ringing {
+  0%, 31% { opacity: 0; }
+  33%, 86% { opacity: 1; }
+  89%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bell *, .bell { animation: none; }
+}
+</style>

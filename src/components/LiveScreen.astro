@@ -1,0 +1,34 @@
+---
+// A real, moving page from one of the apps, drawn small like a screenshot. The page follows the light/dark switch by itself.
+// Drawn at 1280 x 800, or at a phone's size when there's less room.
+interface Props {
+  src: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<live-screen class="live-screen project-img"><iframe src={src} title={title} loading="lazy" scrolling="no"></iframe></live-screen>
+
+<style>
+  .live-screen { display: block; position: relative; width: 100%; aspect-ratio: 1280 / 800; overflow: hidden; container-type: inline-size; }
+  .live-screen iframe { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; }
+  @media (max-width: 40em) {
+    .live-screen { aspect-ratio: 390 / 720; }
+    .live-screen iframe { width: 390px; height: 720px; }
+  }
+</style>
+
+<script>
+  class LiveScreen extends HTMLElement {
+    watch?: ResizeObserver;
+    connectedCallback() {
+      const frame = this.querySelector('iframe')!;
+      this.watch = new ResizeObserver(() => { frame.style.transform = `scale(${this.clientWidth / frame.offsetWidth})`; });
+      this.watch.observe(this);
+    }
+    disconnectedCallback() { this.watch?.disconnect(); }
+  }
+  if (!customElements.get('live-screen')) customElements.define('live-screen', LiveScreen);
+</script>

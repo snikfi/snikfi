@@ -1,23 +1,36 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Tldr from '../../components/Tldr.astro';
 ---
 
 <ProjectLayout
   title="Online Hate Speech in the Cameroon | Fiz Islami"
   description="An interactive data visualisation exploring social media use during the Anglophone Crisis in Cameroon, in partnership with r0g_, UNESCO and the UN."
   projectTitle="Online Hate Speech in the Cameroon"
+  projectSubtitle="An interactive data visualisation of social media during the Anglophone Crisis."
   ogImage="hate-speech-interface-overview.jpg"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://cameroonhatespeech.netlify.app/" class="btn" target="_blank" rel="noopener noreferrer">Interactive Prototype</a>
-  </div>
+  </Fragment>
 
-  <h2 class="section-title">This project explored the use of social media in Cameroon during the Anglophone Crisis and in the run-up to the elections in October 2018. I worked in partnership with r0g_, a non-profit agency for open culture and critical transformation, the United Nations and UNESCO.</h2>
+  <img src="/hate-speech/hate-speech-interface-overview.jpg" alt="Hate Speech Interface Design Overview" class="project-img" width="1920" height="1066" />
 
-  <img src="/hate-speech/hate-speech-interface-overview.jpg" alt="Hate Speech Interface Design Overview" class="project-img" />
+  <Tldr>
+    <li>This project shows how hate speech was used on Facebook during the Anglophone Crisis in Cameroon.</li>
+    <li>I worked in partnership with r0g_, the United Nations and UNESCO.</li>
+    <li>Click a bar to see that day’s posts, then click a post to read its comments.</li>
+    <li>You can filter the comments by keywords which have been identified as hate speech.</li>
+    <li>I built it with HTML, CSS and JavaScript.</li>
+  </Tldr>
 
-  <h3 class="section-subtitle">Background</h3>
+  <h2 class="section-title">The project</h2>
+  <p class="prose">
+    This project explored the use of social media in Cameroon during the Anglophone Crisis and in the run-up to the elections in October 2018. I worked in partnership with r0g_, a non-profit agency for open culture and critical transformation, the United Nations and UNESCO.
+  </p>
+
+  <h2 class="section-title">Background</h2>
   <p class="prose">
     The Anglophone Crisis refers to a period of unrest and conflict in the English-speaking regions of Cameroon, which began in 2016 and escalated leading up to the October 2018 elections. The crisis was rooted in long-standing grievances by English-speaking Cameroonians, who constitute about a fifth of the country's population, over perceived discrimination and marginalization by the Francophone-dominated government and state institutions.
   </p>
@@ -29,7 +42,7 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
   </p>
   <p class="prose">The Anglophone Crisis continues to this day, with no resolution in sight. The situation has caused immense suffering for the local population, with thousands of people displaced and reports of widespread human rights abuses.</p>
 
-  <h3 class="section-subtitle">Social Media</h3>
+  <h2 class="section-title">Social media</h2>
   <p class="prose">
     Social media played a significant role in the Anglophone Crisis in Cameroon, both as a tool for activists to organize and mobilize, and as a means of spreading information and amplifying their message.
   </p>
@@ -40,7 +53,7 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     On the other hand, social media also became a tool for the government to monitor and suppress dissent. Authorities used social media to track the activities of activists and separatists, and to spread propaganda and misinformation.
   </p>
 
-  <h3 class="section-subtitle">Hate Speech</h3>
+  <h2 class="section-title">Hate speech</h2>
   <p class="prose">
     As the conflict escalated and tensions rose, social media platforms became a breeding ground for hateful and inflammatory language, with many users resorting to insults, personal attacks, and threats of violence.
   </p>
@@ -54,14 +67,40 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     The rise of hate speech on social media highlights the need for more effective mechanisms to monitor and regulate the content on these platforms, in order to prevent the spread of hate and promote peace and understanding.
   </p>
 
-  <h3 class="section-subtitle">Task</h3>
+  <h2 class="section-title">My task</h2>
   <p class="prose">
     My task was to collect data from particular Facebook users, news corporation pages and public persons and create an interactive data visualisation which explores what was happening in depth. The data was collected through the Facebook Graph API and included status post updates, comments, likes and shares made to that particular page/person.
   </p>
 
-  <h3 class="section-subtitle">Interface</h3>
+  <h2 class="section-title">The interface</h2>
   <p class="prose">
     The interface presents an overview of the data collected during 31 days. The X-axis shows the names of Facebook users and, beside them, their data graph displaying a combination of likes, comments and shares for that particular day. Moving forward and clicking on a bar, the user is directed to a page which displays all the posts made by that Facebook page. Clicking on a box displays the contents of that post and a table which shows specific hate speech terminology used.
   </p>
+
+  <p class="prose">
+    The first view shows the posts made by a particular user in one day.
+  </p>
+  <img src="/hate-speech/hate-speech-interface-profile-overview.png" alt="Three grey boxes, one for each post a Facebook page made on 16 July, next to the small overview graph" width="1920" height="988" class="project-img" loading="lazy" decoding="async" />
+
+  <p class="prose">
+    Clicking into a post, you can then view the contents of the post, including all comments made.
+  </p>
+  <img src="/hate-speech/hate-speech-interface-profile-day-overview.png" alt="An open post beside a table of its comments, with a button for each hate speech keyword" width="1920" height="988" class="project-img" loading="lazy" decoding="async" />
+
+  <p class="prose">
+    You can filter by keywords which have been identified as hate speech.
+  </p>
+  <img src="/hate-speech/hate-speech-interface-profile-day-filtered-1.png" alt="Comments filtered by one keyword, which is highlighted in yellow" width="1920" height="988" class="project-img" loading="lazy" decoding="async" />
+  <img src="/hate-speech/hate-speech-interface-profile-day-filtered-2.png" alt="Comments filtered by a different keyword, which is highlighted in yellow" width="1920" height="988" class="project-img" loading="lazy" decoding="async" />
+
+  <p class="prose">
+    This application is built with HTML, CSS and JavaScript. I experimented with d3.js and produced some outcomes for this project; however, using JavaScript was the way forward for what I wanted to achieve.
+  </p>
+
+  <h2 class="section-title">Organising the data</h2>
+  <p class="prose">
+    The image below shows how I organised the data for each Facebook profile after the data was collected with Facepager. The Excel files contain all the posts made within the timeframe from 15 June to 15 August 2018. All the comments made by users and the number of likes and shares are shown too. I have blurred the comments and account details here to protect people’s privacy.
+  </p>
+  <img src="/hate-speech/hate-speech-data-overview-blurred.webp" alt="A spreadsheet of Facebook posts and comments with columns for likes, shares and time. The comments and account details are blurred" width="1920" height="879" class="project-img" loading="lazy" decoding="async" />
 
 </ProjectLayout>

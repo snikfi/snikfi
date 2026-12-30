@@ -1,0 +1,112 @@
+---
+// A call on Facebox's square. Maya's green phone gets pressed, it rings, she answers, and the call ends.
+// Measurements are in the picture's own 1080 x 1080 pixels. The tablet's screen starts at 90, 200.
+---
+
+<svg class="call" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs>
+    <clipPath id="call-screen"><rect x="90" y="200" width="900" height="675" rx="34" /></clipPath>
+    <clipPath id="call-button"><circle cx="471" cy="468.5" r="40" /></clipPath>
+    <clipPath id="call-face"><circle cx="540" cy="475" r="168.5" /></clipPath>
+    <clipPath id="call-green"><circle cx="656" cy="582.5" r="57.5" /></clipPath>
+    <clipPath id="call-red"><rect x="400" y="746" width="280" height="106" rx="53" /></clipPath>
+  </defs>
+
+  <circle class="call__tap" cx="471" cy="468.5" r="40.5" />
+  <g class="call__press">
+    <image href="/facebox/call-button.webp" x="426" y="424" width="90" height="90" clip-path="url(#call-button)" />
+  </g>
+
+  <g clip-path="url(#call-screen)">
+    <g class="call__ringing">
+      <rect class="call__page" x="90" y="200" width="900" height="675" />
+      <circle class="call__wave" cx="540" cy="475" r="168" />
+      <circle class="call__wave" cx="540" cy="475" r="168" />
+      <circle class="call__wave" cx="540" cy="475" r="168" />
+      <image href="/facebox/call-ringing.webp" x="90" y="200" width="900" height="675" clip-path="url(#call-face)" />
+      <g class="call__green">
+        <circle class="call__page" cx="656" cy="582.5" r="67" />
+        <image href="/facebox/call-ringing.webp" x="90" y="200" width="900" height="675" clip-path="url(#call-green)" />
+      </g>
+      <image href="/facebox/call-ringing.webp" x="90" y="200" width="900" height="675" clip-path="url(#call-red)" />
+    </g>
+    <g class="call__talking">
+      <image class="call__dark" href="/facebox/call-talking-dark.webp" x="90" y="200" width="900" height="675" />
+      <image class="call__light" href="/facebox/call-talking-light.webp" x="90" y="200" width="900" height="675" />
+      <rect class="call__end" x="396.5" y="742.5" width="287" height="113" rx="56.5" />
+    </g>
+  </g>
+</svg>
+
+<style>
+/* One round takes 9 seconds. Pressed at 14%, ringing from 19%, talking from 56%, over at 88%. */
+.call {
+  --call-page: #0e1011;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:global(html[data-theme='light']) .call { --call-page: #f3f1ed; }
+
+.call__light { display: none; }
+:global(html[data-theme='light']) .call__light { display: inline; }
+:global(html[data-theme='light']) .call__dark { display: none; }
+
+.call__page { fill: var(--call-page); }
+
+.call__press { opacity: 0; transform-origin: 471px 468.5px; animation: call-press 9s ease-in-out infinite; }
+.call__tap { fill: none; stroke: #fff; stroke-width: 5; opacity: 0; transform-origin: 471px 468.5px; animation: call-tap 9s ease-out infinite; }
+
+.call__ringing { opacity: 0; animation: call-ringing 9s linear infinite; }
+.call__talking { opacity: 0; animation: call-talking 9s linear infinite; }
+
+.call__wave { fill: none; stroke: #f2c14e; stroke-width: 9; opacity: 0; transform-origin: 540px 475px; animation: call-wave 2.4s linear infinite; }
+.call__wave:nth-of-type(2) { animation-delay: -0.8s; }
+.call__wave:nth-of-type(3) { animation-delay: -1.6s; }
+
+.call__green { transform-origin: 656px 582.5px; animation: call-green 1.2s ease-in-out infinite; }
+.call__end { fill: #000; opacity: 0; animation: call-end 9s linear infinite; }
+
+@keyframes call-press {
+  0%, 11% { opacity: 0; transform: scale(1); }
+  11.1% { opacity: 1; transform: scale(1); }
+  14% { opacity: 1; transform: scale(1.18); }
+  17% { opacity: 1; transform: scale(1); }
+  22% { opacity: 1; }
+  22.1%, 100% { opacity: 0; }
+}
+@keyframes call-tap {
+  0%, 13.9% { opacity: 0; transform: scale(1); }
+  14% { opacity: 0.9; transform: scale(1.1); }
+  21%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes call-ringing {
+  0%, 18% { opacity: 0; }
+  21%, 60% { opacity: 1; }
+  60.1%, 100% { opacity: 0; }
+}
+@keyframes call-talking {
+  0%, 56% { opacity: 0; }
+  59%, 88% { opacity: 1; }
+  91%, 100% { opacity: 0; }
+}
+@keyframes call-wave {
+  0% { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.38); }
+}
+@keyframes call-green {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes call-end {
+  0%, 84% { opacity: 0; }
+  85%, 87% { opacity: 0.28; }
+  89%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call * { animation: none; }
+}
+</style>

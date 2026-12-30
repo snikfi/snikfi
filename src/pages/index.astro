@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ArtiHero from '../components/ArtiHero.astro';
 
 interface Project {
   id: string;
@@ -9,12 +10,79 @@ interface Project {
   categories: string[];
   filters: string[];
   image: string;
-  alt: string;
+  imageLight?: string;
+  summary: string;
   external?: boolean;
+  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan';
   hidden?: boolean;
 }
 
 const projects: Project[] = [
+  {
+    id: 'base-station',
+    title: 'Base Station',
+    href: '/base-station/',
+    categories: ['UI', 'UX', 'Smart Home', 'Design System', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/base-station/base-station-thumbnail-dark.webp',
+    imageLight: '/base-station/base-station-thumbnail-light.webp',
+    summary: 'One tablet on the wall that runs the whole home',
+    motion: 'tour',
+  },
+  {
+    id: 'besties',
+    title: 'Besties',
+    href: '/besties/',
+    categories: ['UI', 'UX', 'Smart Home', 'Security', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/besties/besties-thumbnail-dark.webp',
+    imageLight: '/besties/besties-thumbnail-light.webp',
+    summary: 'Smart home access for guests that ends when the visit does',
+  },
+  {
+    id: 'bellbox',
+    title: 'Bellbox',
+    href: '/bellbox/',
+    categories: ['UI', 'UX', 'Smart Home', 'WebRTC', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/bellbox/bellbox-thumbnail-dark.webp',
+    imageLight: '/bellbox/bellbox-thumbnail-light.webp',
+    summary: 'A doorbell made from a sign and a QR code',
+    motion: 'bell',
+  },
+  {
+    id: 'facebox',
+    title: 'Facebox',
+    href: '/facebox/',
+    categories: ['UI', 'UX', 'Accessibility', 'WebRTC', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/facebox/facebox-thumbnail-dark.webp',
+    imageLight: '/facebox/facebox-thumbnail-light.webp',
+    summary: 'Video calls for people who find most apps hard to use',
+    motion: 'call',
+  },
+  {
+    id: 'kinfolio',
+    title: 'Kinfolio',
+    href: '/kinfolio/',
+    categories: ['UI', 'UX', 'Product Design', 'Report Design', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/kinfolio/kinfolio-thumbnail-dark.webp',
+    imageLight: '/kinfolio/kinfolio-thumbnail-light.webp',
+    summary: 'Records and receipts for Court of Protection deputies',
+    motion: 'scan',
+  },
+  {
+    id: 'defa',
+    title: 'Defa',
+    href: '/defa/',
+    categories: ['UI', 'UX', 'Health', 'Data Vis', 'React'],
+    filters: ['ui', 'ux', 'dv'],
+    image: '/defa/defa-thumbnail-dark.webp',
+    imageLight: '/defa/defa-thumbnail-light.webp',
+    summary: 'A bowel tracker that doesn’t feel clinical or awkward',
+    motion: 'rate',
+  },
   {
     id: 'aac',
     title: 'Augmentative & Alternative Communication',
@@ -22,7 +90,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Thesis Research Project'],
     filters: ['ux'],
     image: '/assets/project-thumbnails/aac-by-snikfi-fisnik-islami.png',
-    alt: 'Augmentative and Alternative Communication Interface for children on the Autism Spectrum',
+    summary: 'A communication app for children on the autism spectrum',
   },
   {
     id: 'masters-thesis',
@@ -31,7 +99,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Thesis Research Project'],
     filters: ['ux'],
     image: '/assets/project-thumbnails/masters-thesis-by-fisnik-islami.png',
-    alt: 'Abstraction against Comprehension – Masters Thesis Project',
+    summary: 'My Master’s thesis on visual abstraction and neurodivergent users',
   },
   {
     id: 'smart-home',
@@ -40,7 +108,7 @@ const projects: Project[] = [
     categories: ['Data Collection', 'Data Analysis', 'Data Vis', 'Interactive', 'Front-end Dev'],
     filters: ['dv'],
     image: '/assets/project-thumbnails/bickering%20smart%20home%20by%20snikfi%20design%20fisnik%20islami.gif',
-    alt: "What's all that bickering? Visualising the Noisy Smart Home.",
+    summary: 'How much smart devices talk to each other in one day',
   },
   {
     id: 'cam-wars',
@@ -49,7 +117,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Research', 'Interactive', 'Front-end Dev'],
     filters: ['ui'],
     image: '/assets/project-thumbnails/cam%20wars%20by%20snikfi%20design%20fisnik%20islami.jpg',
-    alt: 'Cam Wars – Exposing Unsecured Web-Connected Cameras',
+    summary: 'Exposing unsecured CCTV cameras from around the world',
   },
   {
     id: 'dod',
@@ -58,7 +126,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Research', 'Interactive', 'Data Vis', 'Front-end Dev'],
     filters: ['ui', 'dv'],
     image: '/assets/project-thumbnails/d-o-d-2%20by%20snikfi%20dsign%20fisnik%20islami.gif',
-    alt: 'Digital Omniscience Dashboard – Final Major Project exposing Surveillance Capitalism',
+    summary: 'How much free online services can know about you',
   },
   {
     id: 'gaming-2020',
@@ -67,7 +135,7 @@ const projects: Project[] = [
     categories: ['Data Collection', 'Data Analysis', 'Data Vis', 'Interactive', 'Front-end Dev'],
     filters: ['dv'],
     image: '/assets/project-thumbnails/gaming-2020-by-fisnik-islami.gif',
-    alt: 'Exploring the ups and downs of the gaming industry in 2020',
+    summary: 'The ups and downs of the gaming industry in one year',
     external: true,
   },
   {
@@ -77,7 +145,7 @@ const projects: Project[] = [
     categories: ['Data Collection', 'Data Analysis', 'Data Vis', 'Interactive', 'Front-end Dev'],
     filters: ['dv'],
     image: '/assets/project-thumbnails/twitter-analysis-by-fisnik-islami.gif',
-    alt: 'Gathering Twitter data from #Apple & #AirPodsMax and visualising it',
+    summary: 'What people tweeted about Apple and AirPods Max',
     external: true,
   },
   {
@@ -87,7 +155,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Research', 'Interactive', 'Data Vis', 'a-frame.js'],
     filters: ['ui'],
     image: '/assets/project-thumbnails/iot%20surveillance%20tool%20by%20snikfi%20design%20fisnik%20islami.jpg',
-    alt: 'IoT Surveillance Tool – see data transmitted through augmented reality',
+    summary: 'See the data your smart devices send, in augmented reality',
   },
   {
     id: 'kosovo',
@@ -96,7 +164,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'User Research', 'Interactive', 'Politics', 'Front-end Dev', 'P5.JS'],
     filters: ['ui'],
     image: '/assets/project-thumbnails/kosovo-and-its-borders-by-fisnik-islami.gif',
-    alt: 'Kosovo & Its Border(s) – where should the new border be drawn?',
+    summary: 'Draw where you think the new border should be',
   },
   {
     id: 'mars',
@@ -105,7 +173,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Research', 'Interactive', 'Data Vis', 'Front-end Dev', 'APIs'],
     filters: ['dv'],
     image: '/assets/project-thumbnails/mars-data-dashboard-by-fisnik-islami.gif',
-    alt: 'Mars Right Now – dashboard visualising data on Mars from NASA APIs',
+    summary: 'A dashboard of data from Mars, using NASA’s APIs',
     external: true,
   },
   {
@@ -115,7 +183,7 @@ const projects: Project[] = [
     categories: ['Graphic Design', 'Magazine Design', 'Data Collection', 'Data Visualisation'],
     filters: ['gd'],
     image: '/assets/project-thumbnails/pollution%20powder%20by%20snikfi%20design%20fisnik%20islami.png',
-    alt: 'Pollution Powder – visualising pollution data in London',
+    summary: 'London’s air pollution, shown through coloured powder',
   },
   {
     id: 'lady-leshurr',
@@ -124,7 +192,7 @@ const projects: Project[] = [
     categories: ['Data Collection', 'Data Vis', 'Interactive'],
     filters: ['dv'],
     image: '/assets/project-thumbnails/top%205%20lady%20leshurr%20songs%20by%20snikfi%20design%20fisnik%20islami.gif',
-    alt: 'Top 5 Songs by Lady Leshurr – interactive table',
+    summary: 'Her most viewed songs on YouTube, in an interactive table',
     hidden: true,
   },
   {
@@ -134,7 +202,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Product Design'],
     filters: ['ui'],
     image: '/assets/project-thumbnails/hobbyistlist%20by%20snikfi%20design%20fisnik%20islami.jpg',
-    alt: 'Hobbyistlist – find a new hobby',
+    summary: 'Find someone to help you start a new hobby',
     hidden: true,
   },
   {
@@ -144,7 +212,7 @@ const projects: Project[] = [
     categories: ['UI', 'UX', 'Product Design', 'Mental Health'],
     filters: ['ux'],
     image: '/assets/project-thumbnails/tickero%20by%20snikfi%20design%20fisnik%20islami.jpg',
-    alt: 'Tickero – digital currency promoting improved mental health',
+    summary: 'A digital currency that rewards looking after your mental health',
     hidden: true,
   },
   {
@@ -154,7 +222,7 @@ const projects: Project[] = [
     categories: ['Data Collection', 'Data Visualisation', 'Politics', 'Hate Speech', 'Front-end Dev'],
     filters: ['dv'],
     image: '/assets/project-thumbnails/cameroon%20hate%20speech%20visualisation%20by%20snikfi%20design%20fisnik%20islami.jpg',
-    alt: 'Data visualising hate speech in the Cameroon',
+    summary: 'Social media in Cameroon during the Anglophone Crisis',
     hidden: true,
   },
 ];
@@ -170,27 +238,17 @@ const projects: Project[] = [
   <section class="hero container">
     <h1 class="hero-greeting">Hey! I'm Fiz.</h1>
     <p class="hero-description reveal">
-      I'm a Senior UX/UI designer and consultant with experience delivering user-centered solutions.
-      Currently, at Siemens Digital Industries Software, I work with customers to design and implement
-      high-fidelity interfaces and design systems using low-code platforms, CSS/SCSS, and React Native.
-      My multidisciplinary background allows me to bridge design and development, providing end-to-end
-      solutions that enhance user experiences.
+      I’m a Senior UX/UI designer at Coveo, where I help people understand the platform’s AI features,
+      from conversational product discovery to AI search. My work covers marketing content, videos,
+      guides and demo apps. I also turn my own ideas into unique, tangible experiences,
+      like a communication board that speaks and a tablet that runs a whole home.
     </p>
   </section>
 
   <!-- ── Featured: Arti banner ─────────────── -->
   <section class="arti-section container reveal">
-    <a href="/arti/" class="arti-link" aria-label="View Arti Speech project">
-      <img
-        src="/arti/assets/arti-banner.png"
-        class="arti-desktop"
-        alt="Arti Speech — an advanced AAC app crafted to improve communication for individuals with speech challenges."
-      />
-      <img
-        src="/arti/assets/arti-banner-mobile.png"
-        class="arti-mobile"
-        alt="Arti Speech AAC app"
-      />
+    <a href="/arti/" class="arti-link" aria-label="Arti, a communication board that speaks">
+      <ArtiHero />
     </a>
   </section>
 
@@ -220,9 +278,11 @@ const projects: Project[] = [
           title={project.title}
           href={project.href}
           image={project.image}
-          alt={project.alt}
+          imageLight={project.imageLight}
+          summary={project.summary}
           categories={project.categories}
           external={project.external}
+          motion={project.motion}
         />
       </div>
     ))}
@@ -257,24 +317,24 @@ const projects: Project[] = [
 <style>
 /* ── Hero ─────────────────────────────── */
 .hero {
-  padding-top: calc(var(--nav-height) + var(--space-20));
-  padding-bottom: var(--space-20);
+  padding-top: calc(var(--nav-height) + var(--space-16));
+  padding-bottom: var(--space-12);
 }
 
 .hero-greeting {
-  font-size: clamp(var(--text-4xl), 9vw, var(--text-5xl));
-  font-weight: var(--weight-thin);
+  font-size: clamp(min(var(--text-4xl), 11vw), 9vw, var(--text-5xl));
+  font-weight: var(--weight-light);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .hero-description {
-  max-width: 700px;
-  font-size: var(--text-lg);
+  max-width: 40rem;
+  font-size: var(--text-xl);
   font-weight: var(--weight-light);
-  line-height: 1.75;
-  color: var(--color-text-muted);
+  line-height: 1.6;
+  color: var(--color-text);
 }
 
 /* ── Arti banner ──────────────────────── */
@@ -297,14 +357,6 @@ const projects: Project[] = [
   border-color: var(--color-border-hover);
   transform: translateY(-3px);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
-}
-
-.arti-desktop { display: block; width: 100%; }
-.arti-mobile  { display: none;  width: 100%; }
-
-@media (max-width: 600px) {
-  .arti-desktop { display: none; }
-  .arti-mobile  { display: block; }
 }
 
 /* ── Filter bar ───────────────────────── */
@@ -375,7 +427,7 @@ const projects: Project[] = [
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-10) var(--space-6);
   margin-bottom: var(--space-4);
 }
 
@@ -425,7 +477,7 @@ const projects: Project[] = [
 
 .option-card:hover {
   border-color: var(--color-border-hover);
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
@@ -449,7 +501,7 @@ const projects: Project[] = [
   font-weight: var(--weight-medium);
   color: #ffffff;
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(0.25rem);
   transition: opacity var(--ease-base), transform var(--ease-base);
 }
 
@@ -459,13 +511,22 @@ const projects: Project[] = [
 }
 
 /* ── Responsive ───────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .project-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
+  .hero {
+    padding-top: calc(var(--nav-height) + var(--space-10));
+    padding-bottom: var(--space-10);
+  }
+
+  .hero-description {
+    font-size: var(--text-lg);
+  }
+
   .project-grid,
   .options-grid {
     grid-template-columns: 1fr;

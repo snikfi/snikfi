@@ -1,0 +1,115 @@
+---
+// A project's logo, app icon and colours. The logo follows the site's light/dark switch.
+// Anything placed inside shows between the logo and the colours. Leave out the logo and icon to show only what's inside and the colours.
+interface Swatch {
+  name: string;
+  hex: string;
+}
+interface Props {
+  name: string;
+  logo?: { src: string; width: number; height: number };
+  icon?: string;
+  iconBg?: string;
+  panel?: { light: string; dark: string };
+  palettes: { label: string; colours: Swatch[] }[];
+}
+
+const { name, logo, icon, iconBg, panel, palettes } = Astro.props;
+---
+
+<div class="brand" style={panel && `--panel-light: ${panel.light}; --panel-dark: ${panel.dark}; --icon-bg: ${iconBg}`}>
+  {logo && icon && (
+    <div class="brand__marks">
+      <div class="brand__panel brand__panel--logo">
+        <img src={`${logo.src}-dark.webp`} alt={`${name} logo`} width={logo.width} height={logo.height} class="theme-img-dark" loading="lazy" decoding="async" />
+        <img src={`${logo.src}-light.webp`} alt={`${name} logo`} width={logo.width} height={logo.height} class="theme-img-light" loading="lazy" decoding="async" />
+      </div>
+      <div class="brand__panel brand__panel--icon">
+        <img src={icon} alt={`${name} app icon`} width="256" height="256" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  )}
+  <slot />
+  {palettes.map(({ label, colours }) => (
+    <div class="brand__palette">
+      <h3 class="brand__label">{label}</h3>
+      <ul class="brand__swatches">
+        {colours.map((c) => (
+          <li>
+            <span class="brand__chip" style={`background: ${c.hex}`}></span>
+            <span class="brand__text"><span class="brand__name">{c.name}</span><span class="brand__hex">{c.hex}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.brand__marks {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-4);
+}
+
+.brand__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.brand__panel--logo { background: var(--panel-dark); }
+:global(html[data-theme='light']) .brand__panel--logo { background: var(--panel-light); }
+.brand__panel--logo img { width: 60%; max-width: 17rem; height: auto; }
+.brand__panel--icon { background: var(--icon-bg); }
+.brand__panel--icon img { width: 8rem; max-width: 100%; height: auto; }
+
+.brand__label {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.brand__swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.brand__chip {
+  display: block;
+  height: 4.5rem;
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-md);
+}
+
+.brand__text { display: block; margin-top: var(--space-2); }
+.brand__name, .brand__hex { display: block; font-size: var(--text-sm); line-height: 1.5; }
+.brand__name { color: var(--color-text); }
+.brand__hex { color: var(--color-text-muted); }
+
+@media (max-width: 40em) {
+  .brand__marks { grid-template-columns: 1fr 1fr; }
+  .brand__panel { min-height: 9rem; }
+  .brand__panel--logo img { width: 78%; }
+  .brand__panel--icon img { width: 6rem; }
+  .brand__swatches { grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr)); }
+  .brand__swatches li { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+  .brand__chip { flex: none; width: 3rem; height: 3rem; }
+  .brand__text { margin-top: 0; }
+}
+</style>

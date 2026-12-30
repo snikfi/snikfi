@@ -1,0 +1,174 @@
+---
+// One feature at a time, picked from a side menu like the one in Base Station. On a phone the menu is a row to swipe.
+// The page's address remembers the choice, so /base-station/#cameras opens Cameras.
+interface Screen {
+  src: string;
+  name: string;
+  alt: string;
+}
+interface Feature {
+  id: string;
+  name: string;
+  icon: string; // one 24 x 24 path
+  text: string[];
+  screens: Screen[]; // the first one shows large, the rest are small buttons under it
+}
+interface Props {
+  label: string;
+  features: Feature[];
+  width: number;
+  height: number;
+}
+
+const { label, features, width, height } = Astro.props;
+---
+
+<feature-menu class="fm">
+  <div class="fm__menu" role="tablist" aria-label={label}>
+    {features.map((f, i) => (
+      <button type="button" role="tab" class="fm__tab" id={`tab-${f.id}`} data-id={f.id} aria-controls={`panel-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>
+        {f.name}
+      </button>
+    ))}
+  </div>
+
+  <div class="fm__panels">
+    {features.map((f, i) => (
+      <div role="tabpanel" class="fm__panel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} hidden={i !== 0}>
+        {f.screens.map((s, n) => (
+          <div class="fm__screen" hidden={n !== 0}>
+            <img src={`${s.src}-dark.webp`} alt={s.alt} width={width} height={height} class="theme-img-dark" loading="lazy" decoding="async" />
+            <img src={`${s.src}-light.webp`} alt={s.alt} width={width} height={height} class="theme-img-light" loading="lazy" decoding="async" />
+          </div>
+        ))}
+        {f.screens.length > 1 && (
+          <div class="fm__more" role="group" aria-label={`${f.name} screens`}>
+            {f.screens.map((s, n) => <button type="button" class="fm__pick" aria-pressed={n === 0 ? 'true' : 'false'}>{s.name}</button>)}
+          </div>
+        )}
+        <h3 class="fm__name">{f.name}</h3>
+        {f.text.map((t) => <p class="prose">{t}</p>)}
+      </div>
+    ))}
+  </div>
+</feature-menu>
+
+<style>
+.fm {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin: var(--space-8) 0 var(--space-10);
+}
+
+.fm__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}
+
+.fm__tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fm__tab:hover { color: var(--color-text); }
+.fm__tab[aria-selected='true'] { background: #f2b544; color: #121417; font-weight: var(--weight-semibold); }
+.fm__tab svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.fm__screen img { width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+
+.fm__more { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.fm__pick {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.fm__pick:hover { border-color: var(--color-border-hover); color: var(--color-text); }
+.fm__pick[aria-pressed='true'] { border-color: var(--color-text); color: var(--color-text); }
+
+.fm__name { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--color-text); }
+.fm__panel .prose:last-child { margin-bottom: 0; }
+
+.fm__tab:focus-visible, .fm__pick:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.fm [hidden] { display: none; }
+
+@media (max-width: 47.5em) {
+  .fm { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .fm__menu { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .fm__menu::-webkit-scrollbar { display: none; }
+  .fm__tab { flex: none; }
+}
+</style>
+
+<script>
+  class FeatureMenu extends HTMLElement {
+    connectedCallback() {
+      const menu = this.querySelector<HTMLElement>('.fm__menu')!;
+      const tabs = [...this.querySelectorAll<HTMLButtonElement>('.fm__tab')];
+
+      const open = (tab: HTMLButtonElement, save = true) => {
+        for (const t of tabs) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+        }
+        // Moves only the row of names, never the page.
+        menu.scrollTo({ left: tab.offsetLeft - menu.offsetLeft - (menu.clientWidth - tab.offsetWidth) / 2 });
+        if (save) history.replaceState(history.state, '', `#${tab.dataset.id}`);
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => open(tab));
+        tab.addEventListener('keydown', (e) => {
+          const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (to === undefined) return;
+          e.preventDefault();
+          const next = tabs[(to + tabs.length) % tabs.length];
+          open(next);
+          next.focus();
+        });
+      });
+
+      for (const panel of this.querySelectorAll('.fm__panel')) {
+        const picks = [...panel.querySelectorAll('.fm__pick')];
+        const screens = [...panel.querySelectorAll<HTMLElement>('.fm__screen')];
+        picks.forEach((pick, n) => pick.addEventListener('click', () => {
+          picks.forEach((p) => p.setAttribute('aria-pressed', String(p === pick)));
+          screens.forEach((s, k) => { s.hidden = k !== n; });
+        }));
+      }
+
+      const asked = tabs.find((t) => `#${t.dataset.id}` === location.hash);
+      if (asked) {
+        open(asked, false);
+        this.scrollIntoView({ block: 'center' });
+      }
+    }
+  }
+  if (!customElements.get('feature-menu')) customElements.define('feature-menu', FeatureMenu);
+</script>

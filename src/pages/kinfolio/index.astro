@@ -1,0 +1,154 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import BrandBoard from '../../components/BrandBoard.astro';
+import Tldr from '../../components/Tldr.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const groups = ['Phone', 'Computer'];
+const palettes = [
+  { label: 'Light mode', colours: [{ name: 'Green', hex: '#2E5E4E' }, { name: 'Sage', hex: '#DCE6DF' }, { name: 'Background', hex: '#FAF8F3' }, { name: 'Marigold', hex: '#D9962B' }, { name: 'Text', hex: '#1C2B2A' }] },
+  { label: 'Dark mode', colours: [{ name: 'Green', hex: '#8CC2AA' }, { name: 'Sage', hex: '#22322D' }, { name: 'Background', hex: '#111715' }, { name: 'Marigold', hex: '#E5A94A' }, { name: 'Text', hex: '#ECEFEC' }] },
+];
+const screens = [
+  { src: '/kinfolio/screens/phone-money-in', group: groups[0], name: 'Money in', alt: 'New transaction form for money coming in' },
+  { src: '/kinfolio/screens/phone-import', group: groups[0], name: 'Check an import', alt: 'Imported transactions, with ones already in Kinfolio unticked' },
+  { src: '/kinfolio/screens/phone-changes', group: groups[0], name: 'What changed', alt: 'The history of one transaction, showing who edited it and the old and new amount' },
+  { src: '/kinfolio/screens/phone-report', group: groups[0], name: 'Report', alt: 'Report period, totals and export buttons' },
+  { src: '/kinfolio/screens/desktop-add', group: groups[1], name: 'New transaction', alt: 'New transaction form with the receipt on the left and details on the right', width: 1440, height: 900 },
+  { src: '/kinfolio/screens/desktop-entry', group: groups[1], name: 'One transaction', alt: 'A transaction beside a photo of its receipt', width: 1440, height: 900 },
+  { src: '/kinfolio/screens/desktop-import', group: groups[1], name: 'Import a file', alt: 'A large area to drop a bank statement, next to what happens next', width: 1440, height: 900 },
+  { src: '/kinfolio/screens/desktop-import-review', group: groups[1], name: 'Check an import', alt: 'Imported transactions in a table, with ones already in Kinfolio unticked', width: 1440, height: 900 },
+  { src: '/kinfolio/screens/desktop-regular-new', group: groups[1], name: 'New regular payment', alt: 'Form for a payment that repeats', width: 1440, height: 900 },
+];
+---
+
+<ProjectLayout
+  title="Kinfolio | Fiz Islami"
+  description="A record keeper for Court of Protection deputies."
+  projectTitle="Kinfolio"
+  projectSubtitle="Helps a deputy record payments, keep receipts and write their report."
+  liveNote="Real app, in use today"
+  ogImage="/kinfolio/kinfolio-thumbnail-dark.webp"
+  ogImageAlt="Kinfolio, a record keeper for Court of Protection deputies."
+>
+  <ThemeImage src="/kinfolio/desktop-home" alt="Kinfolio’s home page, totals for the reporting year, a list of months and December’s transactions in a table" width={1720} height={1075} class="project-img" />
+
+  <Tldr>
+    <li>Kinfolio helps a deputy keep records of the money they manage for a cognitively challenged adult.</li>
+    <li>A deputy is appointed by the court, and is usually a family member or a close friend.</li>
+    <li>Every payment is saved with a reason, plus a receipt or a note about why there isn’t one.</li>
+    <li>Kinfolio reads a photo of a receipt and fills in the shop, date, time and total automatically.</li>
+    <li>Kinfolio can list every item too, and shows the difference if they don’t match the total.</li>
+    <li>Regular payments, like benefits and rent, are added on the day they’re due.</li>
+    <li>Deputies report to the Office of the Public Guardian (OPG) every year, and Kinfolio keeps the records ready.</li>
+    <li>Kinfolio is a real app, in use today, and the records stay at home.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    Some cognitively challenged adults have their own money, often from benefits paid into their own bank account. What happens if they can’t manage that money themselves? Someone needs to do it for them.
+  </p>
+  <p class="prose">
+    In England and Wales, the Court of Protection can appoint a deputy to take this on, usually a family member or a close friend. From then on, the OPG supervises the deputy.
+  </p>
+  <p class="prose">
+    Every year the deputy sends the OPG a report that explains their decisions, so they need to keep records of what was spent and why. For a lot of families that means a spreadsheet, a box of receipts and a stressful week once a year.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    I wanted to take the stress out of that week. With Kinfolio, the deputy records each payment when it happens, with the receipt and the reason. By the time the report is due, most of it is already written.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/kinfolio/phone-home" alt="Transactions for December on a phone" width={780} height={1688} />
+    <ThemeImage src="/kinfolio/phone-add" alt="New transaction form, starting with a photo of the receipt" width={780} height={1688} />
+    <ThemeImage src="/kinfolio/phone-entry" alt="A single transaction with its purpose and receipt" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">Recording a payment</h2>
+  <p class="prose">
+    Budgeting apps ask how much you spent, but a deputy also has to say why. Therefore, every payment needs a reason, plus a receipt or a note that there isn’t one.
+  </p>
+  <p class="prose">
+    I decided never to grey out the Save button. If something’s missing, pressing it shows the deputy what to fix and links to each field.
+  </p>
+
+  <h2 class="section-title">Reading the receipt</h2>
+  <p class="prose">
+    Typing up receipts is slow, and a deputy has to do it all year. I wanted to speed this up, so Kinfolio reads them. The deputy takes a photo and it picks out the shop, date, time and total, then adds them to the form automatically.
+  </p>
+  <p class="prose">
+    This cuts out most of the typing. All that’s left is to check the details, choose a category and say what the payment was for. The photo is saved with the record, so there’s no box of paper to sort through later.
+  </p>
+  <ThemeImage src="/kinfolio/desktop-receipt" alt="A receipt on the left and a form on the right, with the amount, date, time and shop already filled in and the message Receipt read" width={1720} height={1075} class="project-img" />
+  <p class="prose">
+    Kinfolio can also list every item on the receipt with its price. The deputy ticks one box and the list fills itself in.
+  </p>
+  <p class="prose">
+    It then checks the items against the total. If they don’t match, Kinfolio shows both amounts and the difference, so the deputy can fix it before saving. In the example below, one line of the receipt is smudged, and Kinfolio shows that £4.25 is unaccounted for.
+  </p>
+  <ThemeImage src="/kinfolio/desktop-items" alt="A receipt with one smudged line beside the list of items Kinfolio read, with a message that the items come to £8.25 but £12.50 was paid" width={1720} height={1075} class="project-img" />
+
+  <h2 class="section-title">Regular payments</h2>
+  <p class="prose">
+    Some payments repeat all year, like benefits coming in and rent going out. The deputy sets each one up once, and Kinfolio adds it to the records on the day it’s due.
+  </p>
+  <p class="prose">
+    Payment dates often move for weekends and bank holidays, so Kinfolio can move them too. When an amount changes, the deputy adds the new amount and the date it starts, whilst the older records stay as they were.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/kinfolio/phone-regular" alt="Regular payments list with a benefit coming in, rent and electricity going out, and a note that one payment is missing" width={780} height={1688} />
+    <ThemeImage src="/kinfolio/phone-regular-amount" alt="A regular payment showing the amount now, the amount before and the dates for each" width={780} height={1688} />
+    <ThemeImage src="/kinfolio/phone-regular-missing" alt="A missing payment with its date and amount, and a box to add it" width={780} height={1688} />
+  </div>
+  <p class="prose">
+    If a payment is missing from the records, Kinfolio shows its date and offers to add it. I left that decision with the deputy, as it may never have been paid.
+  </p>
+
+  <h2 class="section-title">When things go wrong</h2>
+  <p class="prose">
+    People make mistakes, so I made sure nothing is lost straight away. Every change is kept in a history, and deleted records can be brought back for 30 days.
+  </p>
+
+  <h2 class="section-title">The report</h2>
+  <p class="prose">
+    The report is for a different reader, so I designed it to look different. It’s a plain, formal document made for print. Every payment shows the page its receipt is on, and every receipt repeats the payment details. This means nobody has to match them up by hand.
+  </p>
+  <div class="img-grid-3">
+    <img src="/kinfolio/report-1.webp" alt="Report cover page" width="900" height="1273" loading="lazy" />
+    <img src="/kinfolio/report-2.webp" alt="Report summary, with spending by category and month" width="900" height="1273" loading="lazy" />
+    <img src="/kinfolio/report-3.webp" alt="Report table listing every payment" width="900" height="1273" loading="lazy" />
+  </div>
+  <ThemeImage src="/kinfolio/desktop-report" alt="Report page with the period, totals, spending by category and export options" width={1720} height={1075} class="project-img" />
+
+  <h2 class="section-title">The branding</h2>
+  <p class="prose">
+    Kinfolio deals with serious paperwork, so I wanted the branding to feel calm and warm. I picked a serif typeface called Fraunces for the logo and added a marigold dot over the i. The same dot sits beside the K in the app icon.
+  </p>
+  <BrandBoard name="Kinfolio" logo={{ src: '/kinfolio/logo', width: 720, height: 160 }} icon="/kinfolio/icon.webp" iconBg="#2E5E4E" panel={{ light: '#FAF8F3', dark: '#111715' }} palettes={palettes} />
+  <p class="prose">
+    I used green for buttons and links. Every colour has a second version for dark mode, so the app is easy to read at night.
+  </p>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    The yearly report shaped most of Kinfolio. The app always asks for a reason because the report has to explain each payment. I designed the report for print because someone else has to read it.
+  </p>
+  <p class="prose">
+    Keeping records takes time, and I put a lot of the design work into making that easier. The receipt reader takes away most of the typing. The Save button always works, so people can see what’s missing instead of wondering why they can’t go on.
+  </p>
+  <p class="prose">
+    I worked on all of Kinfolio, from the research to the design and the code. AI helped me build the front end and back end, which use Python, HTML, CSS and JavaScript.
+  </p>
+  <p class="prose">
+    Kinfolio is in use today. It runs on a Home Assistant box, meaning the records stay at home. Receipts are read there too.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    Here are some of the quieter parts of Kinfolio, like importing a bank statement or checking who changed a record. I’ve included the computer screens to show how the same jobs use the extra space. Each one can be opened at a bigger size.
+  </p>
+  <ScreenGallery label="More Kinfolio screens" groups={groups} screens={screens} />
+
+</ProjectLayout>

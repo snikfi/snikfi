@@ -1,24 +1,50 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Tldr from '../../components/Tldr.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const groups = ['Wireframes', 'Visual design'];
+const screens = [
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/view-all-inferences-wireframe.png', group: groups[0], name: 'View all inferences', alt: 'View all inferences wireframe', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-1.png', group: groups[0], name: 'Tutorial, part 1', alt: 'Tutorial wireframe part 1', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-3.png', group: groups[0], name: 'Tutorial, part 3', alt: 'Tutorial wireframe part 3', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/submit-an-inference-wireframe.png', group: groups[0], name: 'Submit an inference', alt: 'Submit an inference wireframe', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/create-an-advert-wireframe.png', group: groups[0], name: 'Create an advert', alt: 'Create an advert wireframe', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-2.png', group: groups[0], name: 'Tutorial, part 2', alt: 'Tutorial wireframe part 2', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-design.png', group: groups[1], name: 'Tutorial', alt: 'Tutorial design', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/submit-an-inference-page-with-style.png', group: groups[1], name: 'Submit an inference', alt: 'Submit an inference with style', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/create-an-advert-with-style.png', group: groups[1], name: 'Create an advert', alt: 'Create an advert with style', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-2-with-style.png', group: groups[1], name: 'Tutorial, part 2', alt: 'Tutorial wireframe part 2 with style', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/data-overview-with-style.png', group: groups[1], name: 'Data overview', alt: 'Data overview with style', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/view-all-inferences-with-style.png', group: groups[1], name: 'View all inferences', alt: 'View all inferences with style', width: 1920, height: 2022, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-1-with-style.png', group: groups[1], name: 'Tutorial, part 1', alt: 'Tutorial wireframe part 1 with style', width: 1920, height: 1080, single: true },
+  { src: '/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-3-with-style.png', group: groups[1], name: 'Tutorial, part 3', alt: 'Tutorial wireframe part 3 with style', width: 1920, height: 1080, single: true },
+];
 ---
 
 <ProjectLayout
   title="Surveillance Capitalism | Fiz Islami"
   description="Digital Omniscience Dashboard — exposing surveillance capitalism and the techniques employed to gather data."
   projectTitle="Surveillance Capitalism"
+  projectSubtitle="Explore surveillance capitalism and the techniques employed to gather data. Expose these through an engaging way."
   ogImage="../assets/project-thumbnails/D-O-D-2%20by%20snikfi%20dsign%20Fisnik%20Islami.gif"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://snikfi.wixsite.com/mysite/blog/categories/major-digital-project" class="btn" target="_blank" rel="noopener noreferrer">Blog Posts</a>
     <a href="https://d-o-d.netlify.app/" class="btn" target="_blank" rel="noopener noreferrer">Interactive Website</a>
-  </div>
+  </Fragment>
 
-  <img src="/surveillance-capitalism/surveillance-capitalism-images/d.o.d-header-image.png" alt="Surveillance Capitalism Project" class="project-img" />
+  <img src="/surveillance-capitalism/surveillance-capitalism-images/d.o.d-header-image.png" alt="Surveillance Capitalism Project" class="project-img" width="1920" height="977" />
 
-  <p class="prose" style="text-transform: uppercase; font-weight: var(--weight-semibold); color: var(--color-text);">
-    Explore surveillance capitalism and the techniques employed to gather data. Expose these through an engaging way.
-  </p>
+  <Tldr>
+    <li>Surveillance capitalism is when businesses use your personal data to predict what you’ll do next.</li>
+    <li>The Digital Omniscience Dashboard shows how much can be collected about one person.</li>
+    <li>I used my own data, from social media and CCTV images to wearable technology.</li>
+    <li>I took it from a UX flow and wireframes to an interactive website.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
   <p class="prose">
     Surveillance Capitalism: A form of capitalism using technology for its purposes. Providing free services that monitor user's behaviour, often without their consent. The user's personal information is commodified by businesses claiming their experience as a free raw material, this can then be used to predict how the user will behave in the future.
   </p>
@@ -38,36 +64,17 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     My project aims to expose the variety and scale of data collection which can be used by surveillance capitalists. I place digital self at the centre of this exposé, revealing my digital self through social media, CCTV surveillance images, recorded audio data, online activity and wearable technology.
   </p>
 
-  <h2 class="section-title">Website UX Flow</h2>
-  <img src="/surveillance-capitalism/surveillance-capitalism-images/ux-flow-d.o.d.png" alt="Website UX Flow" class="project-img" />
+  <h2 class="section-title">The UX flow</h2>
+  <img src="/surveillance-capitalism/surveillance-capitalism-images/ux-flow-d.o.d.png" alt="Website UX Flow" class="project-img" width="2013" height="2489" loading="lazy" decoding="async" />
 
-  <h2 class="section-title">Style Guide</h2>
-  <img src="/surveillance-capitalism/surveillance-capitalism-images/style-guide-by-fisnik-islami.png" alt="Style Guide" class="project-img" />
-  <img src="/surveillance-capitalism/surveillance-capitalism-images/style-guide-2-by-fisnik-islami.png" alt="Style Guide 2" class="project-img" />
+  <h2 class="section-title">The branding</h2>
+  <img src="/surveillance-capitalism/surveillance-capitalism-images/style-guide-by-fisnik-islami.png" alt="Style Guide" class="project-img" width="1634" height="1401" loading="lazy" decoding="async" />
+  <img src="/surveillance-capitalism/surveillance-capitalism-images/style-guide-2-by-fisnik-islami.png" alt="Style Guide 2" class="project-img" width="1814" height="1521" loading="lazy" decoding="async" />
 
-  <h2 class="section-title">Wireframes</h2>
-  <div class="img-grid-2">
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/view-all-inferences-wireframe.png" alt="View all inferences wireframe" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-1.png" alt="Tutorial wireframe part 1" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-3.png" alt="Tutorial wireframe part 3" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/submit-an-inference-wireframe.png" alt="Submit an inference wireframe" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/create-an-advert-wireframe.png" alt="Create an advert wireframe" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-2.png" alt="Tutorial wireframe part 2" />
-  </div>
+  <h2 class="section-title">Wireframes and visual design</h2>
+  <ScreenGallery label="Wireframes and visual design" groups={groups} screens={screens} />
 
-  <h2 class="section-title">Incorporated Visual Design</h2>
-  <div class="img-grid-2">
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-design.png" alt="Tutorial design" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/submit-an-inference-page-with-style.png" alt="Submit an inference with style" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/create-an-advert-with-style.png" alt="Create an advert with style" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-2-with-style.png" alt="Tutorial wireframe part 2 with style" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/data-overview-with-style.png" alt="Data overview with style" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/view-all-inferences-with-style.png" alt="View all inferences with style" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-1-with-style.png" alt="Tutorial wireframe part 1 with style" />
-    <img src="/surveillance-capitalism/surveillance-capitalism-images/tutorial-wireframe-part-3-with-style.png" alt="Tutorial wireframe part 3 with style" />
-  </div>
-
-  <h2 class="section-title">Mobile Design</h2>
-  <img src="/surveillance-capitalism/surveillance-capitalism-images/d.o.d-mobile.designs.by.fisnik.islami.png" alt="D.O.D Mobile Designs" class="project-img" />
+  <h2 class="section-title">Mobile design</h2>
+  <img src="/surveillance-capitalism/surveillance-capitalism-images/d.o.d-mobile.designs.by.fisnik.islami.png" alt="D.O.D Mobile Designs" class="project-img" width="1920" height="1350" loading="lazy" decoding="async" />
 
 </ProjectLayout>

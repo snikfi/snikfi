@@ -1,57 +1,74 @@
 ---
-// Footer.astro — site-wide footer
-const currentYear = new Date().getFullYear();
+// Site-wide footer. The year is the one the site was last published in, from 2027 on.
+const year = Math.max(2027, new Date().getFullYear());
+
+const pages = [
+  { label: 'Portfolio', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Résumé', href: '/cv' },
+];
+
+const socials = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/fiz-i/',
+    icon: 'M6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5v-11A3.5 3.5 0 0 1 6.5 3zM8 10.5V16.5M8 7.5v.01M12 16.5v-6M12 13a2.25 2.25 0 0 1 4.5 0v3.5',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/snikfi.design/',
+    icon: 'M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M17 7v.01',
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@snikfi',
+    icon: 'M6 5.5h12a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4zM10.25 9.25v5.5L15 12z',
+  },
+];
 ---
 
 <footer class="footer">
-  <div class="footer-inner container">
-    <div class="footer-left">
-      <p class="footer-title">Thank you for visiting.</p>
-      <p class="footer-subtitle">Let's stay connected.</p>
-
-      <div class="footer-socials">
-        <a
-          href="https://www.instagram.com/snikfi.design/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          class="social-icon"
-        >
-          <img src="/assets/social-icons/instagram-social-icon.png" alt="Instagram" width="20" height="20" />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/fiz-i/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          class="social-icon"
-        >
-          <img src="/assets/social-icons/linkedin-social-icon.png" alt="LinkedIn" width="20" height="20" />
-        </a>
-        <a
-          href="https://www.youtube.com/@snikfi"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="YouTube"
-          class="social-icon"
-        >
-          <img src="/assets/social-icons/youtube-social-icon.png" alt="YouTube" width="20" height="20" />
-        </a>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-hello">
+        <p class="footer-title">Thank you for visiting.</p>
+        <p class="footer-subtitle">Let’s stay connected.</p>
       </div>
 
-      <p class="footer-legacy-link">
-        <a href="https://www.snikfi.com/" target="_blank" rel="noopener noreferrer">Visit v1 of this website ↗</a>
-      </p>
+      <nav class="footer-group" aria-labelledby="footer-explore">
+        <p class="footer-label" id="footer-explore">Explore</p>
+        <ul>
+          {pages.map(({ label, href }) => <li><a href={href} class="footer-link">{label}</a></li>)}
+        </ul>
+      </nav>
 
-      <p class="footer-copyright">
-        Copyright &copy; {currentYear} Fiz Islami. All Rights Reserved.<br />
-        Images found on this site are not for public or private use or distribution.
-      </p>
+      <div class="footer-group">
+        <p class="footer-label" id="footer-follow">Follow</p>
+        <ul aria-labelledby="footer-follow">
+          {socials.map(({ label, href, icon }) => (
+            <li>
+              <a href={href} class="footer-link" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+                {label}<span class="footer-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
 
-    <div class="footer-right">
+    <div class="footer-bottom">
       <a href="/" aria-label="snikfi home" class="footer-logomark">
-        <img src="/assets/logo/snikfi.design-logo-white.svg" alt="snikfi design logo" width="48" />
+        <img src="/assets/logo/snikfi.design-logo-white.svg" alt="" width="48" height="35" />
+      </a>
+      <p class="footer-copyright">
+        Copyright &copy; {year} Fiz Islami. All Rights Reserved.<br />
+        Images found on this site are not for public or private use or distribution.
+      </p>
+      <a href="#top" class="footer-link footer-up">
+        Back to top
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
       </a>
     </div>
   </div>
@@ -59,98 +76,80 @@ const currentYear = new Date().getFullYear();
 
 <style>
 .footer {
-  background: var(--color-footer-bg);
-  border-top: 1px solid var(--color-border);
   margin-top: var(--space-32);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-footer-bg);
 }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
-  gap: var(--space-8);
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-12) var(--space-20);
+  padding: var(--space-16) 0 var(--space-12);
 }
 
+/* ── Hello ────────────────────────────────── */
 .footer-title {
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-semibold);
-  margin-bottom: var(--space-2);
+  font-size: clamp(min(1.75rem, 9vw), 4vw, 2.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
 }
 
 .footer-subtitle {
-  font-size: var(--text-base);
+  margin-top: var(--space-3);
   color: var(--color-text-muted);
-  margin-bottom: var(--space-8);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-light);
 }
 
-.footer-legacy-link {
+/* ── Links ────────────────────────────────── */
+.footer-label {
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-6);
+  font-weight: var(--weight-semibold);
 }
 
-.footer-legacy-link a {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  text-decoration-line: none;
   transition: color var(--ease-fast);
 }
 
-.footer-legacy-link a:hover {
-  color: var(--color-accent-hover);
-}
-
-html[data-theme='light'] .footer-legacy-link a {
+.footer-link:hover {
   color: var(--color-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
 }
 
-html[data-theme='light'] .footer-legacy-link a:hover {
-  color: rgba(18, 19, 21, 0.75);
+.footer-link svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.footer-socials {
-  display: flex;
-  gap: var(--space-3);
-  margin-bottom: var(--space-8);
-}
-
-.social-icon {
+/* ── Small print ──────────────────────────── */
+.footer-bottom {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  transition:
-    border-color var(--ease-fast),
-    background var(--ease-fast),
-    transform var(--ease-fast);
-}
-
-.social-icon:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent-glow);
-  transform: translateY(-2px);
-}
-
-.social-icon img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
-.footer-copyright {
-  font-size: var(--text-xs);
-  color: var(--color-text-subtle);
-  line-height: 1.8;
+  gap: var(--space-6);
+  padding: var(--space-6) 0 var(--space-10);
+  border-top: 1px solid var(--color-border-hover);
 }
 
 .footer-logomark {
-  display: block;
-  opacity: 0.4;
+  flex: none;
+  opacity: 0.7;
   transition: opacity var(--ease-fast);
 }
 
@@ -159,12 +158,73 @@ html[data-theme='light'] .footer-legacy-link a:hover {
 }
 
 .footer-logomark img {
+  width: 2.5rem;
   filter: var(--logo-filter);
 }
 
-@media (max-width: 560px) {
-  .footer-inner {
-    flex-direction: column;
+.footer-copyright {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.footer-up {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--text-sm);
+}
+
+.footer-up svg {
+  transition: transform var(--ease-fast);
+}
+
+.footer-up:hover svg {
+  transform: translateY(-0.1875rem);
+}
+
+.footer-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The two lists sit side by side under the hello */
+@media (max-width: 48em) {
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-6);
+    padding: var(--space-12) 0 var(--space-8);
+  }
+
+  .footer-hello {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 35em) {
+  .footer-bottom {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .footer-copyright {
+    order: 1;
+    width: 100%;
+  }
+}
+
+/* Very large text on a small phone */
+@media (max-width: 19em) {
+  .footer-up {
+    margin-left: 0;
+  }
+
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

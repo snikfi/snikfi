@@ -1,0 +1,370 @@
+---
+// A strip of extra screens to swipe through. The buttons on top pick a group. Pressing a screen opens it larger.
+interface Screen {
+  src: string; // without the look and file ending, as in ThemeImage
+  name: string;
+  alt: string;
+  group: string;
+  width?: number;
+  height?: number;
+  single?: boolean; // looks the same in light and dark, so there is only <src>.webp. A src with its own file ending is used as it is
+}
+
+interface Props {
+  label: string;
+  groups: string[];
+  screens: Screen[];
+}
+
+const { label, groups, screens } = Astro.props;
+---
+
+<screen-gallery class="sg">
+  <div class="sg__bar">
+    <div class="sg__groups" role="group" aria-label="Choose which screens to show">
+      {groups.map((g, i) => <button type="button" class="sg__group" data-group={g} aria-pressed={i === 0 ? 'true' : 'false'}>{g}</button>)}
+    </div>
+    <div class="sg__arrows">
+      <button type="button" class="sg__arrow" data-move="-1" aria-label="Earlier screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <button type="button" class="sg__arrow" data-move="1" aria-label="More screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    </div>
+  </div>
+
+  <ul class="sg__strip" aria-label={label}>
+    {screens.map(({ src, name, alt, group, width = 780, height = 1688, single }) => (
+      <li data-group={group} hidden={group !== groups[0]} style={`--ratio:${width / height}`}>
+        <button type="button" class="sg__open" aria-label={`${name}, show larger`}>
+          {single
+            ? <img src={/\.(png|jpe?g|gif|webp)$/.test(src) ? src : `${src}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+            : <>
+                <img src={`${src}-dark.webp`} alt={alt} width={width} height={height} class="theme-img-dark" loading="lazy" decoding="async" />
+                <img src={`${src}-light.webp`} alt={alt} width={width} height={height} class="theme-img-light" loading="lazy" decoding="async" />
+              </>}
+        </button>
+        <span class="sg__name">{name}</span>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="sg__dialog" aria-label={label}>
+    <button type="button" class="sg__arrow sg__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    <div class="sg__big"></div>
+    <div class="sg__foot">
+      <button type="button" class="sg__arrow" data-step="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <p aria-live="polite"><b></b><span></span></p>
+      <button type="button" class="sg__arrow" data-step="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    </div>
+  </dialog>
+</screen-gallery>
+
+<style>
+.sg {
+  display: block;
+  margin: var(--space-6) 0;
+}
+
+.sg__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.sg__groups,
+.sg__arrows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sg__group {
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: var(--weight-medium) var(--text-sm) var(--font);
+  cursor: pointer;
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.sg__group:hover {
+  color: var(--color-text);
+}
+
+.sg__group[aria-pressed='true'] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.sg__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border-hover);
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: opacity var(--ease-fast), background var(--ease-fast);
+}
+
+.sg__arrow:hover {
+  background: var(--color-bg-elevated);
+}
+
+.sg__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sg__arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sg__strip {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  /* room for the focus ring and the lift */
+  padding: var(--space-2) var(--space-1) var(--space-4);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-hover) transparent;
+}
+
+.sg__strip li {
+  flex: none;
+  width: calc(24rem * var(--ratio));
+  max-width: 88%; /* a wide screen still lets the next one peek in */
+  scroll-snap-align: start;
+}
+
+.sg__strip li[hidden] {
+  display: none;
+}
+
+.sg__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-xl);
+  background: none;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform var(--ease-base);
+}
+
+.sg__open:hover {
+  transform: translateY(-0.25rem);
+}
+
+.sg__open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sg__name {
+  display: block;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.sg__dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-4);
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.sg__dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.sg__dialog::backdrop {
+  background: none;
+}
+
+.sg__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 1;
+}
+
+.sg__big {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.sg__big :global(img) {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 9.5rem); /* clear of the close button */
+  max-height: min(calc(100vh - 8rem), 52.75rem);
+  max-height: min(calc(100dvh - 8rem), 52.75rem);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-xl);
+}
+
+.sg__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(100%, 24rem);
+}
+
+.sg__foot p {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-base);
+  line-height: 1.4;
+}
+
+.sg__foot b {
+  display: block;
+  font-weight: var(--weight-medium);
+}
+
+.sg__foot span {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 40em) {
+  /* swiping does the job here, and the buttons need the room */
+  .sg__arrows {
+    display: none;
+  }
+
+  /* leaves a row on top for the close button */
+  .sg__dialog {
+    padding-top: calc(var(--space-4) + 3.5rem);
+  }
+
+  .sg__big :global(img) {
+    max-width: 100%;
+    max-height: calc(100vh - 11.5rem);
+    max-height: calc(100dvh - 11.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg__open {
+    transition: none;
+  }
+}
+</style>
+
+<script>
+  class ScreenGallery extends HTMLElement {
+    connectedCallback() {
+      const all = <T extends Element>(q: string) => [...this.querySelectorAll<T>(q)];
+      const strip = this.querySelector<HTMLElement>('.sg__strip')!;
+      const dialog = this.querySelector('dialog')!;
+      const items = all<HTMLElement>('.sg__strip li');
+      const arrows = all<HTMLButtonElement>('.sg__arrows button');
+      const shown = () => items.filter((i) => !i.hidden);
+      let at = 0;
+
+      const ends = () => {
+        arrows[0].disabled = strip.scrollLeft < 4;
+        arrows[1].disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4;
+      };
+
+      const show = (n: number) => {
+        const list = shown();
+        at = (n + list.length) % list.length;
+        this.querySelector('.sg__big')!.replaceChildren(
+          ...[...list[at].querySelectorAll('img')].map((img) => {
+            const big = img.cloneNode() as HTMLImageElement;
+            big.loading = 'eager';
+            return big;
+          })
+        );
+        this.querySelector('.sg__foot b')!.textContent = list[at].querySelector('.sg__name')!.textContent;
+        this.querySelector('.sg__foot span')!.textContent = `${at + 1} of ${list.length}`;
+      };
+
+      for (const b of all<HTMLButtonElement>('.sg__group')) {
+        b.addEventListener('click', () => {
+          for (const o of all('.sg__group')) o.setAttribute('aria-pressed', String(o === b));
+          for (const i of items) i.hidden = i.dataset.group !== b.dataset.group;
+          strip.scrollLeft = 0;
+          ends();
+        });
+      }
+
+      for (const b of arrows) {
+        b.addEventListener('click', () => {
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          strip.scrollBy({ left: Number(b.dataset.move) * strip.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' });
+        });
+      }
+
+      for (const i of items) {
+        i.querySelector('button')!.addEventListener('click', () => {
+          show(shown().indexOf(i));
+          dialog.showModal();
+          document.documentElement.style.overflow = 'hidden';
+        });
+      }
+
+      for (const b of all<HTMLButtonElement>('[data-step]')) b.addEventListener('click', () => show(at + Number(b.dataset.step)));
+      this.querySelector('.sg__close')!.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog || e.target === this.querySelector('.sg__big')) dialog.close();
+      });
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      // Closing puts you back on the screen you were last looking at.
+      dialog.addEventListener('close', () => {
+        document.documentElement.style.overflow = '';
+        const b = shown()[at].querySelector('button')!;
+        b.focus({ preventScroll: true });
+        b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+
+      strip.addEventListener('scroll', ends, { passive: true });
+      new ResizeObserver(ends).observe(strip);
+      ends();
+    }
+  }
+
+  customElements.define('screen-gallery', ScreenGallery);
+</script>

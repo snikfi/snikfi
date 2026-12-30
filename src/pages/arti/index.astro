@@ -1,146 +1,178 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ArtiHero from '../../components/ArtiHero.astro';
+import Tldr from '../../components/Tldr.astro';
+import BrandBoard from '../../components/BrandBoard.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const groups = ['The board', 'Tile Admin', 'Phone'];
+const tablet = { width: 1440, height: 1001, single: true };
+const phone = { single: true };
+const screens = [
+  { src: '/arti/screens/ipad-free', group: groups[0], name: 'Free mode', alt: 'All three columns open at once, so tiles can be pressed in any order', ...tablet },
+  { src: '/arti/screens/ipad-offline', group: groups[0], name: 'Ready offline', alt: 'I want water on the board, with a note that everything is saved for use offline', ...tablet },
+  { src: '/arti/screens/ipad-admin', group: groups[1], name: 'Subject tiles', alt: 'Nine subject tiles, with a search box and an Add tile button', ...tablet },
+  { src: '/arti/screens/ipad-objects', group: groups[1], name: 'Object tiles', alt: 'The tiles that show after the verb eat', ...tablet },
+  { src: '/arti/screens/ipad-voice', group: groups[1], name: 'Voice', alt: 'A list of voices, each with a Hear it button', ...tablet },
+  { src: '/arti/screens/ipad-print', group: groups[1], name: 'Print and backup', alt: 'Choosing which tiles to print, next to the backup buttons', ...tablet },
+  { src: '/arti/screens/ipad-devices', group: groups[1], name: 'Devices', alt: 'A one-time device code above the list of approved devices', ...tablet },
+  { src: '/arti/phone-start', group: groups[2], name: 'Pick a subject', alt: 'Subject tiles in two columns on a phone', ...phone },
+  { src: '/arti/phone-verbs', group: groups[2], name: 'Pick a verb', alt: 'Verb tiles, after We was chosen', ...phone },
+  { src: '/arti/phone-board', group: groups[2], name: 'Pick an object', alt: 'Object tiles with music chosen, and a Play button at the bottom', ...phone },
+  { src: '/arti/screens/phone-welcome', group: groups[2], name: 'Welcome page', alt: 'Arti’s logo and slogan under a wall of drifting tiles', ...phone },
+  { src: '/arti/screens/phone-admin', group: groups[2], name: 'Subject tiles', alt: 'Tile Admin on a phone, with the pages along the bottom', ...phone },
+  { src: '/arti/screens/phone-reorder', group: groups[2], name: 'Reorder', alt: 'Moving tiles on a small copy of the phone board', ...phone },
+];
+
+const palettes = [
+  {
+    label: 'Tile colours',
+    colours: [
+      { name: 'Subject', hex: '#FDEAEC' },
+      { name: 'Verb', hex: '#FAFDD9' },
+      { name: 'Object', hex: '#C7F5E8' },
+      { name: 'Chosen', hex: '#AEE8F2' },
+      { name: 'Board', hex: '#232323' },
+    ],
+  },
+];
 ---
 
 <ProjectLayout
   title="Arti | Fiz Islami"
-  description="Arti Speech is an advanced AAC app crafted to improve communication for individuals with speech challenges."
-  projectTitle="Arti Speech"
-  ogImage="../arti/assets/arti-banner-mobile.png"
+  description="Arti is a communication board that speaks. Press three picture tiles and it says the sentence out loud, even without the internet."
+  projectTitle="Arti"
+  projectSubtitle="A communication board that speaks. It started as my university thesis and now it’s a real app."
+  liveNote="Real app, in use today"
+  ogImage="/arti/assets/arti-banner-mobile.png"
+  ogImageAlt="Arti, a communication board that speaks."
 >
+  <div class="arti-banner-wrap"><ArtiHero /></div>
 
-  <!-- Featured banner -->
-  <div class="arti-banner-wrap">
-    <img src="/arti/assets/arti-banner.png" class="arti-banner-desktop" alt="Arti Speech banner" />
-    <img src="/arti/assets/arti-banner-mobile.png" class="arti-banner-mobile" alt="Arti Speech banner" />
-  </div>
+  <Tldr>
+    <li>Arti is an app for non-verbal people and people who find speech difficult.</li>
+    <li>Press a subject, a verb and an object, and Arti says the sentence out loud.</li>
+    <li>Arti works without the internet once it’s set up on a device.</li>
+    <li>Families and teachers can change the tiles from their own phone.</li>
+    <li>The idea comes from an undergraduate thesis, with interviews and time spent in a school.</li>
+    <li>Arti is a real app and it’s in use today.</li>
+  </Tldr>
 
-  <!-- Actions -->
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    Some people can’t rely on speech to say what they need. Augmentative and alternative communication, or AAC, gives them another way to do it. This could be a printed sheet of pictures or an app that talks.
+  </p>
+  <p class="prose">
+    A lot of AAC apps are difficult to learn, because they show too much at once and the user has to find the right picture among a whole screen of them. If the app needs the internet, it can also stop working on a bus or in a park. What if that’s right when someone wants to say something?
+  </p>
+
+  <h2 class="section-title">Where it started</h2>
+  <p class="prose">
+    I wanted to learn how to design for disability, as it wasn’t something I felt I knew enough about. That became my undergraduate thesis, <a href="/aac/project/" class="gradient-link">“How Can User Interface and Experience Design Aid the Development of Good Communication Through Augmentative and Alternative Communication Devices?”</a> Arti is a continuation of it.
+  </p>
+  <p class="prose">
+    I interviewed speech and language therapists and AAC coordinators. I also carried out ethnographic research in a school, watching how children reacted to different AAC interfaces.
+  </p>
+  <p class="prose">
+    My first prototypes were wireframes in Sketch and Adobe XD. I then coded interactive ones in HTML5, CSS3 and jQuery. Neurodiverse children tried them at a special needs school in North London, and their teachers gave me feedback on what worked.
+  </p>
   <div class="project-actions">
     <a href="/aac/project/" class="btn">Background Research</a>
   </div>
 
-  <h2 class="section-title">Project Overview</h2>
+  <h2 class="section-title">Three steps to a sentence</h2>
   <p class="prose">
-    Arti Speech is an innovative augmentative and alternative communication (AAC) app designed to improve communication for individuals with speech challenges. Arti offers a user-friendly, structured approach that simplifies expression and enhances clarity. Set to launch in early 2025, Arti Speech will be available for individuals and educational institutions in the UK.
+    My thesis led to a three-step structure, and Arti still uses it today. First, you pick who the sentence is about. Second, you pick what they’re doing. Finally, you pick the tile that completes the sentence.
   </p>
-
-  <h2 class="section-title">Background</h2>
   <p class="prose">
-    Arti is a continuation of my undergraduate thesis titled <a href="/aac/project/" class="gradient-link">"How Can User Interface and Experience Design Aid the Development of Good Communication Through Augmentative and Alternative Communication Devices?"</a> During my undergraduate studies, I focused on:
+    Here are three tiles you can try. Press one and it speaks.
   </p>
-
-  <h3 class="section-subtitle">Research</h3>
-  <ul class="project-list">
-    <li>Conducted interviews with speech and language therapists and AAC coordinators, and performed ethnographic research by observing children's reactions to AAC interfaces in a school environment.</li>
-  </ul>
-
-  <h3 class="section-subtitle">Prototyping</h3>
-  <ul class="project-list">
-    <li>Developed low-fidelity prototypes using wireframes in Sketch &amp; Adobe XD and high-fidelity interactive interfaces with HTML5, CSS3, and jQuery.</li>
-  </ul>
-
-  <h3 class="section-subtitle">Design</h3>
-  <ul class="project-list">
-    <li>Created a UI for a three-step communication process using grid layouts and squares for input.</li>
-  </ul>
-
-  <h3 class="section-subtitle">User Testing</h3>
-  <ul class="project-list">
-    <li>Analysed how prototypes were received by neurodiverse children, and gathered feedback through sessions with teachers at a special needs school in North London.</li>
-  </ul>
-
-  <h2 class="section-title">Solution</h2>
-  <p class="prose">Arti Speech addresses communication barriers through a user-friendly app that employs a structured three-step communication approach:</p>
-
-  <h3 class="section-subtitle">Select the Subject</h3>
-  <ul class="project-list"><li>Choose who the conversation is directed towards.</li></ul>
-
-  <h3 class="section-subtitle">Choose the Verb</h3>
-  <ul class="project-list"><li>Select an action or category, such as feelings or food.</li></ul>
-
-  <h3 class="section-subtitle">Pick the Object</h3>
-  <ul class="project-list"><li>Complete the message with the final word or phrase.</li></ul>
-
-  <!-- Interactive AAC demo tiles -->
-  <div class="arti-demo" aria-label="Interactive AAC tile demo — click tiles to hear them spoken">
-    <button class="arti-tile arti-tile--subject" data-word="i" aria-label="Subject: I">
-      <div class="arti-tile-img"><img src="/arti/assets/person.png" alt="person symbol" /></div>
-      <div class="arti-tile-label">i</div>
+  <div class="arti-demo" role="group" aria-label="Three tiles that speak when you press them">
+    <button class="arti-tile arti-tile--subject" data-word="I" aria-label="Subject, I">
+      <div class="arti-tile-img"><img src="/arti/assets/person.png" alt="" /></div>
+      <div class="arti-tile-label">I</div>
     </button>
-    <button class="arti-tile arti-tile--action" data-word="love" aria-label="Verb: love">
-      <div class="arti-tile-img"><img src="/arti/assets/heart.png" alt="heart symbol" /></div>
+    <button class="arti-tile arti-tile--action" data-word="love" aria-label="Verb, love">
+      <div class="arti-tile-img"><img src="/arti/assets/heart.png" alt="" /></div>
       <div class="arti-tile-label">love</div>
     </button>
-    <button class="arti-tile arti-tile--object" data-word="pizza" aria-label="Object: pizza">
-      <div class="arti-tile-img"><img src="/arti/assets/pizza.png" alt="pizza symbol" /></div>
+    <button class="arti-tile arti-tile--object" data-word="pizza" aria-label="Object, pizza">
+      <div class="arti-tile-img"><img src="/arti/assets/pizza.png" alt="" /></div>
       <div class="arti-tile-label">pizza</div>
     </button>
   </div>
-  <p class="prose" style="text-align:center; font-size: var(--text-sm);">Click a tile — it speaks aloud.</p>
-  <p class="prose">This process simplifies communication, making it more accessible and effective.</p>
-
-  <h2 class="section-title">Unique Selling Points</h2>
-
-  <h3 class="section-subtitle">Progressive Web App</h3>
-  <ul class="project-list">
-    <li>Fully responsive design for seamless mobile, tablet, and desktop use.</li>
-    <li>Built with React.js and React Native: ensures a robust, high-performance platform experience.</li>
-  </ul>
-
-  <h3 class="section-subtitle">Companion Native App</h3>
-  <ul class="project-list"><li>Provides additional functionality and integration for users.</li></ul>
-
-  <h3 class="section-subtitle">SaaS Solution for Educational Institutions</h3>
-  <ul class="project-list"><li>Facilitates management of communication dashboards for pupils, with real-time updates.</li></ul>
-
-  <h3 class="section-subtitle">Teacher and Parent/Carer Integration</h3>
-  <ul class="project-list">
-    <li>Allows teachers to manage communication dashboards and parents/carers to access their own accounts, with changes automatically reflected on the non-verbal person's dashboard.</li>
-  </ul>
-
-  <h3 class="section-subtitle">AI-Driven Sentence Enhancement</h3>
-  <ul class="project-list">
-    <li>Utilises AI to add filler words and improve sentence structure, such as converting "I want toilet" to "I want to go to the toilet" for clearer communication.</li>
-  </ul>
-
-  <h2 class="section-title">Current Development Status</h2>
   <p class="prose">
-    Arti Speech is currently under active development. The team is working to build and refine the app's features, ensuring that it meets the highest standards of usability and functionality. We are focused on integrating feedback from ongoing user testing and preparing for a launch in early 2025.
+    In the app, the verbs stay hidden until the user picks a subject. The objects then change to suit the verb, so “eat” shows food and “go” shows places. This means there’s less to look at in each step. Someone who knows the board well can switch to free mode and see every tile at once.
+  </p>
+  <div class="img-grid-2">
+    <img src="/arti/ipad-start.webp" alt="Arti at the first step, with only the subject tiles showing" width="1720" height="1195" loading="lazy" decoding="async" />
+    <img src="/arti/ipad-board.webp" alt="We, love and music are chosen, and the sentence is ready to play" width="1720" height="1195" loading="lazy" decoding="async" />
+  </div>
+  <p class="prose">
+    I kept quick tiles such as “yes”, “no” and “help” on the board the whole time, as the user may need them on their own. They speak with one press.
   </p>
 
-  <h2 class="section-title">Design Process</h2>
-
-  <h3 class="section-subtitle">Research and User Insights</h3>
-  <ul class="project-list">
-    <li>Built upon insights gained from undergraduate research, including interviews and ethnographic studies.</li>
-    <li>Gathered feedback from therapists, educators, and users to understand their needs and pain points.</li>
-  </ul>
-
-  <h3 class="section-subtitle">Wireframing and Prototyping</h3>
-  <ul class="project-list"><li>Created wireframes and interactive prototypes to test and refine the user experience.</li></ul>
-
-  <h3 class="section-subtitle">User Testing</h3>
-  <ul class="project-list">
-    <li>Conducted usability tests to ensure the app's functionality and accessibility.</li>
-    <li>Iterated on design based on feedback to enhance usability and effectiveness.</li>
-  </ul>
-
-  <h3 class="section-subtitle">Final Design</h3>
-  <ul class="project-list">
-    <li>Designed a clean, intuitive interface with easy navigation and clear visual cues.</li>
-    <li>Implemented accessible design principles to cater to diverse user needs.</li>
-  </ul>
-
-  <h2 class="section-title">Impact</h2>
+  <h2 class="section-title">It works anywhere</h2>
   <p class="prose">
-    Arti Speech aims to transform how individuals with communication difficulties interact with the world. By providing a tool that is both accessible and adaptable, the app empowers users to express themselves more effectively and confidently.
+    It was important that Arti worked without the internet. The board and its pictures are kept on the device, so it opens and speaks in aeroplane mode. It picks up any new tiles when it’s back online, and a small button on the board shows when everything is saved.
+  </p>
+  <p class="prose">
+    On an iPad it sits on the home screen with its own icon. Each device needs a code from an admin the first time. After that there’s nothing to sign in to, which allows the user to go straight to the board.
+  </p>
+  <img src="/arti/ipad-welcome.webp" alt="The welcome page, with a box for the device code next to columns of tiles" width="1720" height="1195" class="project-img" loading="lazy" decoding="async" />
+
+  <h2 class="section-title">Changing the tiles</h2>
+  <p class="prose">
+    A board has to change as someone’s life changes, so I designed Tile Admin. It allows a parent, carer or teacher to add a tile with their own photo. They can do it from a phone whilst the board is in use somewhere else.
+  </p>
+  <p class="prose">
+    Sometimes a voice says a word wrongly, or a short label needs a longer phrase. Therefore, each tile can have its own spoken text. For example, a tile labelled “toilet” can say “to go to the toilet”.
+  </p>
+  <img src="/arti/ipad-edit.webp" alt="Editing the pizza tile, with its picture, its text and how it’s spoken" width="1720" height="1195" class="project-img" loading="lazy" decoding="async" />
+  <p class="prose">
+    People learn where a tile is, so its place matters. I made the reorder screen look like the real board, and you drag tiles around on it. You can check the phone layout there as well.
+  </p>
+  <img src="/arti/ipad-reorder.webp" alt="Reordering subject tiles on a copy of the tablet board" width="1720" height="1195" class="project-img" loading="lazy" decoding="async" />
+  <p class="prose">
+    Two admins can edit at the same time without losing each other’s work. The tiles can also be printed on A4 paper, for places where a screen isn’t the right choice.
   </p>
 
-  <h2 class="section-title">Looking Ahead</h2>
+  <h2 class="section-title">On a phone</h2>
   <p class="prose">
-    The official release of Arti Speech is scheduled for early 2025. We are excited to bring this solution to those who need it and to continue evolving the app based on user feedback and technological advancements.
+    A phone doesn’t have room for three columns, so I designed it to show one step at a time. The tiles are larger and Play sits at the bottom, close to your thumb. The phone pictures are with the other screens at the end of this page.
   </p>
+
+  <h2 class="section-title">The branding</h2>
+  <p class="prose">
+    I gave each kind of tile its own colour. Subjects are pink, verbs are yellow and objects are green. A chosen tile turns blue. I kept the board around them dark, so the tiles are the first thing you see.
+  </p>
+  <BrandBoard
+    name="Arti"
+    logo={{ src: '/arti/logo', width: 900, height: 329 }}
+    icon="/arti/icon.webp"
+    iconBg="#232323"
+    panel={{ light: '#ffffff', dark: '#232323' }}
+    palettes={palettes}
+  />
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    Arti has been with me since university. My thesis gave me the three steps, and the prototypes let me try them with children and teachers before there was an app at all.
+  </p>
+  <p class="prose">
+    With the help of AI I’ve now built the whole thing, from the board to the server behind it. The screens are made with React and the server is written in Python. An earlier version depended on three different online services. This one runs on a Home Assistant box at home, with its own web address and no access to the rest of the house.
+  </p>
+
+  <h2 class="section-title">Looking ahead</h2>
+  <p class="prose">
+    I first planned Arti for schools as well as homes. I’m still working on a portal for teachers, so that a school could look after the boards of several pupils in one place. Another early idea of mine was to let AI fill in the small words of a sentence, and that’s still on the list.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    Most of these extra screens belong to the people who look after the board. For example, there’s a page to choose the voice and another to approve a new tablet. The phone versions are here too. Press a picture to see it properly.
+  </p>
+  <ScreenGallery label="More Arti screens" groups={groups} screens={screens} />
 
 </ProjectLayout>
 
@@ -151,16 +183,10 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
   overflow: hidden;
   border: 1px solid var(--color-border);
 }
-.arti-banner-desktop { display: block; width: 100%; }
-.arti-banner-mobile  { display: none;  width: 100%; }
-@media (max-width: 600px) {
-  .arti-banner-desktop { display: none; }
-  .arti-banner-mobile  { display: block; }
-}
 </style>
 
 <script>
-  // AAC tile speak-on-click (Web Speech API, no jQuery)
+  // The tiles speak when pressed (Web Speech API)
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll<HTMLButtonElement>('.arti-tile[data-word]').forEach((tile) => {
       tile.addEventListener('click', () => {

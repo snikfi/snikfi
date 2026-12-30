@@ -1,0 +1,174 @@
+---
+// Base Station's square. The heating goes up, the lights go off, then the tablet opens Cleaning and Cameras.
+// The phone plays music the whole time. Measurements are in the picture's own 1080 x 1080 pixels.
+const P = '/base-station/square';
+const looks = ['dark', 'light'];
+const patches = [
+  { name: 'heat-1', x: 270, y: 544, width: 160, height: 30 },
+  { name: 'heat-2', x: 270, y: 544, width: 160, height: 30 },
+  { name: 'off', x: 764, y: 334, width: 200, height: 30 },
+];
+const taps = [
+  { x: 401, y: 627, at: 5 },
+  { x: 401, y: 627, at: 10 },
+  { x: 867, y: 406, at: 18 },
+  { x: 148, y: 694, at: 26 },
+  { x: 148, y: 610, at: 53 },
+  { x: 148, y: 190, at: 76 },
+];
+const ROUND = 14; // seconds
+// The robot's way around the lounge, in the map's own units.
+const way = 'M110 150H480V250H80V350H480V450H80V550H480V640H80';
+// The sun's reflection on the album cover.
+const waves = [[762, 96, 831.5], [766, 88, 844.5], [771, 78, 858], [775, 70, 871.5], [780, 60, 884.5]];
+---
+
+<svg class="tour" viewBox="0 0 1080 1080" aria-hidden="true">
+  {patches.map(({ name, ...box }) => (
+    <g class={`tour__patch tour__patch--${name}`}>
+      {looks.map((look) => <image class={`tour__${look}`} href={`${P}/${name}-${look}.webp`} {...box} />)}
+    </g>
+  ))}
+</svg>
+
+{['clean', 'cam'].map((name) => looks.map((look) => (
+  <img class={`tour__page tour__page--${name} theme-img-${look}`} src={`${P}/${name}-${look}.webp`} alt="" width="1080" height="1080" loading="lazy" decoding="async" />
+)))}
+
+<svg class="tour" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs>
+    <clipPath id="tour-sky"><rect x="699" y="684" width="222" height="140" /></clipPath>
+    <clipPath id="tour-track"><rect x="671" y="1020" width="278" height="22" /></clipPath>
+  </defs>
+
+  <g class="tour__clean" transform="translate(275.2 319.1) scale(0.4185)">
+    <path class="tour__trail" d={way} pathLength="100" />
+    <g class="tour__robot" style={`offset-path: path('${way}')`}>
+      <circle class="tour__ping" r="30" />
+      <circle class="tour__body" r="26" />
+    </g>
+  </g>
+
+  <g class="tour__cam">
+    <g transform="translate(333 584)">
+      <g class="tour__boat">
+        <path d="M60 250h110l-16 24H78z" fill="#8a4b3a" />
+        <path d="M113 246V190l38 50z" fill="#f3e3b3" />
+        <path d="M108 246V204l-26 36z" fill="#d9c9a8" />
+      </g>
+    </g>
+    <circle class="tour__live" cx="365" cy="281" r="4.5" />
+    <circle class="tour__live" cx="365" cy="615" r="4.5" />
+  </g>
+
+  {taps.map(({ x, y, at }) => (
+    <circle class="tour__tap" cx={x} cy={y} r="34" style={`transform-origin: ${x}px ${y}px; animation-delay: ${(at / 100) * ROUND}s`} />
+  ))}
+
+  <g class="tour__music">
+    <g clip-path="url(#tour-sky)"><circle class="tour__sun" cx="810" cy="784" r="56" /></g>
+    <rect x="752" y="827" width="116" height="66" fill="#181c3a" />
+    {waves.map(([x, w, y], i) => <rect class={`tour__wave tour__wave--${i + 1}`} x={x} y={y - 0.5} width={w} height="4" />)}
+
+    <rect class="tour__card" x="662" y="1018" width="140" height="26" />
+    <g clip-path="url(#tour-track)">
+      <rect class="tour__track" x="671" y="1028" width="278" height="5.5" />
+      <rect class="tour__fill" x="571" y="1028" width="203" height="5.5" />
+    </g>
+    <circle class="tour__knob" cx="774" cy="1030.7" r="8.5" />
+    <rect class="tour__card" x="660" y="1050" width="50" height="22" />
+    {Array.from({ length: ROUND }, (_, s) => <text class="tour__time" x="664" y="1066" style={`animation-delay: ${s}s`}>1:{String(9 + s).padStart(2, '0')}</text>)}
+  </g>
+</svg>
+
+<style>
+/* One round takes 14 seconds. Home until 27%, Cleaning until 54%, Cameras until 77%, then home again. */
+.tour {
+  --tour-card: #181b1f;
+  --tour-track: #2a2f36;
+  --tour-ink: #edeef0;
+  --tour-soft: #a3a8b0;
+  --tour-robot: #ffffff;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:global(html[data-theme='light']) .tour {
+  --tour-card: #ffffff;
+  --tour-track: #ddd8ce;
+  --tour-ink: #1c1d1f;
+  --tour-soft: #64666a;
+  --tour-robot: #1c1d1f;
+}
+
+.tour__light { display: none; }
+:global(html[data-theme='light']) .tour__light { display: inline; }
+:global(html[data-theme='light']) .tour__dark { display: none; }
+
+.tour__patch { opacity: 0; animation: 14s linear infinite; }
+.tour__patch--heat-1 { animation-name: tour-heat-1; }
+.tour__patch--heat-2 { animation-name: tour-heat-2; }
+.tour__patch--off { animation-name: tour-off; }
+
+.tour__page { position: absolute; inset: 0; }
+.tour__page--clean, .tour__clean { opacity: 0; animation: tour-clean 14s linear infinite; }
+.tour__page--cam, .tour__cam { opacity: 0; animation: tour-cam 14s linear infinite; }
+
+.tour__trail { fill: none; stroke: #6fb7f2; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 100 200; stroke-dashoffset: 100; animation: tour-trail 14s linear infinite; }
+.tour__robot { offset-rotate: 0deg; animation: tour-robot 14s linear infinite; }
+.tour__body { fill: var(--tour-robot); stroke: #6fb7f2; stroke-width: 9; }
+.tour__ping { fill: #6fb7f2; opacity: 0; animation: tour-ping 1.4s ease-out infinite; }
+
+.tour__boat { animation: tour-boat 14s linear infinite; }
+.tour__live { fill: #ff6b5e; animation: tour-live 1.4s ease-in-out infinite; }
+
+.tour__tap { fill: rgba(255, 255, 255, 0.35); stroke: #ffffff; stroke-width: 4; opacity: 0; animation: tour-tap 14s ease-out infinite; }
+:global(html[data-theme='light']) .tour__tap { fill: rgba(28, 29, 31, 0.18); stroke: #1c1d1f; }
+
+.tour__sun { fill: #f6b94a; transform-origin: 810px 784px; animation: tour-sun 1s ease-in-out infinite; }
+.tour__wave { fill: #f6b94a; transform-origin: 810px 850px; animation: tour-wave 0.9s ease-in-out infinite alternate; }
+.tour__wave--2 { animation-duration: 0.7s; }
+.tour__wave--3 { animation-duration: 1.1s; }
+.tour__wave--4 { animation-duration: 0.8s; }
+.tour__wave--5 { animation-duration: 0.6s; }
+
+.tour__card { fill: var(--tour-card); }
+.tour__track { fill: var(--tour-track); }
+.tour__fill, .tour__knob { fill: var(--tour-ink); animation: tour-play 14s linear infinite; }
+.tour__time { fill: var(--tour-soft); font-family: Inter, system-ui, sans-serif; font-size: 14px; opacity: 0; animation: tour-time 14s linear infinite; }
+
+@keyframes tour-heat-1 { 0%, 6% { opacity: 0; } 6.1%, 97% { opacity: 1; } 97.1%, 100% { opacity: 0; } }
+@keyframes tour-heat-2 { 0%, 11% { opacity: 0; } 11.1%, 95% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes tour-off { 0%, 19% { opacity: 0; } 19.1%, 95% { opacity: 1; } 97%, 100% { opacity: 0; } }
+
+@keyframes tour-clean { 0%, 27% { opacity: 0; } 29%, 56% { opacity: 1; } 56.1%, 100% { opacity: 0; } }
+@keyframes tour-cam { 0%, 54% { opacity: 0; } 56%, 77% { opacity: 1; } 79%, 100% { opacity: 0; } }
+@keyframes tour-trail { 0%, 30% { stroke-dashoffset: 100; } 54%, 100% { stroke-dashoffset: 0; } }
+@keyframes tour-robot { 0%, 30% { offset-distance: 0%; } 54%, 100% { offset-distance: 100%; } }
+@keyframes tour-ping { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes tour-boat {
+  0%, 54% { transform: translate(0, 0); }
+  60% { transform: translate(25px, -4px); }
+  66% { transform: translate(50px, 1px); }
+  72% { transform: translate(75px, -4px); }
+  79%, 100% { transform: translate(104px, 0); }
+}
+@keyframes tour-live { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+@keyframes tour-tap {
+  0% { opacity: 1; transform: scale(0.6); }
+  4%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes tour-sun { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.09); } }
+@keyframes tour-wave { 0% { transform: scaleX(0.55); } 100% { transform: scaleX(1.25); } }
+@keyframes tour-play { 0% { transform: translateX(0); } 100% { transform: translateX(20.7px); } }
+@keyframes tour-time { 0%, 7.14% { opacity: 1; } 7.15%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tour *, .tour__page { animation: none; }
+  .tour__music { display: none; }
+}
+</style>

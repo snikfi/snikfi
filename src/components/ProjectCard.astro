@@ -1,150 +1,148 @@
 ---
+import BaseTour from './BaseTour.astro';
+import BellRing from './BellRing.astro';
+import FaceCall from './FaceCall.astro';
+import FaceRate from './FaceRate.astro';
+import ReceiptScan from './ReceiptScan.astro';
+
 interface Props {
   title: string;
   href: string;
   image: string;
-  alt: string;
+  imageLight?: string;
+  summary: string; // one short line under the name
   categories: string[];
   external?: boolean;
+  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan'; // moves part of the picture: Base Station, Bellbox, Facebox, Defa or Kinfolio
 }
 
-const { title, href, image, alt, categories, external = false } = Astro.props;
+const { title, href, image, imageLight, summary, categories, external = false, motion } = Astro.props;
 const linkProps = external
   ? { target: '_blank', rel: 'noopener noreferrer' }
   : {};
 ---
 
 <a href={href} class="card" {...linkProps}>
-  <div class="card-media">
-    <img src={image} alt={alt} loading="lazy" decoding="async" />
-  </div>
-  <div class="card-overlay" aria-hidden="true">
-    <p class="card-title">{title}</p>
-    <div class="card-tags">
+  <div class="card-frame">
+    <div class="card-media">
+      <img src={image} alt="" class:list={[imageLight && 'theme-img-dark']} loading="lazy" decoding="async" />
+      {imageLight && <img src={imageLight} alt="" class="theme-img-light" loading="lazy" decoding="async" />}
+      {motion === 'tour' && <BaseTour />}
+      {motion === 'bell' && <BellRing />}
+      {motion === 'call' && <FaceCall />}
+      {motion === 'rate' && <FaceRate />}
+      {motion === 'scan' && <ReceiptScan />}
+    </div>
+    <div class="card-overlay" aria-hidden="true">
       {categories.map((cat) => <span class="tag">{cat}</span>)}
     </div>
   </div>
-  {external && (
-    <span class="card-external-badge" aria-label="Opens in new tab">↗</span>
-  )}
+  <h2 class="card-title">{title}{external && <span aria-hidden="true"> ↗</span>}</h2>
+  <p class="card-summary">{summary}</p>
+  {external && <span class="sr-only">Opens in a new tab</span>}
 </a>
 
 <style>
-.card {
-  position: relative;
+/* The name and summary always show, so they work on phones too. The tags appear over the picture on hover. */
+a.card.card {
   display: block;
   border-radius: var(--radius-lg);
+  text-decoration: none;
+}
+
+.card:hover .card-title,
+.card:focus-visible .card-title {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.card-overlay .tag {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.card-frame {
+  position: relative;
   overflow: hidden;
-  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
   transition:
     transform var(--ease-base),
     box-shadow var(--ease-base),
     border-color var(--ease-base);
 }
 
-.card:hover {
-  transform: translateY(-6px);
+.card:hover .card-frame {
+  transform: translateY(-0.375rem);
   box-shadow:
     0 24px 64px rgba(0, 0, 0, 0.55),
     0 0 0 1px var(--color-border-hover);
   border-color: var(--color-border-hover);
 }
 
-/* Image */
+html[data-theme='light'] .card:hover .card-frame {
+  box-shadow: 0 18px 40px rgba(18, 19, 21, 0.16);
+}
+
 .card-media {
+  position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   background: var(--color-bg-elevated);
 }
 
-.card-media img {
+.card-media img,
+.card-media :global(svg) {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--ease-slow);
 }
 
-.card:hover .card-media img {
+.card:hover .card-media img,
+.card:hover .card-media :global(svg) {
   transform: scale(1.05);
 }
 
-/* Hover overlay */
 .card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(8, 9, 10, 0.98) 0%,
-    rgba(8, 9, 10, 0.86) 28%,
-    rgba(8, 9, 10, 0.38) 56%,
-    rgba(8, 9, 10, 0.08) 76%,
-    transparent 100%
-  );
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: var(--space-2);
   padding: var(--space-5);
+  background: linear-gradient(to top, rgba(8, 9, 10, 0.94) 0%, rgba(8, 9, 10, 0.6) 28%, transparent 60%);
   opacity: 0;
   transition: opacity var(--ease-base);
 }
 
-.card:hover .card-overlay {
+.card:hover .card-overlay,
+.card:focus-visible .card-overlay {
   opacity: 1;
 }
 
-/* Title */
 .card-title {
-  font-size: var(--text-sm);
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
   font-weight: var(--weight-medium);
-  color: #ffffff;
   line-height: 1.4;
-  opacity: 0;
-  transition: opacity 200ms ease;
+  color: var(--color-text);
 }
 
-.card:hover .card-title {
-  opacity: 1;
-}
-
-/* Tags */
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.card:hover .card-tags {
-  opacity: 1;
-}
-
-/* External badge */
-.card-external-badge {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-full);
-  background: rgba(17, 18, 19, 0.7);
-  border: 1px solid var(--color-border-hover);
+.card-summary {
+  margin-top: var(--space-1);
   font-size: var(--text-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  line-height: 1.5;
   color: var(--color-text-muted);
-  opacity: 0;
-  transition: opacity var(--ease-fast);
 }
 
-html[data-theme='light'] .card-external-badge {
-  color: #ffffff;
-}
-
-.card:hover .card-external-badge {
-  opacity: 1;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 </style>

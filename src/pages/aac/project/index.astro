@@ -1,23 +1,37 @@
 ---
 import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import Tldr from '../../../components/Tldr.astro';
 ---
 
 <ProjectLayout
   title="Augmentative & Alternative Communication Interface | Fiz Islami"
   description="AACapp is a progressive and responsive web app for individuals with speech impairments."
   projectTitle="Augmentative & Alternative Communication (AAC) System"
+  projectSubtitle="A web app that helps people with speech impairments share their needs and feelings."
   ogImage="../AAC-Interface-Portfolio-Image.png"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://drive.google.com/file/d/1HkdYh-CPbIaddMsc2dTuKXCpenTA5Yz2/view?usp=sharing" class="btn" target="_blank" rel="noopener noreferrer">Download PDF</a>
     <a href="https://drive.google.com/file/d/1nwuzaUKRz4s3u78ZgxZDzwVxJ3W87WII/view?usp=sharing" class="btn" target="_blank" rel="noopener noreferrer">Read My Thesis</a>
     <a href="https://thesis-aac-demo.netlify.app/" class="btn" target="_blank" rel="noopener noreferrer">Interactive Prototype</a>
-    <a href="/arti/" class="btn">Marketing Website</a>
+    <a href="/arti/" class="btn">See Arti</a>
     <a href="#aac-presentation" class="btn">Watch Presentation</a>
-  </div>
+  </Fragment>
 
-  <h2 class="section-title">Overview of role as a UX Researcher, UI Designer &amp; Front-end Developer</h2>
+  <img src="/aac/aac-interface-portfolio-image.png" alt="AAC Tablet and Mobile Interface" class="project-img" width="1920" height="1080" />
+
+  <Tldr>
+    <li>I designed and coded this app for my undergraduate thesis, in which I achieved a First-Class Honours result.</li>
+    <li>The app builds a sentence in three steps. Pick a subject, then a verb, then an object.</li>
+    <li>I interviewed a speech and language therapist about the methods used in a special needs school in London.</li>
+    <li>A computer voice reads out each step for the listener.</li>
+    <li>The app is responsive, so it works on a tablet at school and on a phone when you’re out.</li>
+    <li>This project later became <a href="/arti/" class="gradient-link">Arti</a>, which is now a real app.</li>
+  </Tldr>
+
+  <h2 class="section-title">My role</h2>
+  <p class="prose"><strong>UX Researcher, UI Designer &amp; Front-end Developer</strong></p>
   <ul class="project-list">
     <li>Conducted research by interviewing speech and language therapist &amp; AAC coordinator.</li>
     <li>Ethnographic research approach, witnessing how children reacted to AAC interfaces in a school environment.</li>
@@ -29,13 +43,10 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     <li>Feedback sessions for AAC proposals with teachers at a special needs school in North London.</li>
   </ul>
 
-  <img src="/aac/aac-interface-portfolio-image.png" alt="AAC Tablet and Mobile Interface" class="project-img" />
-
-  <h2 class="section-title">The research question:</h2>
-  <h2 class="section-title" style="border-color: var(--color-text-subtle);">
-    How can user interface and experience design aid the development of good communication through Augmentative and Alternative Communication devices?
-  </h2>
-
+  <h2 class="section-title">The research question</h2>
+  <p class="prose">
+    <strong>How can user interface and experience design aid the development of good communication through Augmentative and Alternative Communication devices?</strong>
+  </p>
   <p class="prose">
     This was the research question I answered for my 10,000-word undergraduate thesis, in which I achieved a First-Class Honours result.
   </p>
@@ -51,18 +62,20 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
 
   <h2 class="section-title">Picture Exchange Communication System (PECS)</h2>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/pecs-image.png" alt="Picture Exchange Communication Symbols (PECS)" />
+    <img src="/aac/assets/images/pecs-image.png" alt="Picture Exchange Communication Symbols (PECS)" width="1023" height="406" loading="lazy" decoding="async" />
   </div>
 
-  <h2 class="section-title">"AAC should repair interactions that have gone wrong" to ensure positive listener attitudes between the autistic child and unfamiliar listener.</h2>
-  <h3 class="section-subtitle">— AAC Coordinator Laura Duffy</h3>
+  <blockquote class="pull-quote">
+    <p>"AAC should repair interactions that have gone wrong" to ensure positive listener attitudes between the autistic child and unfamiliar listener.</p>
+    <footer>AAC Coordinator Laura Duffy</footer>
+  </blockquote>
 
-  <h2 class="section-title">How do we achieve good communication?</h2>
+  <h2 class="section-title">What makes good communication?</h2>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/what-is-good-communcation.png" alt="What is good communication diagram" />
+    <img src="/aac/assets/images/what-is-good-communcation.png" alt="What is good communication diagram" width="1803" height="670" loading="lazy" decoding="async" />
   </div>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/good-communication-process.png" alt="Good communication diagram" />
+    <img src="/aac/assets/images/good-communication-process.png" alt="Good communication diagram" width="1655" height="541" loading="lazy" decoding="async" />
   </div>
 
   <p class="prose">
@@ -72,16 +85,17 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
     I saw this as an opportunity to design a system which could help children improve their communication by removing the issues of other speech supplementation methods, with as PECS.
   </p>
 
-  <h2 class="section-title">Responsive Design</h2>
+  <h2 class="section-title">Responsive design</h2>
   <p class="prose">
     It was important that the system was responsive. iPads are an essential part of education for those on the spectrum. I made sure my system was responsive for this medium. Whilst tablets are very practical at school and at home, they may not be when a child is out and about. Therefore, I coded the interface to be responsive on mobile so parents/guardians can load it on their phones quickly.
   </p>
 
+  <h2 class="section-title">Three steps to a sentence</h2>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/good-communication-process-step-1.png" alt="Good communication process - Step 1" />
+    <img src="/aac/assets/images/good-communication-process-step-1.png" alt="Good communication process - Step 1" width="1322" height="198" loading="lazy" decoding="async" />
   </div>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/aac-instruction-subject.png" alt="UI for Step 1 - Selecting the subject" />
+    <img src="/aac/assets/images/aac-instruction-subject.png" alt="UI for Step 1 - Selecting the subject" width="1085" height="689" loading="lazy" decoding="async" />
   </div>
 
   <p class="prose">
@@ -89,10 +103,10 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
   </p>
 
   <div class="project-img-bg">
-    <img src="/aac/assets/images/good-communication-process-step-2.png" alt="Good communication process - Step 2" />
+    <img src="/aac/assets/images/good-communication-process-step-2.png" alt="Good communication process - Step 2" width="1322" height="198" loading="lazy" decoding="async" />
   </div>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/aac-instruction-verb.png" alt="UI for Step 2 - Selecting the verb" />
+    <img src="/aac/assets/images/aac-instruction-verb.png" alt="UI for Step 2 - Selecting the verb" width="1091" height="751" loading="lazy" decoding="async" />
   </div>
 
   <p class="prose">
@@ -100,25 +114,25 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
   </p>
 
   <div class="project-img-bg">
-    <img src="/aac/assets/images/good-communication-process-step-3.png" alt="Good communication process - Step 3" />
+    <img src="/aac/assets/images/good-communication-process-step-3.png" alt="Good communication process - Step 3" width="1322" height="198" loading="lazy" decoding="async" />
   </div>
   <div class="project-img-bg">
-    <img src="/aac/assets/images/aac-instruction-object.png" alt="UI for Step 3 - Selecting the object" />
+    <img src="/aac/assets/images/aac-instruction-object.png" alt="UI for Step 3 - Selecting the object" width="1088" height="751" loading="lazy" decoding="async" />
   </div>
 
   <p class="prose">
     After selecting a verb, the final object column appears presenting all the object symbols. Here the user can tap on a square to complete their communication process. At every step of the communication process, the 'restart' button is shown so a user can quickly repair any interaction which has gone wrong.
   </p>
 
-  <img src="/aac/aac-interface-portfolio-image-all-steps.png" alt="AAC mobile interface showing three step communication process" class="project-img" />
+  <img src="/aac/aac-interface-portfolio-image-all-steps.png" alt="AAC mobile interface showing three step communication process" class="project-img" width="1920" height="1152" loading="lazy" decoding="async" />
 
   <p class="prose">
     Three-step communication approach identified: (from left to right) subject screen — user selects which person they want to direct their communication to. Verb screen — user selects verb such as 'I want', 'I feel'. This screen also contains core words the user may need quick access to. Object screen — user selects their final word: what they want, how they feel. Example: Teacher, I want, toilet. A synthesised computer voice plays an audio clip at each stage, useful for the listener in the conversation.
   </p>
 
-  <img src="/aac/ipad-acc-screen-all-with-ipad.png" alt="AAC tablet interface with three step communication process" class="project-img" />
+  <img src="/aac/ipad-acc-screen-all-with-ipad.png" alt="AAC tablet interface with three step communication process" class="project-img" width="1920" height="1369" loading="lazy" decoding="async" />
 
-  <h2 class="section-title">Physical Designed Artefact</h2>
+  <h2 class="section-title">The physical artefact</h2>
   <p class="prose">
     As required from my thesis submission, I designed and constructed a physical representation of my work. As my thesis researched speech supplementation methods such as AAC &amp; Picture Exchange Communication System (PECS), my physical artefact took on the form of PECS to represent the limitations that this method could pose to children using them. Furthermore, I discussed how AAC could remove some of the limitations caused by other methods.
   </p>
@@ -127,8 +141,8 @@ import ProjectLayout from '../../../layouts/ProjectLayout.astro';
   </p>
 
   <div class="img-grid-2">
-    <img src="/aac/aac-thesis-binder.png" alt="Thesis designed artefact binder" />
-    <img src="/aac/aac-thesis-symbols.png" alt="Thesis designed artefact symbols" />
+    <img src="/aac/aac-thesis-binder.png" alt="Thesis designed artefact binder" width="1080" height="1080" loading="lazy" decoding="async" />
+    <img src="/aac/aac-thesis-symbols.png" alt="Thesis designed artefact symbols" width="1080" height="1080" loading="lazy" decoding="async" />
   </div>
 
   <h2 class="section-title" id="aac-presentation">Presentation</h2>
