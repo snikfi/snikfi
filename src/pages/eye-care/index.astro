@@ -1,0 +1,116 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import Tldr from '../../components/Tldr.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const S = '/eye-care/screens';
+const groups = ['Heat mask', 'Eye wand'];
+// The colours the app uses around these moments
+const blue = 'rgb(111, 183, 242)';
+const green = 'rgb(111, 207, 151)';
+const amber = 'rgb(242, 181, 68)';
+const coral = 'rgb(229, 143, 122)';
+const screens = [
+  { src: `${S}/phone-maskready`, edge: blue, group: groups[0], name: 'Get ready', alt: 'A count of 3 before the heat mask timer starts' },
+  { src: `${S}/phone-halfway`, edge: blue, group: groups[0], name: 'Halfway', alt: '5 minutes remaining, keep the mask on, with a blue edge around the screen' },
+  { src: `${S}/phone-last`, edge: blue, group: groups[0], name: 'Last minute', alt: '1 minute remaining, nearly there' },
+  { src: `${S}/phone-maskdone`, edge: green, group: groups[0], name: 'Mask done', alt: 'Heat mask done, with a button to start the eye wand' },
+  { src: `${S}/phone-ready`, edge: coral, group: groups[1], name: 'Get ready', alt: 'A count of 3 before the left eye' },
+  { src: `${S}/phone-warm`, group: groups[1], name: 'Warming up', alt: 'The wand warming for 38 seconds, with a button to skip if it’s already hot' },
+  { src: `${S}/phone-flash`, edge: amber, group: groups[1], name: 'Wand ready', alt: 'Lower lid, start at the right corner' },
+  { src: `${S}/phone-switch`, edge: blue, group: groups[1], name: 'Switch lids', alt: 'Upper lid, right corner first, with a blue edge around the screen' },
+  { src: `${S}/phone-upper`, group: groups[1], name: 'Upper lid', alt: 'Three blue columns with 6 seconds left on the middle one' },
+  { src: `${S}/phone-done`, edge: green, group: groups[1], name: 'Both eyes done', alt: 'Both eyes done, morning and evening finished for today' },
+];
+---
+
+<ProjectLayout
+  title="Eye Care | Fiz Islami"
+  description="A timer for a heat mask and a heated eye wand that talks when your eyes are covered."
+  projectTitle="Eye Care"
+  projectSubtitle="A timer that talks when your eyes are covered."
+  liveNote="Real app, in use today"
+  ogImage="/eye-care/eye-care-thumbnail-dark.webp"
+  ogImageAlt="Eye Care, a timer for a heat mask and a heated eye wand."
+>
+  <ThemeImage src="/eye-care/tablet-lower" alt="Eye Care on a tablet, with 6 seconds left on the middle of the lower lid" width={1720} height={1195} class="project-img" />
+
+  <Tldr>
+    <li>Eye Care runs a routine with a heat mask and a heated eye wand.</li>
+    <li>It speaks during the mask, because you can’t see the screen.</li>
+    <li>During the wand, it shows which corner of the eyelid to do next.</li>
+    <li>A calendar shows which mornings and evenings are done.</li>
+    <li>Eye Care is part of Base Station, in use today.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    The routine starts with a heat mask over both eyes for 10 minutes. After that, you move a heated wand along your eyelids for 5 minutes an eye. It’s done every morning and every evening.
+  </p>
+  <p class="prose">
+    A normal timer can count the minutes, but it can’t tell you which part of the eyelid you should be on. And how do you check a timer when there’s a mask over your eyes?
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    I wanted one page that takes you through the whole routine, so you don’t have to remember the steps. It opens on the part of the day you’re in, with the mask first and the wand second. Each one has a single Start button, and you get 3 seconds to put things in place before the timer begins.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/eye-care/phone-start" alt="This evening, with the heat mask done and the eye wand ready to start" width={780} height={1688} />
+    <ThemeImage src="/eye-care/phone-mask" alt="The heat mask timer, a blue ring with 6 minutes 44 seconds remaining" width={780} height={1688} />
+    <ThemeImage src="/eye-care/phone-lower" alt="The eye wand timer, with the middle of the lower lid counting down" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">When you can’t see the screen</h2>
+  <p class="prose">
+    A screen is no use to someone wearing a heat mask, therefore I gave this part a voice. It tells you when you’re halfway, when there’s a minute left and when you can take the mask off.
+  </p>
+  <p class="prose">
+    Ten minutes can feel long with your eyes covered. If you’d like to know how much is left, tap anywhere on the screen and it says the time out loud. I made the whole screen work as the button, because you can’t aim for a small one with your eyes closed.
+  </p>
+  <ThemeImage src="/eye-care/tablet-mask" alt="The heat mask timer on a tablet, with marks at 5 and 9 minutes" width={1720} height={1195} class="project-img" />
+
+  <h2 class="section-title">Following the wand</h2>
+  <p class="prose">
+    The wand needs a minute to warm up, then it’s 2 minutes on the lower lid and 2 on the upper lid. I split each lid into the left corner, the middle and the right corner, with 10 seconds for each. The column you’re on fills with colour and drains as the seconds go down.
+  </p>
+  <p class="prose">
+    I made the numbers very large, so you can read them whilst you’re holding a wand to your eyelid. There’s a small tick each time you move to the next corner and a different sound when it’s time to switch lids. The lower lid is amber and the upper lid is blue, which means you can tell them apart at a glance.
+  </p>
+  <p class="prose">
+    Between the eyes there’s a break to clean the wand. The right eye only starts when you tap, so nobody has to rush.
+  </p>
+  <ThemeImage src="/eye-care/tablet-between" edge={coral} alt="Left eye done, right eye next, with a reminder to clean the wand and a break timer" width={1720} height={1195} class="project-img" />
+
+  <h2 class="section-title">Keeping track</h2>
+  <p class="prose">
+    Did I do it this morning? It’s easy to forget with something you do twice a day. The calendar has a sun for the morning and a moon for the evening. They’re green when they’re done and red when they’re missed.
+  </p>
+  <p class="prose">
+    If you did the routine without the timer, you can add it by hand. The tablet and your phone share the same record, so it doesn’t matter which one you used.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/eye-care/phone-history" alt="A calendar for December with a sun and a moon on each day, and a streak of 8 days" width={780} height={1688} />
+    <ThemeImage src="/eye-care/phone-history-day" alt="One day in the calendar, with the morning missed and the evening done" width={780} height={1688} />
+    <ThemeImage src="/eye-care/phone-history-log" alt="Adding a routine by hand, with buttons for the eyes and the heat mask" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    Some problems only showed up once the timer was being used every day. For example, a phone went to sleep in the middle of the mask, so I made the screen stay on until the routine is finished.
+  </p>
+  <p class="prose">
+    Late nights were another one. An evening routine after midnight was counted as the next morning. I decided to start the day at 5 am instead, and now a late one still belongs to the evening before.
+  </p>
+  <p class="prose">
+    I designed Eye Care and built it with the help of AI, using JavaScript, CSS and Python. It’s a page inside <a href="/base-station/" class="gradient-link">Base Station</a>, so it uses the same colours and buttons as the rest of the home. The voice and the records both run on Home Assistant.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    These are the moments between the timers. The edge of the screen lights up when something changes, so you can notice it without reading. Pick the mask or the wand, and tap a screen to see it larger.
+  </p>
+  <ScreenGallery label="More Eye Care screens" groups={groups} screens={screens} />
+
+</ProjectLayout>

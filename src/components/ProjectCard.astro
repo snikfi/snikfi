@@ -1,6 +1,7 @@
 ---
 import BaseTour from './BaseTour.astro';
 import BellRing from './BellRing.astro';
+import EyeTimer from './EyeTimer.astro';
 import FaceCall from './FaceCall.astro';
 import FaceRate from './FaceRate.astro';
 import ReceiptScan from './ReceiptScan.astro';
@@ -13,7 +14,7 @@ interface Props {
   summary: string; // one short line under the name
   categories: string[];
   external?: boolean;
-  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan'; // moves part of the picture: Base Station, Bellbox, Facebox, Defa or Kinfolio
+  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan' | 'eye'; // moves part of the picture: Base Station, Bellbox, Facebox, Defa, Kinfolio or Eye Care
 }
 
 const { title, href, image, imageLight, summary, categories, external = false, motion } = Astro.props;
@@ -32,6 +33,7 @@ const linkProps = external
       {motion === 'call' && <FaceCall />}
       {motion === 'rate' && <FaceRate />}
       {motion === 'scan' && <ReceiptScan />}
+      {motion === 'eye' && <EyeTimer />}
     </div>
     <div class="card-overlay" aria-hidden="true">
       {categories.map((cat) => <span class="tag">{cat}</span>)}

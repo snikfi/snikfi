@@ -1,0 +1,85 @@
+---
+// The wand timer on Eye Care's square. Each corner of the eyelid drains in turn, right to left, as it does for the left eye.
+// Measurements are in the picture's own 1080 x 1080 pixels.
+const corners = [
+  { label: 'Right corner', x: 393.3 },
+  { label: 'Middle', x: 265.1 },
+  { label: 'Left corner', x: 136.8 },
+];
+const top = 315.5;
+const width = 119.9;
+const height = 569.8;
+const middle = width / 2;
+---
+
+<svg class="eye" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs>
+    <clipPath id="eye-column"><rect width={width} height={height} rx="21" /></clipPath>
+    <clipPath id="eye-number"><rect y="430" width={width} height="92" /></clipPath>
+  </defs>
+  {corners.map(({ label, x }, i) => (
+    <g transform={`translate(${x} ${top})`}>
+      <rect class="eye__rest" width={width} height={height} rx="21" />
+      <text class="eye__label" x={middle} y="545.3">{label}</text>
+      <g class="eye__now" style={`animation-delay: ${i * 5}s`} clip-path="url(#eye-column)">
+        <rect class="eye__track" width={width} height={height} />
+        <rect class="eye__fill" width={width} height={height} style={`animation-delay: ${i * 5}s`} />
+        <g clip-path="url(#eye-number)">
+          <g class="eye__count" style={`animation-delay: ${i * 5}s`}>
+            {Array.from({ length: 10 }, (_, n) => <text class="eye__number" x={middle} y={510 + n * 100}>{10 - n}</text>)}
+          </g>
+        </g>
+        <text class="eye__label eye__label--now" x={middle} y="545.3">{label}</text>
+      </g>
+    </g>
+  ))}
+</svg>
+
+<style>
+/* One round takes 15 seconds, 5 for each corner. The real timer gives each corner 10. */
+.eye {
+  --eye-rest: rgb(24, 27, 31);
+  --eye-track: rgb(42, 33, 24);
+  --eye-label: rgb(154, 160, 168);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 600;
+  text-anchor: middle;
+}
+:global(html[data-theme='light']) .eye {
+  --eye-rest: #ffffff;
+  --eye-track: rgb(255, 241, 214);
+  --eye-label: rgb(95, 92, 87);
+}
+
+.eye__rest { fill: var(--eye-rest); }
+.eye__track { fill: var(--eye-track); }
+.eye__fill { fill: rgb(242, 181, 68); transform-origin: 0 569.8px; animation: eye-drain 15s linear infinite; }
+.eye__label { fill: var(--eye-label); font-size: 16.8px; }
+.eye__label--now, .eye__number { fill: rgb(14, 16, 18); }
+.eye__number { font-size: 84px; letter-spacing: -0.03em; }
+.eye__now { opacity: 0; animation: eye-now 15s linear infinite; }
+.eye__count { animation: eye-count 15s linear infinite; }
+
+@keyframes eye-now {
+  0%, 33.32% { opacity: 1; }
+  33.33%, 100% { opacity: 0; }
+}
+@keyframes eye-drain {
+  0% { transform: scaleY(1); }
+  33.33%, 100% { transform: scaleY(0); }
+}
+@keyframes eye-count {
+  0% { transform: translateY(0); animation-timing-function: steps(10, end); }
+  33.33%, 100% { transform: translateY(-1000px); }
+}
+
+/* The picture underneath already shows the timer, so it can stay still. */
+@media (prefers-reduced-motion: reduce) {
+  .eye { display: none; }
+}
+</style>

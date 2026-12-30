@@ -6,10 +6,12 @@ interface Props {
   width: number;
   height: number;
   class?: string;
+  edge?: string; // a thick coloured edge that follows the picture's corners
 }
 
-const { src, alt, width, height, class: className } = Astro.props;
+const { src, alt, width, height, class: className, edge } = Astro.props;
+const style = edge && `border: clamp(0.25rem, 1vw, 0.5rem) solid ${edge}`;
 ---
 
-<img src={`${src}-dark.webp`} alt={alt} width={width} height={height} class:list={[className, 'theme-img-dark']} loading="lazy" decoding="async" />
-<img src={`${src}-light.webp`} alt={alt} width={width} height={height} class:list={[className, 'theme-img-light']} loading="lazy" decoding="async" />
+<img src={`${src}-dark.webp`} alt={alt} width={width} height={height} style={style} class:list={[className, 'theme-img-dark']} loading="lazy" decoding="async" />
+<img src={`${src}-light.webp`} alt={alt} width={width} height={height} style={style} class:list={[className, 'theme-img-light']} loading="lazy" decoding="async" />

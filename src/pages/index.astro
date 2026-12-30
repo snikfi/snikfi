@@ -13,7 +13,7 @@ interface Project {
   imageLight?: string;
   summary: string;
   external?: boolean;
-  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan';
+  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan' | 'eye';
   hidden?: boolean;
 }
 
@@ -49,6 +49,17 @@ const projects: Project[] = [
     imageLight: '/bellbox/bellbox-thumbnail-light.webp',
     summary: 'A doorbell made from a sign and a QR code',
     motion: 'bell',
+  },
+  {
+    id: 'eye-care',
+    title: 'Eye Care',
+    href: '/eye-care/',
+    categories: ['UI', 'UX', 'Smart Home', 'Health', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/eye-care/eye-care-thumbnail-dark.webp',
+    imageLight: '/eye-care/eye-care-thumbnail-light.webp',
+    summary: 'A timer that talks when your eyes are covered',
+    motion: 'eye',
   },
   {
     id: 'facebox',
