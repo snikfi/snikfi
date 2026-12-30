@@ -1,0 +1,186 @@
+---
+// A receipt on Kinfolio's square. It gets scanned, drops into the entry, and the details fill in.
+// Measurements are in the picture's own 1080 x 1080 pixels. The receipt is drawn at 300 x 404 and shrinks to the one in the picture.
+const lines = [
+  { y: 108, left: 'Winter coat', right: '48.00' },
+  { y: 134, left: 'Gloves', right: '16.00' },
+];
+// What Kinfolio reads, in the order it appears in the entry. x, y, w, h cover the words in the picture.
+const details = [
+  { x: 674, y: 268, w: 184, h: 32, page: true },
+  { x: 602, y: 376, w: 134, h: 38 },
+  { x: 602, y: 422, w: 232, h: 26 },
+  { x: 602, y: 625, w: 164, h: 30 },
+];
+---
+
+<svg class="scan" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs>
+    <clipPath id="scan-phone"><path d="M568.5 1080V273.5a35 35 0 0 1 35-35H946.5a35 35 0 0 1 35 35V1080Z" /></clipPath>
+    <linearGradient id="scan-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb58c" stop-opacity="0" />
+      <stop offset="1" stop-color="#4fb58c" stop-opacity="0.45" />
+    </linearGradient>
+    <clipPath id="scan-paper"><rect width="300" height="404" rx="10" /></clipPath>
+  </defs>
+  <g clip-path="url(#scan-phone)">
+    {details.map(({ x, y, w, h, page }, i) => (
+      <g class={`scan__blank scan__blank--${i + 1}`}>
+        <rect class:list={['scan__card', page && 'scan__card--page']} x={x} y={y} width={w} height={h} />
+        <rect class="scan__bar" x={x + 5} y={y + h / 2 - 7} width={w - 10} height="14" rx="7" />
+      </g>
+    ))}
+    {details.map(({ x, y, w, h }, i) => <rect class={`scan__flash scan__flash--${i + 1}`} x={x - 2} y={y} width={w + 4} height={h} rx="7" />)}
+
+    <rect class="scan__card scan__blank scan__blank--5" x="603" y="932" width="112" height="148" />
+
+    <g class="scan__camera">
+      <rect x="566" y="236" width="418" height="844" fill="#0c1412" />
+      <path class="scan__corner" d="M600 415V389a14 14 0 0 1 14-14H640M910 375H936a14 14 0 0 1 14 14V415M950 789V815a14 14 0 0 1-14 14H910M640 829H614a14 14 0 0 1-14-14V789" />
+      <g class="scan__say scan__say--reading">
+        <rect x="671" y="868" width="208" height="50" rx="25" />
+        <text x="775" y="900">Reading receipt…</text>
+      </g>
+      <g class="scan__say scan__say--read">
+        <rect x="680" y="868" width="190" height="50" rx="25" />
+        <path d="M700 893l6 7l12-14" />
+        <text x="792" y="900">Receipt read</text>
+      </g>
+    </g>
+
+    <g class="scan__receipt">
+      <rect width="300" height="404" rx="10" fill="#fff" />
+      <g class="scan__print">
+        <text class="scan__shop" x="150" y="44">Northside Clothing</text>
+        <text x="150" y="68" text-anchor="middle">12 Sample Street</text>
+        {lines.map(({ y, left, right }) => (
+          <Fragment>
+            <text x="24" y={y}>{left}</text>
+            <text x="276" y={y} text-anchor="end">{right}</text>
+          </Fragment>
+        ))}
+        <path d="M24 154H276" />
+        <text class="scan__total" x="24" y="182">TOTAL</text>
+        <text class="scan__total" x="276" y="182" text-anchor="end">£64.00</text>
+        <text x="24" y="208">Card</text>
+        <text x="276" y="208" text-anchor="end">64.00</text>
+        <text x="24" y="256">19/12/2026 14:32</text>
+        <text x="150" y="312" text-anchor="middle">THANK YOU</text>
+      </g>
+      <rect class="scan__found scan__found--1" x="20" y="24" width="260" height="29" rx="7" />
+      <rect class="scan__found scan__found--2" x="16" y="162" width="268" height="29" rx="7" />
+      <rect class="scan__found scan__found--3" x="16" y="238" width="184" height="27" rx="7" />
+      <g clip-path="url(#scan-paper)">
+        <g class="scan__beam">
+          <rect y="-90" width="300" height="90" fill="url(#scan-glow)" />
+          <rect y="-2" width="300" height="4" fill="#2f9d73" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+/* One round takes 10 seconds. Scanning from 12%, read at 40%, dropped into the entry by 56%, filled in by 72%. */
+.scan {
+  --scan-card: #1b221f;
+  --scan-page: #121715;
+  --scan-bar: #303a36;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:global(html[data-theme='light']) .scan { --scan-card: #ffffff; --scan-page: #faf8f2; --scan-bar: #e6e8e3; }
+
+.scan__card { fill: var(--scan-card); }
+.scan__card--page { fill: var(--scan-page); }
+.scan__bar { fill: var(--scan-bar); }
+.scan__blank { opacity: 0; animation: 10s linear infinite; }
+.scan__blank--1 { animation-name: scan-blank-1; }
+.scan__blank--2 { animation-name: scan-blank-2; }
+.scan__blank--3 { animation-name: scan-blank-3; }
+.scan__blank--4 { animation-name: scan-blank-4; }
+.scan__blank--5 { animation-name: scan-blank-5; }
+.scan__flash { fill: #4fb58c; opacity: 0; animation: 10s linear infinite; }
+.scan__flash--1 { animation-name: scan-flash-1; }
+.scan__flash--2 { animation-name: scan-flash-2; }
+.scan__flash--3 { animation-name: scan-flash-3; }
+.scan__flash--4 { animation-name: scan-flash-4; }
+
+.scan__camera { opacity: 0; animation: scan-camera 10s linear infinite; }
+.scan__corner { fill: none; stroke: #8fcbb0; stroke-width: 6; stroke-linecap: round; }
+
+.scan__say { opacity: 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600; }
+.scan__say rect { fill: #22302b; }
+.scan__say text { fill: #eef4f1; text-anchor: middle; }
+.scan__say path { fill: none; stroke: #8fcbb0; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.scan__say--reading { animation: scan-reading 10s linear infinite; }
+.scan__say--read { animation: scan-read 10s linear infinite; }
+
+.scan__receipt { opacity: 0; transform: translate(625px, 400px); animation: scan-receipt 10s ease-in-out infinite; }
+.scan__print { fill: #17201c; font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 600; }
+.scan__print path { stroke: #17201c; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.scan__shop { font-size: 22px; font-weight: 700; text-anchor: middle; }
+.scan__total { font-size: 21px; font-weight: 700; }
+
+.scan__beam { animation: scan-beam 10s linear infinite; }
+.scan__found { fill: rgba(79, 181, 140, 0.2); stroke: #2f9d73; stroke-width: 2.5; opacity: 0; animation: 10s linear infinite; }
+.scan__found--1 { animation-name: scan-found-1; }
+.scan__found--2 { animation-name: scan-found-2; }
+.scan__found--3 { animation-name: scan-found-3; }
+
+@keyframes scan-camera {
+  0%, 6% { opacity: 0; }
+  9%, 48% { opacity: 1; }
+  54%, 100% { opacity: 0; }
+}
+@keyframes scan-receipt {
+  0%, 7% { opacity: 0; transform: translate(625px, 430px) scale(1); }
+  11%, 48% { opacity: 1; transform: translate(625px, 400px) scale(1); }
+  56% { opacity: 1; transform: translate(607px, 936px) scale(0.3467); }
+  59%, 100% { opacity: 0; transform: translate(607px, 936px) scale(0.3467); }
+}
+@keyframes scan-beam {
+  0%, 12% { transform: translateY(0); }
+  38%, 100% { transform: translateY(500px); }
+}
+@keyframes scan-found-1 {
+  0%, 14.5% { opacity: 0; }
+  16%, 48% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+@keyframes scan-found-2 {
+  0%, 21.5% { opacity: 0; }
+  23%, 48% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+@keyframes scan-found-3 {
+  0%, 25.5% { opacity: 0; }
+  27%, 48% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+@keyframes scan-reading {
+  0%, 38% { opacity: 1; }
+  39%, 100% { opacity: 0; }
+}
+@keyframes scan-read {
+  0%, 39% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}
+
+@keyframes scan-blank-1 { 0%, 9% { opacity: 0; } 9.1%, 58% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes scan-blank-2 { 0%, 9% { opacity: 0; } 9.1%, 61.5% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
+@keyframes scan-blank-3 { 0%, 9% { opacity: 0; } 9.1%, 65% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes scan-blank-4 { 0%, 9% { opacity: 0; } 9.1%, 68.5% { opacity: 1; } 70.5%, 100% { opacity: 0; } }
+@keyframes scan-blank-5 { 0%, 9% { opacity: 0; } 9.1%, 56% { opacity: 1; } 56.1%, 100% { opacity: 0; } }
+@keyframes scan-flash-1 { 0%, 58% { opacity: 0; } 59.5% { opacity: 0.4; } 66%, 100% { opacity: 0; } }
+@keyframes scan-flash-2 { 0%, 61.5% { opacity: 0; } 63% { opacity: 0.4; } 69.5%, 100% { opacity: 0; } }
+@keyframes scan-flash-3 { 0%, 65% { opacity: 0; } 66.5% { opacity: 0.4; } 73%, 100% { opacity: 0; } }
+@keyframes scan-flash-4 { 0%, 68.5% { opacity: 0; } 70% { opacity: 0.4; } 76.5%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan * { animation: none; }
+}
+</style>

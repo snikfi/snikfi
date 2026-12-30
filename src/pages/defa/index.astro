@@ -1,0 +1,117 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import BrandBoard from '../../components/BrandBoard.astro';
+import DefaFaces from '../../components/DefaFaces.astro';
+import Tldr from '../../components/Tldr.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const groups = ['Recording', 'Looking back'];
+const palettes = [
+  { label: 'Light mode', colours: [{ name: 'Teal', hex: '#0F766E' }, { name: 'Mint', hex: '#DCEBE9' }, { name: 'Background', hex: '#EDF4F3' }, { name: 'Cards', hex: '#FFFFFF' }, { name: 'Text', hex: '#0C2B28' }] },
+  { label: 'Dark mode', colours: [{ name: 'Teal', hex: '#7CD3C7' }, { name: 'Mint', hex: '#1D4642' }, { name: 'Background', hex: '#0A211F' }, { name: 'Cards', hex: '#123330' }, { name: 'Text', hex: '#EEF7F5' }] },
+];
+const screens = [
+  { src: '/defa/screens/code', group: groups[0], name: 'Sign in', alt: 'Enter your code, on a green page with Defa’s smiling logo' },
+  { src: '/defa/screens/empty', group: groups[0], name: 'First visit', alt: 'Five faces to pick from and the words No records yet' },
+  { src: '/defa/screens/chart', group: groups[0], name: 'Type guide', alt: 'The Bristol stool chart, seven types with a small drawing and a description' },
+  { src: '/defa/screens/delete', group: groups[0], name: 'Delete a record', alt: 'Delete this record? with a note that you can undo it for a few seconds' },
+  { src: '/defa/screens/settings', group: groups[0], name: 'Settings', alt: 'Sync, devices, and export or import of your records' },
+  { src: '/defa/screens/history', group: groups[1], name: 'History', alt: 'Records grouped by day on a phone' },
+  { src: '/defa/screens/search', group: groups[1], name: 'Search', alt: 'Records found by searching for coffee' },
+  { src: '/defa/screens/day', group: groups[1], name: 'One day', alt: 'Both records from a single day' },
+  { src: '/defa/screens/patterns', group: groups[1], name: 'Patterns', alt: 'Bars for satisfaction by week and for each type' },
+];
+---
+
+<ProjectLayout
+  title="Defa | Fiz Islami"
+  description="A private bowel movement tracker that works offline."
+  projectTitle="Defa"
+  projectSubtitle="A bowel tracker that doesn’t feel clinical or awkward."
+  liveNote="Real app, in use today"
+  ogImage="/defa/defa-thumbnail-dark.webp"
+  ogImageAlt="Defa, a private bowel movement tracker that works offline."
+>
+  <ThemeImage src="/defa/desktop-analytics" alt="Defa’s analytics on a computer, a month of faces, Bristol types and satisfaction by week" width={1720} height={1156} class="project-img" />
+
+  <Tldr>
+    <li>Defa is a bowel tracker that starts with a face instead of a medical scale.</li>
+    <li>One tap is enough and everything else is optional.</li>
+    <li>Defa works offline and sends records later.</li>
+    <li>Records stay on your own Home Assistant box.</li>
+    <li>Defa is a real app, in use today.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    Tracking your bowel habits is useful, but nobody likes talking about it. A lot of health trackers look clinical and take too long to fill in. Many also send very personal records to a company’s server. Would you want yours on there?
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    I wanted something you could answer in one tap. The app asks “How did it go?” and you tap a face. Everything else is optional. For example, you can add the Bristol stool type, a note, a time or tags like coffee and poor sleep.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/defa/phone-home" alt="Dashboard asking How did it go? with five faces" width={780} height={1688} />
+    <ThemeImage src="/defa/phone-log" alt="Recording a movement, with Bristol types and tags" width={780} height={1688} />
+    <ThemeImage src="/defa/phone-analytics" alt="A month of faces in the analytics page" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">What the Bristol stool type means</h2>
+  <p class="prose">
+    The Bristol stool scale is a medical chart that sorts poo into seven types by how it looks. Type 1 is separate hard lumps and type 7 is completely liquid. Types 3 and 4 are usually the most comfortable.
+  </p>
+  <p class="prose">
+    Types 1 and 2 can be a sign of constipation, whilst types 6 and 7 can be a sign of diarrhoea. The scale gives people an easy way to describe it to a doctor. I built the chart into Defa, so nobody has to remember it.
+  </p>
+
+  <h2 class="section-title">Using a face</h2>
+  <p class="prose">
+    I wanted the first question to feel human, so the face comes before the medical scale. When you do get to the scale, it has pictures and plain descriptions.
+  </p>
+  <p class="prose">
+    Look closely at the D in the logo and you’ll see it’s a face. I used the same five faces for the rating buttons, the calendar and the history, so you only learn them once. The mouth changes along with the colour, which helps if you find colours hard to tell apart.
+  </p>
+  <p class="prose">
+    I decided against streaks and targets. If you don’t go one day, the calendar just shows an empty outline.
+  </p>
+  <ThemeImage src="/defa/desktop-history" alt="History grouped by day, with a face, type and tags for each record" width={1720} height={1156} class="project-img" />
+
+  <h2 class="section-title">Privacy</h2>
+  <p class="prose">
+    You don’t get much more personal than this, so records stay on your own Home Assistant box. If you’re offline, they’re saved on your phone and sent later. You can export everything, and if you delete a record by accident you can undo it.
+  </p>
+
+  <h2 class="section-title">The branding</h2>
+  <p class="prose">
+    For the logo, I gave the D a smile. The name beside it is set in Rubik, a typeface with soft, rounded corners. When the mouth and the colour change, the same D becomes the five ratings.
+  </p>
+  <BrandBoard name="Defa" logo={{ src: '/defa/logo', width: 439, height: 160 }} icon="/defa/icon.webp" iconBg="#0F766E" panel={{ light: '#EDF4F3', dark: '#0A211F' }} palettes={palettes}>
+    <DefaFaces />
+  </BrandBoard>
+  <p class="prose">
+    I picked teal as the main colour, and it’s used for buttons and menus. The faces go from red to teal as things get easier. Dark mode has its own set of colours, so the app is easy to read at night.
+  </p>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    Bowel habits are awkward to talk about, and that set the tone for Defa. I didn’t want anyone to feel like they’d failed because they missed a day, so there’s nothing to keep up with. The records stay at home because they’re so personal.
+  </p>
+  <p class="prose">
+    As well as researching and designing Defa, I built the front end and back end with the help of AI. It uses React, TypeScript and a small Python server.
+  </p>
+  <p class="prose">
+    It was important that Defa worked offline, so I tested it on a phone in aeroplane mode. The record I saved offline showed up on the computer once the phone reconnected.
+  </p>
+  <p class="prose">
+    Defa is a real app and it’s in use today. It has its own web address and sits on your home screen like any other app.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    Recording takes a moment, but the records become more useful over time. The first set of screens takes you from signing in to saving and deleting. The second shows what you can look back on, like a single day or patterns over several weeks. If you’d like to see the detail, tap to enlarge.
+  </p>
+  <ScreenGallery label="More Defa screens" groups={groups} screens={screens} />
+
+</ProjectLayout>

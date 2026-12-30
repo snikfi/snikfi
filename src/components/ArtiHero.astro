@@ -1,0 +1,130 @@
+---
+// Arti's banner. The home page uses it as a link, and Arti's own page has it at the top.
+// It stays dark in both looks, like Arti itself.
+import { ARTI_LOGO } from '../data/arti-logo';
+
+const tiles = [
+  { type: 'subject', word: 'I', picture: 'person' },
+  { type: 'verb', word: 'love', picture: 'heart' },
+  { type: 'object', word: 'pizza', picture: 'pizza' },
+];
+---
+
+<div class="ah">
+  <div class="ah__in">
+    <div class="ah__words">
+      <svg class="ah__logo" viewBox="0 0 1163 425" role="img" aria-label="Arti"><path fill="currentColor" fill-rule="evenodd" d={ARTI_LOGO} /></svg>
+      <p class="ah__slogan"><span>Empowering Communication,</span> <span>One Tile at a Time.</span></p>
+    </div>
+    <div class="ah__stage">
+      <img class="ah__tablet" src="/arti/ipad-pizza.webp" alt="Arti on a tablet, with I, love and pizza chosen" width="1720" height="1195" decoding="async" />
+      <div class="ah__tiles" aria-hidden="true">
+        {tiles.map(({ type, word, picture }) => (
+          <div class={`ah__tile ah__tile--${type}`}>
+            <span><img src={`/arti/assets/${picture}.png`} alt="" width="160" height="160" decoding="async" /></span>
+            {word}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.ah {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #242424;
+  color: #ffffff;
+}
+
+/* Sizes follow the banner's own width, so it looks the same at any size. */
+.ah__in {
+  position: relative;
+  height: 36cqw;
+}
+
+.ah__words {
+  position: absolute;
+  left: 6cqw;
+  top: 10cqw;
+  bottom: 5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 36cqw;
+}
+
+.ah__logo { display: block; width: 17cqw; height: auto; }
+
+.ah__slogan {
+  margin: 0;
+  color: #ffffff;
+  font-size: max(2cqw, 0.875rem);
+  line-height: 1.35;
+}
+.ah__slogan span { display: block; }
+
+.ah__tablet {
+  position: absolute;
+  left: 50cqw;
+  top: 4.5cqw;
+  width: 56cqw;
+  height: auto;
+  border: 0.9cqw solid #0a0a0a;
+  border-radius: 2.4cqw;
+  box-shadow: 0 2cqw 5cqw rgba(0, 0, 0, 0.5), 0 0 0 1px #4a4a4a;
+}
+
+.ah__tiles {
+  position: absolute;
+  left: 44cqw;
+  bottom: 3cqw;
+  display: flex;
+  gap: 1.2cqw;
+}
+
+.ah__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7cqw;
+  width: 11cqw;
+  padding: 0.8cqw 0.8cqw 1cqw;
+  border-radius: 1.9cqw;
+  background: #ffffff;
+  box-shadow: 0 1cqw 2.6cqw rgba(0, 0, 0, 0.4);
+  color: #060606;
+  font-size: 1.5cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ah__tile span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1.3cqw;
+}
+.ah__tile img { width: 48%; height: auto; }
+.ah__tile--subject { transform: rotate(-4.5deg); }
+.ah__tile--verb { transform: translateY(-1.4cqw) rotate(1.3deg); }
+.ah__tile--object { transform: translateY(-0.6cqw) rotate(7deg); }
+.ah__tile--subject span { background: #fde8eb; }
+.ah__tile--verb span { background: #fafdd5; }
+.ah__tile--object span { background: #bbf4e4; }
+
+/* On a phone the words go on top and the board underneath. */
+@container (max-width: 35em) {
+  .ah__in { height: 116cqw; }
+  .ah__words { left: 8cqw; top: 9cqw; bottom: auto; display: block; width: 84cqw; text-align: center; }
+  .ah__logo { width: 46cqw; margin: 0 auto; }
+  .ah__slogan { margin-top: 7.5cqw; font-size: 4.3cqw; }
+  .ah__tablet { left: 9cqw; top: 54cqw; width: 100cqw; border-width: 1.8cqw; border-radius: 5cqw; }
+  .ah__tiles { left: 50%; bottom: 5cqw; gap: 2.4cqw; transform: translateX(-50%); }
+  .ah__tile { width: 24cqw; gap: 1.6cqw; padding: 2cqw 2cqw 2.4cqw; border-radius: 4.4cqw; font-size: 3.7cqw; }
+  .ah__tile span { border-radius: 3cqw; }
+}
+</style>

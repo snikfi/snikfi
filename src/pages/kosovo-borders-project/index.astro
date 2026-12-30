@@ -1,27 +1,39 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Tldr from '../../components/Tldr.astro';
 ---
 
 <ProjectLayout
   title="Kosovo & Its Border(s) | Fiz Islami"
   description="A tool that collects anecdotal data from individuals impacted by the territorial dispute between Kosovo and Serbia."
   projectTitle="Kosovo & Its Border(s)"
+  projectSubtitle="Draw where you think the new border should be."
   ogImage="../assets/project-thumbnails/kosovo-and-its-borders-by-Fisnik-Islami.gif"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://snikfi.wixsite.com/mysite/blog/categories/concrete-data" class="btn" target="_blank" rel="noopener noreferrer">Blog Posts</a>
     <a href="https://kosovo.snikfi.com/" class="btn" target="_blank" rel="noopener noreferrer">Interactive Website</a>
-  </div>
+  </Fragment>
 
-  <img src="/kosovo-borders-project/kosovo-borders-images/kosovo-and-its-border(s)-interface-overview.png" alt="Kosovo & Its Border(s) Interface Overview" class="project-img" />
+  <img src="/kosovo-borders-project/kosovo-borders-images/kosovo-and-its-border(s)-interface-overview.png" alt="Kosovo & Its Border(s) Interface Overview" class="project-img" width="1920" height="937" />
 
+  <Tldr>
+    <li>This tool collects people’s stories about the territorial dispute between Kosovo and Serbia.</li>
+    <li>You draw where you think the border should be and explain why.</li>
+    <li>Your drawing can be saved, so others can view it and read your story.</li>
+    <li>I designed and coded the website, with a database for the responses.</li>
+  </Tldr>
+
+  <h2 class="section-title">The idea</h2>
   <p class="prose">
     For this project, I devised a tool that collects anecdotal data from individuals impacted by the territorial dispute between Kosovo and Serbia. My aim was to design a tool which allowed individuals to view where others think the border should be, as this issue is talked about very frequently in today's current affairs.
   </p>
   <p class="prose">
     I designed and coded a website which allows people to express their opinions on the territorial dispute, by allowing them to draw the border and add an anecdote as to why they think so. Their drawing can be saved so that others can view and read a story.
   </p>
+
+  <h2 class="section-title">How it works</h2>
   <p class="prose">
     To make this work, I set up a database which is where all the responses are stored. This allows the responses to be seen by anyone wherever they are.
   </p>
@@ -29,6 +41,6 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     The user draws where they believe the border should be, providing reasoning for their drawing. This reasoning may be any historical, anecdotal evidence they have.
   </p>
 
-  <img src="/kosovo-borders-project/kosovo-borders-images/kosovo-and-its-border(s)-interface-overview-2.png" alt="Kosovo & Its Border(s) Interface Overview 2" class="project-img" />
+  <img src="/kosovo-borders-project/kosovo-borders-images/kosovo-and-its-border(s)-interface-overview-2.png" alt="Kosovo & Its Border(s) Interface Overview 2" class="project-img" width="1920" height="937" loading="lazy" decoding="async" />
 
 </ProjectLayout>

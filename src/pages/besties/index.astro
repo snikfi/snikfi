@@ -1,0 +1,126 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import Tldr from '../../components/Tldr.astro';
+import LiveScreen from '../../components/LiveScreen.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const groups = ['Guest', 'Host'];
+const screens = [
+  { src: '/besties/screens/wrong-code', group: groups[0], name: 'Wrong code', alt: 'Sign-in with the message That name and code don’t match', width: 780, height: 1784 },
+  { src: '/besties/screens/disarm', group: groups[0], name: 'Disarm the alarm', alt: 'A number pad for the guest’s alarm code', width: 780, height: 1784 },
+  { src: '/besties/screens/heating', group: groups[0], name: 'Heating', alt: 'Heating at 17.1 degrees, warming to 18.5, with large minus and plus buttons', width: 780, height: 1784 },
+  { src: '/besties/screens/window-open', group: groups[0], name: 'A window is open', alt: 'A warning before arming that the utility window is open', width: 780, height: 1784 },
+  { src: '/besties/screens/arming', group: groups[0], name: 'Time to leave', alt: 'Close the door, with a five second countdown', width: 780, height: 1812 },
+  { src: '/besties/screens/armed', group: groups[0], name: 'Alarm armed', alt: 'Alarm armed, with a large green shield', width: 780, height: 1784 },
+  { src: '/besties/screens/asked', group: groups[0], name: 'New device', alt: 'We’ve asked Becky, while the host decides about a new device', width: 780, height: 1784 },
+  { src: '/besties/screens/moved', group: groups[0], name: 'Signed out here', alt: 'You’re signed out here because guest access moved to a new device', width: 780, height: 1784 },
+  { src: '/besties/screens/ended', group: groups[0], name: 'Stay is over', alt: 'This link has ended', width: 780, height: 1784 },
+  { src: '/besties/screens/no-invite', group: groups[0], name: 'No invite', alt: 'A closed door with the words Use your invite link', width: 780, height: 1784 },
+  { src: '/besties/screens/no-guests', group: groups[1], name: 'No guests yet', alt: 'No guests yet, with a New invite button', width: 780, height: 1784 },
+  { src: '/besties/screens/dates', group: groups[1], name: 'Choose the dates', alt: 'New invite with the guest’s name, start and end', width: 780, height: 1784 },
+  { src: '/besties/screens/activity', group: groups[1], name: 'What a guest did', alt: 'A list of what the guest used and when', width: 780, height: 1784 },
+  { src: '/besties/screens/end-access', group: groups[1], name: 'End access', alt: 'End Sam Carter’s access? with End access and Keep access', width: 780, height: 1784 },
+  { src: '/besties/screens/needs-you', group: groups[1], name: 'Needs you', alt: 'Guest list with a locked guest at the top', width: 780, height: 1784 },
+  { src: '/besties/screens/locked', group: groups[1], name: 'Locked guest', alt: 'A guest locked after five wrong tries, with a button to make a new code', width: 780, height: 1784 },
+];
+---
+
+<ProjectLayout
+  title="Besties | Fiz Islami"
+  description="Give your guests access to only the parts of your smart home you authorise."
+  projectTitle="Besties"
+  projectSubtitle="Give your guests access to only the parts of your smart home you authorise."
+  liveNote="Real app, in use today"
+  ogImage="/besties/besties-thumbnail-dark.webp"
+  ogImageAlt="Besties, a guest website for a smart home. Access ends when the visit does."
+>
+  <ThemeImage src="/besties/desktop-lights" alt="Besties guest page on a computer, building door, alarm, heating, lights and music in three columns" width={1720} height={1132} class="project-img" />
+
+  <Tldr>
+    <li>Besties gives your guests access to the specific parts of your smart home you authorise.</li>
+    <li>You can share the door, alarm, lights, heating, music and guest Wi-Fi, or just one of them.</li>
+    <li>Guests open a link, with no app to install and no account to make.</li>
+    <li>Access stops when the visit is over, or sooner if you end it.</li>
+    <li>Besties is a real app, in use today.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    Think about the last time you had someone to stay. They needed a few basic things, such as getting through the door, turning on a lamp and warming the place up. How do you give them that in a smart home? A door code only gets them through the door. A shared account gives them access to too much.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    I designed Besties to give guests access to specific parts of a smart home. The host authorises each one, right down to a single lamp, and everything else stays private.
+  </p>
+  <p class="prose">
+    The host picks how long the access lasts, then sends a link. The guest opens it and types in their name and code. When the visit ends, the access does too.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/besties/phone-code" alt="Guest sign-in asking for a name and a guest code" width={780} height={1784} />
+    <ThemeImage src="/besties/phone-home" alt="Guest home page with buttons for the building door, the alarm and the guest Wi-Fi" width={780} height={1784} />
+    <ThemeImage src="/besties/phone-lights" alt="Lights page with switches, a brightness slider and four colours for one lamp" width={780} height={1784} />
+  </div>
+
+  <h2 class="section-title">Keeping it simple for guests</h2>
+  <p class="prose">
+    Most guests are only there for a weekend, so I didn’t want to make them install an app or create an account. Besties opens in their browser, and the page is a few plain buttons with labels like “Press to buzz”.
+  </p>
+  <p class="prose">
+    Guests only see what the host has shared. I decided to leave everything else out completely, because a greyed out button would only make them wonder if they’re allowed to use it.
+  </p>
+  <p class="prose">
+    I also wanted the page to warn people early. For example, if a guest sets the alarm with a window open, it tells them which window. If the alarm does go off, the whole page changes to help them stop it.
+  </p>
+
+  <h2 class="section-title">The host’s side</h2>
+  <p class="prose">
+    I kept the invite to one screen. The host adds a name, picks how long the guest is staying and chooses what to share. Guests who need help show at the top of the list, and one button ends a visit straight away.
+  </p>
+  <ThemeImage src="/besties/desktop-invite" alt="New invite form with the guest’s name, length of stay and a switch for each thing they can use" width={1720} height={1132} class="project-img" />
+
+  <h2 class="section-title">Trust</h2>
+  <p class="prose">
+    Letting someone control your home takes trust, so I made sure the host stays in charge. If someone signs in with a guest’s details on another device, the host gets asked first. Heating stays within a set range and music has a maximum volume, meaning nobody has to explain the house rules.
+  </p>
+  <p class="prose">
+    I also had to think about people who shouldn’t be there. A failed sign in never says which part was wrong, and too many wrong tries lock the link.
+  </p>
+  <div class="img-grid-2">
+    <ThemeImage src="/besties/phone-request" alt="The host is asked to allow or refuse a guest’s new device" width={780} height={1784} />
+    <ThemeImage src="/besties/phone-disarmed" alt="Guest home page after buzzing the door and disarming the alarm" width={780} height={1784} />
+  </div>
+
+  <h2 class="section-title">When a link doesn’t work</h2>
+  <p class="prose">
+    I wanted even a broken link to have some character. The door creaks open by itself, and if you tap it, it slams. The page says nothing about the home, but it does tell people what to do next.
+  </p>
+  <LiveScreen src="/besties/door.html" title="Besties’ page for a link that doesn’t exist, a door that opens, and slams when tapped" />
+
+  <h2 class="section-title">Responsive design</h2>
+  <p class="prose">
+    Guests bring their own phones, so it was important that Besties was responsive on all of them. I sized everything in rem instead of fixed pixels. This means that if a guest has large text turned on, the text, buttons and spacing all grow with it.
+  </p>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    Every decision I made in Besties comes back to a guest standing at the door with their own phone. This is why it’s a website with nothing to install, and why anything the host hasn’t shared stays out of sight.
+  </p>
+  <p class="prose">
+    I took Besties from the first research and designs through to the finished app. I built the front end and back end using Python, HTML, CSS and JavaScript, with the help of AI.
+  </p>
+  <p class="prose">
+    The buttons now work a real door, alarm, heating and lights. Besties has its own web address and it’s in use today, by guests and hosts who needed something like it.
+  </p>
+  <p class="prose">
+    To make this work, Besties runs on a Home Assistant box in the home. The part on the internet holds no key to the home, and every press is checked again inside.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    A stay doesn’t always go to plan, so I designed screens for those moments too. Here you can see a wrong code, a window left open and a link that has ended. I’ve included the host’s side as well, from choosing the dates to ending someone’s access. Any of them will open larger with a tap.
+  </p>
+  <ScreenGallery label="More Besties screens" groups={groups} screens={screens} />
+
+</ProjectLayout>

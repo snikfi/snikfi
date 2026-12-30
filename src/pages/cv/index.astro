@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tldr from '../../components/Tldr.astro';
 ---
 
 <BaseLayout
@@ -10,13 +11,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <div class="cv container">
 
     <!-- Page header -->
-    <div class="page-header" id="top-of-cv">
+    <div class="page-header">
       <h1 class="page-title-placeholder" aria-hidden="true">Résumé</h1>
       <h1 class="page-title-scramble" id="page-title" aria-live="polite"></h1>
+      <p class="cv-subtitle">Senior UX/UI Designer at Coveo, helping people understand AI features.</p>
     </div>
 
     <!-- Quick navigation -->
-    <nav class="cv-quicknav reveal" aria-label="Jump to section">
+    <nav class="cv-quicknav" aria-label="Jump to section">
       <a href="/cv/fiz-islami-cv.pdf" class="btn btn-accent" target="_blank" rel="noopener noreferrer">
         Download PDF
       </a>
@@ -28,7 +30,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </nav>
 
     <!-- Summary -->
-    <p class="cv-summary reveal">
+    <p class="cv-text">
       Senior UI/UX Designer and Consultant with experience delivering user-centred solutions for B2B
       and B2C applications. I translate product visions into effective design strategies by aligning
       business goals, user needs, and design decisions, defining vision, personas, user journeys, and
@@ -37,21 +39,43 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       background, I bridge design and development to create seamless, end-to-end UX.
     </p>
 
+    <Tldr>
+      <li>Senior UX/UI Designer at Coveo since August 2026, working across design, marketing and product.</li>
+      <li>Over four years at Siemens Digital Industries Software, from design sprints with clients to building design systems.</li>
+      <li>MSc in User Experience Engineering with Distinction, and a First Class BA in Information &amp; Interface Design.</li>
+      <li>I design and I code.</li>
+    </Tldr>
+
     <!-- ── Experience ──────────────────────────────── -->
-    <section id="experience" class="cv-section reveal">
+    <section id="experience" class="cv-section">
       <h2 class="cv-section-title">Experience</h2>
 
       <div class="cv-entry">
         <div class="cv-entry-header">
+          <span class="cv-company">Coveo</span>
+          <span class="cv-period">August 2026 – Present</span>
+        </div>
+        <div class="cv-role">Senior UX/UI Designer</div>
+        <p class="cv-text">I help people understand the AI features on the Coveo platform, from conversational product discovery to AI search. I work from a marketing and product perspective, as well as a design one.</p>
+        <ul class="cv-list">
+          <li><b>Marketing:</b> Create marketing material and content about the AI features.</li>
+          <li><b>Videos:</b> Create videos that show how the features work.</li>
+          <li><b>Guides:</b> Write guides and Confluence posts.</li>
+          <li><b>Demo Apps:</b> Design and build demo apps, so people can see the features working.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-header">
           <span class="cv-company">Siemens Digital Industries Software</span>
-          <span class="cv-period">April 2022 — Present</span>
+          <span class="cv-period">April 2022 – August 2026</span>
         </div>
         <div class="cv-role">Senior UX/UI Designer</div>
         <ul class="cv-list">
-          <li><b>Design Sprints:</b> Lead sessions with clients to define project objectives, identify user frustrations and goals, and enhance user experience while aligning with business needs.</li>
-          <li><b>UI/UX Design:</b> Create and iterate on sketches, wireframes, and high-fidelity mockups, incorporating feedback from product owners and stakeholders.</li>
-          <li><b>Implementation:</b> Develop and implement design systems, style guides, and prototypes using Mendix Modeller, SCSS (web apps), and React Native (mobile apps).</li>
-          <li><b>Agile &amp; Scrum:</b> Work in Agile teams, ensuring iterative development and continuous client feedback to deliver minimum viable products at each stage.</li>
+          <li><b>Design Sprints:</b> Led sessions with clients to define project objectives, identify user frustrations and goals, and enhance user experience while aligning with business needs.</li>
+          <li><b>UI/UX Design:</b> Created and iterated on sketches, wireframes, and high-fidelity mockups, incorporating feedback from product owners and stakeholders.</li>
+          <li><b>Implementation:</b> Developed and implemented design systems, style guides, and prototypes using Mendix Modeller, SCSS (web apps), and React Native (mobile apps).</li>
+          <li><b>Agile &amp; Scrum:</b> Worked in Agile teams, ensuring iterative development and continuous client feedback to deliver minimum viable products at each stage.</li>
         </ul>
       </div>
 
@@ -75,7 +99,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="cv-entry">
         <div class="cv-entry-header">
           <span class="cv-company">Kitayah Music</span>
-          <span class="cv-period">February 2020 — January 2022</span>
+          <span class="cv-period">February 2020 – January 2022</span>
         </div>
         <div class="cv-role">Designer, Web Developer</div>
         <p class="cv-text">Designer, Digital Content Creator &amp; Website Developer for a London-based music production company.</p>
@@ -92,7 +116,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="cv-entry">
         <div class="cv-entry-header">
           <span class="cv-company">Freelance</span>
-          <span class="cv-period">August 2018 — March 2022</span>
+          <span class="cv-period">August 2018 – March 2022</span>
         </div>
         <div class="cv-role">UI/UX Designer, Web Developer</div>
         <p class="cv-text">Working with a range of clients to design and maintain their websites.</p>
@@ -134,7 +158,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </section>
 
     <!-- ── Education ───────────────────────────────── -->
-    <section id="education" class="cv-section reveal">
+    <section id="education" class="cv-section">
       <h2 class="cv-section-title">Education</h2>
 
       <div class="cv-entry">
@@ -166,13 +190,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </section>
 
     <!-- ── Projects ────────────────────────────────── -->
-    <section id="projects" class="cv-section reveal">
+    <section id="projects" class="cv-section">
       <h2 class="cv-section-title">Projects</h2>
 
       <div class="cv-entry">
         <div class="cv-entry-header">
           <span class="cv-company">WaterAid</span>
-          <span class="cv-period">November 2018 — January 2019</span>
+          <span class="cv-period">November 2018 – January 2019</span>
         </div>
         <div class="cv-role">Academic Project</div>
         <p class="cv-text">
@@ -200,7 +224,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="cv-entry">
         <div class="cv-entry-header">
           <span class="cv-company">Freelance (UNESCO / r0g_ / UN)</span>
-          <span class="cv-period">August 2018 — September 2018</span>
+          <span class="cv-period">August 2018 – September 2018</span>
         </div>
         <div class="cv-role">UI/UX Designer &amp; Web Developer</div>
         <p class="cv-text">Working in partnership with r0g_, UNESCO and the UN, I investigated how social media was being used during the Anglophone Crisis in Cameroon.</p>
@@ -214,7 +238,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </section>
 
     <!-- ── Short Courses ───────────────────────────── -->
-    <section id="courses" class="cv-section reveal">
+    <section id="courses" class="cv-section">
       <h2 class="cv-section-title">Short Courses</h2>
 
       <div class="cv-entry">
@@ -230,7 +254,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </section>
 
     <!-- ── Skills ──────────────────────────────────── -->
-    <section id="skills" class="cv-section reveal">
+    <section id="skills" class="cv-section">
       <h2 class="cv-section-title">Skills</h2>
 
       <div class="skills-grid">
@@ -285,24 +309,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <li>I studied French at school and hold a GCSE in the language</li>
       </ul>
 
-      <div class="back-to-top-wrap">
-        <a href="#top-of-cv" class="btn" aria-label="Back to top of resume">Back to top ↑</a>
-      </div>
     </section>
 
   </div>
 </BaseLayout>
 
 <style>
+/* Same sizes and spacing as the project pages (ProjectLayout.astro) */
 .cv {
+  max-width: 53.75rem;
   padding-top: calc(var(--nav-height) + var(--space-16));
   padding-bottom: var(--space-32);
 }
 
-.page-header {
-  margin-bottom: var(--space-10);
-}
-
+/* ── Header ─────────────────────────── */
 .page-title-placeholder {
   position: absolute;
   visibility: hidden;
@@ -310,25 +330,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 }
 
 .page-title-scramble {
-  font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+  font-size: clamp(min(var(--text-3xl), 10vw), 6vw, var(--text-5xl));
   font-weight: var(--weight-bold);
   line-height: 1;
   min-height: 1.2em;
 }
 
-/* ── Quick nav ──────────────────────── */
+.cv-subtitle {
+  max-width: 43.75rem;
+  margin-top: var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-light);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
 .cv-quicknav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  margin-top: var(--space-6);
   margin-bottom: var(--space-12);
-}
-
-html[data-theme='light'] .cv-quicknav .btn:hover {
-  color: #111111;
-  border-color: var(--color-border-hover);
-  background: var(--color-bg-surface);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 html[data-theme='light'] .cv-quicknav .btn.btn-accent:hover {
@@ -337,162 +359,141 @@ html[data-theme='light'] .cv-quicknav .btn.btn-accent:hover {
   border-color: var(--color-accent-hover);
 }
 
-/* ── Summary ────────────────────────── */
-.cv-summary {
-  max-width: 760px;
-  font-size: var(--text-base);
-  font-weight: var(--weight-light);
-  line-height: 1.8;
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-16);
-  padding-left: var(--space-5);
-  border-left: 3px solid var(--color-accent);
-}
-
 /* ── Sections ───────────────────────── */
 .cv-section {
-  max-width: 840px;
-  margin-bottom: var(--space-16);
+  margin-top: var(--space-16);
   scroll-margin-top: calc(var(--nav-height) + var(--space-8));
 }
 
 .cv-section-title {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
   margin-bottom: var(--space-8);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-}
-
-html[data-theme='light'] .cv-section-title {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
   color: var(--color-text);
 }
 
 .cv-subsection-title {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-4);
 }
 
 /* ── Entry ──────────────────────────── */
-.cv-entry {
-  margin-bottom: var(--space-10);
-  padding-bottom: var(--space-10);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.cv-entry:last-child {
-  border-bottom: none;
+.cv-entry + .cv-entry {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
 }
 
 .cv-entry-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  gap: var(--space-1) var(--space-6);
 }
 
 .cv-company {
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
+  line-height: 1.5;
   color: var(--color-text);
 }
 
 .cv-period {
-  font-size: var(--text-xs);
-  color: var(--color-text-subtle);
-  font-style: italic;
-  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .cv-role {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-4);
-}
-
-.cv-result {
-  font-size: var(--text-sm);
-  color: var(--color-accent);
-  font-weight: var(--weight-medium);
   margin-top: var(--space-1);
-}
-
-html[data-theme='light'] .cv-result {
+  font-size: var(--text-base);
+  line-height: 1.5;
   color: var(--color-text);
 }
 
-.cv-text {
-  font-size: var(--text-sm);
+.cv-result {
+  font-size: var(--text-base);
   font-weight: var(--weight-light);
+  line-height: 1.7;
   color: var(--color-text-muted);
-  line-height: 1.8;
-  margin-bottom: var(--space-4);
+}
+
+.cv-text {
+  font-size: var(--text-base);
+  font-weight: var(--weight-light);
+  line-height: 1.85;
+  color: var(--color-text-muted);
+}
+
+.cv-entry .cv-text,
+.cv-entry .cv-list {
+  margin-top: var(--space-4);
 }
 
 .cv-list {
-  list-style: disc;
-  padding-left: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  padding-left: var(--space-5);
+  list-style: disc;
 }
 
 .cv-list li {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--weight-light);
-  color: var(--color-text-muted);
   line-height: 1.7;
+  color: var(--color-text-muted);
 }
 
-/* ── Skills grid ────────────────────── */
+.cv-list b {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+/* ── Skills ─────────────────────────── */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
-  margin-bottom: var(--space-8);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
 .skills-list {
-  list-style: none;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
-  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  list-style: none;
 }
 
 .skills-list li {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  font-weight: var(--weight-light);
+  color: var(--color-text);
 }
 
-.back-to-top-wrap {
-  margin-top: var(--space-10);
-}
-
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .cv-entry-header {
     flex-direction: column;
   }
+}
+
+@media (max-width: 22em) {
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

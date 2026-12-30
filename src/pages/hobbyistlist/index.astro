@@ -1,22 +1,36 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Tldr from '../../components/Tldr.astro';
 ---
 
 <ProjectLayout
   title="Hobbyistlist | Fiz Islami"
   description="Hobbyistlist connects those pursuing a new hobby with experienced hobbyists who can guide them."
   projectTitle="Hobbyistlist"
+  projectSubtitle="Find someone to help you start a new hobby."
   ogImage="hobbyistlist-interface-overview.png"
 >
 
-  <div class="project-actions">
+  <Fragment slot="actions">
     <a href="https://xd.adobe.com/view/84e09d68-8ce9-4767-4bbc-519f5a2e869e-f2d1/" class="btn" target="_blank" rel="noopener noreferrer">XD Prototype</a>
-  </div>
+  </Fragment>
 
-  <h2 class="section-title">Scenario: You just started a new hobby. You only know a little about it but know you can find the information you need via a community on the internet.</h2>
+  <img src="/hobbyistlist/hobbyistlist-interface-overview.png" alt="Hobbyistlist Interface Overview" class="project-img" width="1575" height="1021" />
 
-  <img src="/hobbyistlist/hobbyistlist-interface-overview.png" alt="Hobbyistlist Interface Overview" class="project-img" />
+  <Tldr>
+    <li>Hobbyistlist connects you to someone who already knows the hobby you want to learn.</li>
+    <li>I designed it in two days, as a design challenge for an internship.</li>
+    <li>It takes four interactions to go from picking a hobby to learning about it.</li>
+    <li>The advice looks like a chat, with a checklist of what you need to begin.</li>
+    <li>Hobby tags show who is teaching you what.</li>
+  </Tldr>
 
+  <h2 class="section-title">The scenario</h2>
+  <p class="prose">
+    You just started a new hobby. You only know a little about it but know you can find the information you need via a community on the internet.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
   <p class="prose">
     This project focuses on my UI skills — layout, design, colour, typography — and UX: how users flow through the app. The project was quick, fast paced, a 2-day project I completed for an internship as a design challenge.
   </p>
@@ -24,8 +38,8 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     Hobbyistlist is a service that connects those who are pursuing a new hobby or would like additional information about their hobby but need help knowing where to go. Hobbyistlist connects the user to a 'hobbyist' who has the experience where they can communicate with one another.
   </p>
 
-  <h3 class="section-subtitle">Visual Identity</h3>
-  <img src="/hobbyistlist/hobbyistlist-interface-visual-identity.jpg" alt="Hobbyistlist Visual Identity" class="project-img" />
+  <h2 class="section-title">The branding</h2>
+  <img src="/hobbyistlist/hobbyistlist-interface-visual-identity.jpg" alt="Hobbyistlist Visual Identity" class="project-img" width="1920" height="812" loading="lazy" decoding="async" />
   <p class="prose">
     Thinking of the visual identity for the app, I immediately wanted it to portray feelings of fun and excitement, as this is what someone should feel when they are doing a hobby and possibly trying something new. I found this typeface, Satisfy, which looks similar to handwriting and incites the feelings of fun and excitement I was aiming to achieve through the typeface ligatures, so I incorporated this typeface in the logo. I selected Lato as the body font used for information the user would read within the interface.
   </p>
@@ -36,7 +50,8 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     I looked briefly into iconography to create a brand where icons would complement and connect with each other. For example, the tick, extra information and back icons incorporate circles with the icon in the centre. This is one way I have created a brand through the iconography used throughout the app.
   </p>
 
-  <img src="/hobbyistlist/hobbyistlist-interface-homepage.png" alt="Hobbyistlist Homepage" class="project-img project-img-sm" />
+  <h2 class="section-title">The home page</h2>
+  <img src="/hobbyistlist/hobbyistlist-interface-homepage.png" alt="Hobbyistlist Homepage" class="project-img project-img-sm" width="529" height="1064" loading="lazy" decoding="async" />
   <p class="prose">The app is divided into three sections:</p>
   <ul class="project-list">
     <li>The conversation interface between the person taking on the new hobby and the person offering advice on the hobby.</li>
@@ -50,31 +65,31 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
     This screen is the home page that appears when the app is initially loaded. The user is met with a trending list of the top 5 hobbies. There is an indicator for the number of people providing advice on a particular hobby allowing the user can see how popular their hobby is. However, if these hobbies do not entice the user, they can search for any through the search bar at the top.
   </p>
 
-  <h3 class="section-subtitle">Starting a New Hobby</h3>
-  <img src="/hobbyistlist/hobbyistlist-interface-photography.png" alt="Hobbyistlist Photography" class="project-img project-img-sm" />
+  <h2 class="section-title">Starting a new hobby</h2>
+  <img src="/hobbyistlist/hobbyistlist-interface-photography.png" alt="Hobbyistlist Photography" class="project-img project-img-sm" width="650" height="1313" loading="lazy" decoding="async" />
   <p class="prose">
     The user picks a hobby from the trending list, such as photography. They are shown a random 'hobbyist' — a person teaching the hobby — and a little introduction by them. The user then decides whether they wish to continue with that hobbyist.
   </p>
-  <img src="/hobbyistlist/hobbyistlist-interface-photography-2.png" alt="Hobbyistlist Photography Chat" class="project-img project-img-sm" />
+  <img src="/hobbyistlist/hobbyistlist-interface-photography-2.png" alt="Hobbyistlist Photography Chat" class="project-img project-img-sm" width="656" height="1305" loading="lazy" decoding="async" />
   <p class="prose">
     Here the user can look at the Hobbyist's portfolio, send them a message about the hobby, or start learning about it. At every stage of the process, the user can quickly access their messages and profile and return to the main app page by tapping on the logo at the top.
   </p>
   <p class="prose">It takes the user four interactions, from picking a hobby to learning about it.</p>
 
-  <h3 class="section-subtitle">Hobby Advice</h3>
-  <img src="/hobbyistlist/hobbyistlist-interface-advice-page.png" alt="Hobbyistlist Advice Screen" class="project-img project-img-sm" />
+  <h2 class="section-title">Hobby advice</h2>
+  <img src="/hobbyistlist/hobbyistlist-interface-advice-page.png" alt="Hobbyistlist Advice Screen" class="project-img project-img-sm" width="656" height="1313" loading="lazy" decoding="async" />
   <p class="prose">The user is shown advice for their chosen hobby written by the person teaching it.</p>
   <p class="prose">Interface elements follow a messaging style with an image of the person's face and a speech bubble.</p>
   <p class="prose">The user is shown a checklist with the essential items and knowledge required to begin learning the new hobby.</p>
   <p class="prose">
     As the system is built around teaching and informing, I have implemented extra information icons the user can tap on whenever they are uncertain, providing the user with additional information the teacher may be able to provide. In this case, Todd has included a little section on what a tripod is and a memory card.
   </p>
-  <img src="/hobbyistlist/hobbyistlist-interface-photography-3.png" alt="Hobbyistlist Photography 3" class="project-img" />
+  <img src="/hobbyistlist/hobbyistlist-interface-photography-3.png" alt="Hobbyistlist Photography 3" class="project-img" width="1920" height="1178" loading="lazy" decoding="async" />
 
-  <h3 class="section-subtitle">Hobby Connoisseur</h3>
+  <h2 class="section-title">Learning more than one hobby</h2>
   <div class="img-grid-2">
-    <img src="/hobbyistlist/hobbyistlist-interface-chat.png" alt="Hobbyistlist Chats" />
-    <img src="/hobbyistlist/hobbyistlist-interface-chat-2.png" alt="Hobbyistlist Chats 2" />
+    <img src="/hobbyistlist/hobbyistlist-interface-chat.png" alt="Hobbyistlist Chats" width="533" height="1063" loading="lazy" decoding="async" />
+    <img src="/hobbyistlist/hobbyistlist-interface-chat-2.png" alt="Hobbyistlist Chats 2" width="530" height="1056" loading="lazy" decoding="async" />
   </div>
   <p class="prose">
     There is no limit to the number of hobbies one can learn. Hobbyistlist considers this and provides a feature that allows users to communicate with multiple teachers so they can keep track of information easily.

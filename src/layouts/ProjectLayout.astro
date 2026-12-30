@@ -6,12 +6,13 @@ interface Props {
   description?: string;
   projectTitle: string;
   projectSubtitle?: string;
+  liveNote?: string; // a small label with a green dot, for apps that are really running
   ogImage?: string;
   ogImageAlt?: string;
   articleSection?: string;
 }
 
-const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, articleSection = 'Projects' } = Astro.props;
+const { title, description, projectTitle, projectSubtitle, liveNote, ogImage, ogImageAlt, articleSection = 'Projects' } = Astro.props;
 ---
 
 <BaseLayout
@@ -28,6 +29,8 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
       <a href="/" class="back-link">← Portfolio</a>
       <h1 class="project-title">{projectTitle}</h1>
       {projectSubtitle && <p class="project-subtitle">{projectSubtitle}</p>}
+      {liveNote && <p class="live-note"><span aria-hidden="true"></span>{liveNote}</p>}
+      {Astro.slots.has('actions') && <div class="project-actions project-actions--header"><slot name="actions" /></div>}
     </div>
 
     <!-- Content slot -->
@@ -70,7 +73,7 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
 }
 
 .project-title {
-  font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+  font-size: clamp(min(var(--text-3xl), 10vw), 6vw, var(--text-5xl));
   font-weight: var(--weight-bold);
   line-height: 1;
   margin-bottom: var(--space-4);
@@ -81,12 +84,44 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
   font-weight: var(--weight-light);
   color: var(--color-text-muted);
   line-height: 1.5;
-  max-width: 700px;
+  max-width: 43.75rem;
+}
+
+/* ── Live label ───────────────────────────── */
+.live-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.live-note span {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22a05a;
+  animation: live-pulse 2.4s ease-out infinite;
+}
+
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 160, 90, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 0.5rem rgba(34, 160, 90, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-note span { animation: none; }
 }
 
 /* ── Content body ─────────────────────────── */
 .project-body {
-  max-width: 860px;
+  max-width: 53.75rem;
 }
 
 /* ── Action buttons row ───────────────────── */
@@ -95,6 +130,12 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-bottom: var(--space-12);
+}
+
+/* Under the title, where the newer projects have their live label */
+.project-actions--header {
+  margin-top: var(--space-6);
+  margin-bottom: 0;
 }
 
 /* ── Section headings ─────────────────────── */
@@ -168,7 +209,7 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
 }
 
 :global(.project-img-sm) {
-  max-width: 480px;
+  max-width: 30rem;
 }
 
 :global(.project-img-bg) {
@@ -182,6 +223,43 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
 :global(.project-img-bg img) {
   width: 100%;
   border-radius: var(--radius-md);
+}
+
+/* ── Captions and quotes ──────────────────── */
+:global(.project-figure) {
+  margin: var(--space-6) 0;
+}
+
+:global(.project-figure > *) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+:global(.project-figure figcaption) {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+:global(.pull-quote) {
+  margin: var(--space-10) 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}
+
+:global(.pull-quote p) {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+:global(.pull-quote footer) {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 /* ── Image grids ──────────────────────────── */
@@ -266,11 +344,11 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
 
 :global(.arti-tile) {
   background: #ffffff;
-  width: 136px;
-  height: 160px;
-  border-radius: 28px;
+  width: 8.5rem;
+  height: 10rem;
+  border-radius: 1.75rem;
   border: 1px solid #E6E6E6;
-  padding: 12px;
+  padding: 0.75rem;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -290,12 +368,12 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
 }
 
 :global(.arti-tile--subject) { transform: rotate(-4.5deg) translateY(0); }
-:global(.arti-tile--action)  { transform: rotate(1.3deg) translateY(-30px); }
-:global(.arti-tile--object)  { transform: rotate(9.5deg) translateY(-40px); }
+:global(.arti-tile--action)  { transform: rotate(1.3deg) translateY(-1.875rem); }
+:global(.arti-tile--object)  { transform: rotate(9.5deg) translateY(-2.5rem); }
 
 :global(.arti-tile-img) {
   flex: 1;
-  border-radius: 16px;
+  border-radius: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -312,17 +390,60 @@ const { title, description, projectTitle, projectSubtitle, ogImage, ogImageAlt, 
 
 :global(.arti-tile-label) {
   color: #060606;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-align: center;
-  margin-top: 4px;
+  margin-top: 0.25rem;
   font-family: -apple-system, sans-serif;
 }
 
 /* ── Responsive ───────────────────────────── */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   :global(.img-grid-2),
   :global(.img-grid-3) {
     grid-template-columns: 1fr;
+  }
+
+  :global(.arti-demo) {
+    gap: min(var(--space-3), 4vw);
+    margin: var(--space-6) 0;
+  }
+
+  :global(.arti-tile) {
+    width: 28%;
+    min-width: 0;
+    height: auto;
+    padding: min(0.5rem, 2.5vw) min(0.5rem, 2.5vw) 0.625rem;
+    border-radius: 1.25rem;
+  }
+
+  :global(.arti-tile-img) {
+    flex: none;
+    aspect-ratio: 1;
+    border-radius: 0.8125rem;
+  }
+
+  :global(.arti-tile-label) {
+    font-size: min(0.9375rem, 5vw);
+  }
+}
+
+/* When large text leaves no room for two columns, each row of the table becomes a small block */
+@media (max-width: 18em) {
+  :global(.project-table),
+  :global(.project-table tbody),
+  :global(.project-table tr),
+  :global(.project-table td) {
+    display: block;
+  }
+
+  :global(.project-table thead) {
+    display: none;
+  }
+
+  :global(.project-table td:first-child) {
+    border-bottom: 0;
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
   }
 }
 </style>

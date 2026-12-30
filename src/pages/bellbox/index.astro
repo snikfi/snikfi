@@ -1,0 +1,131 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import Tldr from '../../components/Tldr.astro';
+import LiveScreen from '../../components/LiveScreen.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const visitor = 'Visitor’s phone';
+const resident = 'Resident’s phone';
+const wall = 'Base Station';
+const screens = [
+  { src: '/bellbox/screens/detail', group: visitor, name: 'Say what it’s for', alt: 'What have you got? Parcel, Food or I need a signature' },
+  { src: '/bellbox/screens/note', group: visitor, name: 'Add a message', alt: 'A message box while the doorbell is ringing' },
+  { src: '/bellbox/screens/noanswer', group: visitor, name: 'No answer', alt: 'No answer. Leave a message or ring the bell again' },
+  { src: '/bellbox/screens/quiet', group: visitor, name: 'Quiet time', alt: 'It’s quiet time. The doorbell doesn’t ring, but you can leave a message' },
+  { src: '/bellbox/screens/off', group: visitor, name: 'Doorbell off', alt: 'The doorbell is off. Please knock on the door instead' },
+  { src: '/bellbox/screens/wait', group: visitor, name: 'Just rung', alt: 'You’ve just rung. You can ring again in 18 seconds' },
+  { src: '/bellbox/screens/back', group: visitor, name: 'Chat still open', alt: 'The bell page with a button back to your chat' },
+  { src: '/bellbox/screens/ask', group: visitor, name: 'Before a video call', alt: 'The resident sees you before answering. Call with video or voice only' },
+  { src: '/bellbox/screens/ended', group: visitor, name: 'All done', alt: 'All done. You can close this page' },
+  { src: '/bellbox/screens/lockring', group: resident, name: 'Someone rings', alt: 'Phone notification, Someone is at your door', single: true },
+  { src: '/bellbox/screens/lockwho', group: resident, name: 'They say who', alt: 'Phone notification, Delivery at your door, I need a signature', single: true },
+  { src: '/bellbox/screens/lockcall', group: resident, name: 'They call', alt: 'Phone notification, Delivery is calling, tap to see them before you answer', single: true },
+  { src: '/bellbox/screens/voice', group: resident, name: 'Voice call', alt: 'A delivery calling without video, with ready replies and buttons to decline or answer', single: true },
+  { src: '/bellbox/screens/log', group: resident, name: 'Visitors and settings', alt: 'Settings for the doorbell, calls and quiet hours, above a list of recent visitors' },
+  { src: '/bellbox/screens/sign', group: resident, name: 'Print the sign', alt: 'Sign for your door, with a light or dark look and buttons to copy the link or print' },
+  { src: '/bellbox/screens/print', group: resident, name: 'The printed sign', alt: 'The A6 sign, Scan to ring doorbell, with a large QR code', width: 840, height: 1190 },
+  { src: '/bellbox/screens/wall-ring', group: wall, name: 'Someone rings', alt: 'Base Station’s home page with a card in the corner, Delivery at your door, Dismiss or Reply', width: 1440, height: 1001 },
+  { src: '/bellbox/screens/wall-call', group: wall, name: 'On a call', alt: 'A video call with the visitor filling the page, with Mute and End', width: 1440, height: 1001 },
+  { src: '/bellbox/screens/wall-again', group: wall, name: 'They ring again', alt: 'The conversation with an amber bar that says Delivery rang again', width: 1440, height: 1001 },
+  { src: '/bellbox/screens/wall-previous', group: wall, name: 'Previous chats', alt: 'A list of earlier visitors down the side', width: 1440, height: 1001 },
+  { src: '/bellbox/screens/wall-settings', group: wall, name: 'Settings', alt: 'Switches for the doorbell, calls and quiet hours', width: 1440, height: 1001 },
+];
+---
+
+<ProjectLayout
+  title="Bellbox | Fiz Islami"
+  description="A doorbell made from a sign and a QR code. Visitors ring and chat from their own phone."
+  projectTitle="Bellbox"
+  projectSubtitle="A doorbell with no hardware. Visitors scan a sign and ring from their own phone."
+  liveNote="Real app, in use today"
+  ogImage="/bellbox/bellbox-thumbnail-dark.webp"
+  ogImageAlt="Bellbox, a doorbell made from a sign and a QR code. Visitors ring and chat from their own phone."
+>
+  <ThemeImage src="/bellbox/base-station" alt="Bellbox inside Base Station, the smart home menu down the side, a conversation with a delivery, and four ready replies" width={1720} height={1195} class="project-img" />
+
+  <Tldr>
+    <li>Bellbox is a doorbell made from a printed sign and a QR code.</li>
+    <li>There’s no wiring, no drilling and no camera watching the hallway.</li>
+    <li>Visitors ring, message or call from their phone’s browser.</li>
+    <li>Residents answer from their phone, their computer or a tablet on the wall.</li>
+    <li>Bellbox is a real app, in use today, with video and voice calls through its own Cloudflare relay.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    Front doors inside shared buildings often don’t have a bell. You could buy a video doorbell, but that can mean a camera that’s always on, pointing at a hallway other people walk through. Would you be happy if your neighbour put one up?
+  </p>
+  <p class="prose">
+    It’s difficult for renters too, as drilling holes or adding wires often needs the landlord’s permission. All a visitor really needs is a way to say they’re there.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    I designed a doorbell that needs no hardware, only a printed sign with a QR code. The visitor scans it and gets a page with one big bell to press. They can say who they are, send a message or call. The resident replies from their phone, their computer or Base Station, the smart home dashboard on the wall.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src="/bellbox/phone-bell" alt="Visitor’s page with one large bell button labelled Press to ring" width={780} height={1688} />
+    <ThemeImage src="/bellbox/phone-who" alt="Who’s there? Delivery, Driver, Neighbour or Someone else" width={780} height={1688} />
+    <ThemeImage src="/bellbox/phone-chat" alt="The visitor’s conversation with the resident" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">For the visitor</h2>
+  <p class="prose">
+    With a normal bell you never know if anyone heard it. I wanted the visitor to always know what’s going on, so the page shows that it’s ringing and when a message has been delivered. If nobody answers, it tells them what to do.
+  </p>
+  <p class="prose">
+    It takes one press to ring the bell. The visitor says who they are after that, whilst they wait. The camera only comes on if they choose to make a video call.
+  </p>
+
+  <h2 class="section-title">For the resident</h2>
+  <p class="prose">
+    I didn’t want the resident to ever feel pressured. “Read” only shows once they reply, and a declined call looks the same as a missed one. On a video call they see the visitor first, and they can’t be seen or heard until they answer.
+  </p>
+  <p class="prose">
+    I also added ready replies, so the common ones take one tap. For example, a delivery gets replies that fit a delivery, like “Leave it by the door, please”. At night the bell makes no sound, but visitors can still leave a message.
+  </p>
+
+  <h2 class="section-title">Answering from the wall</h2>
+  <p class="prose">
+    Bellbox is part of Base Station too. When someone calls from the door, a card opens on top of the home page and the resident sees the visitor live before they pick up. They can answer with video, answer with voice only or decline.
+  </p>
+  <ThemeImage src="/bellbox/base-station-call" alt="Base Station’s home page with a card in the top right corner. Delivery is calling, with a live picture and buttons for Decline, Voice and Video" width={1720} height={1195} class="project-img" />
+
+  <h2 class="section-title">Real calls from a browser</h2>
+  <p class="prose">
+    Visitors can make a video or voice call straight from the page, without installing an app or sharing a phone number.
+  </p>
+  <p class="prose">
+    Privacy was important to me here. Every call goes through Bellbox’s own Cloudflare relay, so neither phone learns the other’s internet address. Each call gets a temporary pass that ends when the call does, and nothing is recorded.
+  </p>
+
+  <h2 class="section-title">When the code is old</h2>
+  <p class="prose">
+    What happens if someone scans an old sign? The page says the code has changed and asks them to knock. I added a moving knocker, so it’s clear before you’ve read a word.
+  </p>
+  <LiveScreen src="/bellbox/old-code.html" title="Bellbox’s page for an old code, a door with a moving knocker and the words This code doesn’t work any more" />
+
+  <h2 class="section-title">Responsive design</h2>
+  <p class="prose">
+    You can’t control what phone someone has at your door, so Bellbox has to be responsive on all of them. I sized everything in rem instead of fixed pixels, which means text, buttons and spacing grow with the visitor’s own text size. It’s been tested on very small phones, on phones held sideways and with text at double size.
+  </p>
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    A doorbell has to make sense to a stranger within a few seconds. This is why visitors ring first and explain after, so nobody gets stuck filling in a form at the door. The resident’s side needed the same care. I made a declined call look just like a missed one, because it’s easier to say no politely that way.
+  </p>
+  <p class="prose">
+    Bellbox was a prototype before it became a working doorbell. I did the research, designed both sides and built the front end and back end with the help of AI. It’s made with Python, HTML, CSS and JavaScript, and the calls go through a Cloudflare relay I set up myself.
+  </p>
+  <p class="prose">
+    It now has its own web address and runs on a Home Assistant box at home. It’s been tested on real phones and on the iPad on the wall, and it meets a real need.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    Visitors don’t always get an answer, and sometimes the doorbell is off or it’s quiet time. Here’s what they see when that happens, along with the resident’s notifications and the Base Station on the wall. I’ve also included the printed sign that goes by the door. Tap a screen for a closer look.
+  </p>
+  <ScreenGallery label="More Bellbox screens" groups={[visitor, resident, wall]} screens={screens} />
+
+</ProjectLayout>

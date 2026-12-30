@@ -1,0 +1,15 @@
+---
+// A screenshot in both looks. Shows <src>-dark.webp or <src>-light.webp to match the site's light/dark switch.
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+}
+
+const { src, alt, width, height, class: className } = Astro.props;
+---
+
+<img src={`${src}-dark.webp`} alt={alt} width={width} height={height} class:list={[className, 'theme-img-dark']} loading="lazy" decoding="async" />
+<img src={`${src}-light.webp`} alt={alt} width={width} height={height} class:list={[className, 'theme-img-light']} loading="lazy" decoding="async" />
