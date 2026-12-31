@@ -13,7 +13,7 @@ interface Project {
   imageLight?: string;
   summary: string;
   external?: boolean;
-  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan' | 'eye';
+  motion?: 'tour' | 'bell' | 'call' | 'rate' | 'scan' | 'eye' | 'pour';
   hidden?: boolean;
 }
 
@@ -93,6 +93,17 @@ const projects: Project[] = [
     imageLight: '/defa/defa-thumbnail-light.webp',
     summary: 'A bowel tracker that doesn’t feel clinical or awkward',
     motion: 'rate',
+  },
+  {
+    id: 'beckys-bar',
+    title: 'becky’s bar',
+    href: '/beckys-bar/',
+    categories: ['UI', 'UX', 'Smart Home', 'Animation', 'Front-end Dev'],
+    filters: ['ui', 'ux'],
+    image: '/beckys-bar/beckys-bar-thumbnail-dark.webp',
+    imageLight: '/beckys-bar/beckys-bar-thumbnail-light.webp',
+    summary: 'Cocktail recipes, with a menu guests can order from',
+    motion: 'pour',
   },
   {
     id: 'aac',

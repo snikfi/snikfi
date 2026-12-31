@@ -1,0 +1,123 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ThemeImage from '../../components/ThemeImage.astro';
+import Tldr from '../../components/Tldr.astro';
+import ScreenGallery from '../../components/ScreenGallery.astro';
+
+const B = '/beckys-bar';
+const S = `${B}/screens`;
+const groups = ['Making drinks', 'Taking orders'];
+const screens = [
+  { src: `${S}/phone-list`, group: groups[0], name: 'Recipes', alt: 'A list of cocktails and mocktails on a phone' },
+  { src: `${S}/phone-recipe`, group: groups[0], name: 'One recipe', alt: 'A French Martini with the measures for two drinks' },
+  { src: `${S}/phone-making`, group: groups[0], name: 'One step', alt: 'Step one of a French Martini, with three measures and a Next button' },
+  { src: `${S}/phone-shake`, group: groups[0], name: 'Shake timer', alt: 'A countdown at 14 seconds that says to keep going' },
+  { src: `${S}/phone-add`, group: groups[0], name: 'Add a recipe', alt: 'A form for a new drink with ingredients and steps' },
+  { src: `${S}/phone-orders`, group: groups[1], name: 'Orders', alt: 'Two new orders on a phone, each with an Accept button' },
+  { src: `${S}/phone-lastfor`, group: groups[1], name: 'Ready for Priya', alt: 'The last step of an Espresso Martini, with a button that says It’s ready for Priya' },
+  { src: `${S}/phone-out`, group: groups[1], name: 'Out of stock', alt: 'An Alcohol-free Daiquiri with its In stock switch turned off' },
+  { src: `${S}/guest-bar`, group: groups[1], name: 'Back on the menu', alt: 'The guest menu, with an order that’s ready in a bar at the bottom' },
+];
+---
+
+<ProjectLayout
+  title="becky’s bar | Fiz Islami"
+  description="Cocktail recipes one step at a time, with a menu guests can order from on their own phone."
+  projectTitle="becky’s bar"
+  projectSubtitle="Cocktail recipes, with a menu guests can order from."
+  liveNote="Real app, in use today"
+  ogImage="/beckys-bar/beckys-bar-thumbnail-dark.webp"
+  ogImageAlt="becky’s bar, a cocktail recipe app with a menu guests can order from."
+>
+  <ThemeImage src={`${B}/tablet-list`} alt="becky’s bar on a tablet, with cocktails and mocktails and one marked out of stock" width={1720} height={1195} class="project-img" />
+
+  <Tldr>
+    <li>becky’s bar shows a cocktail recipe one step at a time.</li>
+    <li>Guests scan a QR code and order from their own phone.</li>
+    <li>They can watch their drink being made whilst they wait.</li>
+    <li>Orders pop up on the tablet, wherever you are in the app.</li>
+    <li>becky’s bar is part of Base Station, in use today.</li>
+  </Tldr>
+
+  <h2 class="section-title">The problem</h2>
+  <p class="prose">
+    Have you ever tried to follow a cocktail recipe with wet hands? You’re scrolling past someone’s life story to find the measures, then doing the maths because you’re making four. Meanwhile, somebody else has just asked what they can have.
+  </p>
+
+  <h2 class="section-title">The idea</h2>
+  <p class="prose">
+    It started as a page of recipes on the tablet at home. I wanted it to feel like someone was reading the recipe out to you, one step at a time. Once that worked, I gave guests a menu of their own, so they could pick a drink without coming to find you.
+  </p>
+
+  <h2 class="section-title">Making a drink</h2>
+  <p class="prose">
+    Choose how many drinks you’re making and it works out the measures. Each step fills the screen with a wide Next button, because your hands are often wet or full by then. If a step says to shake for 15 seconds, the timer is already there.
+  </p>
+  <p class="prose">
+    I drew the glass so that each layer matches the real amount. For example, in a French Martini you can see that there’s far more vodka than Chambord before you’ve read a single number.
+  </p>
+  <ThemeImage src={`${B}/tablet-making`} alt="Step one of a French Martini, with a layered glass, three measures and a large Next button" width={1720} height={1195} class="project-img" />
+
+  <h2 class="section-title">A menu for guests</h2>
+  <p class="prose">
+    Guests scan a QR code and the menu opens in their browser. There’s nothing to install and no account to make. They pick a drink, type their name and place the order.
+  </p>
+  <p class="prose">
+    If you run out of something, you switch that drink to out of stock and the menu changes within seconds. The Order buttons only show whilst you’re taking orders. That switches itself off at 1 am, in case you forget.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src={`${B}/guest-menu`} alt="The drinks menu on a guest’s phone, sorted into Margaritas and Martinis" width={780} height={1688} />
+    <ThemeImage src={`${B}/guest-order`} alt="Ordering a French Martini, with the name Sam filled in" width={780} height={1688} />
+    <ThemeImage src={`${B}/guest-sent`} alt="Order sent, Sam, with a line that goes from sent to accepted to ready" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">Waiting for your drink</h2>
+  <p class="prose">
+    Waiting is a bit boring, so I made it part of the fun. Once your order is accepted, you see your own drink being made. The glass fills up, the shaker shakes and each ingredient is poured in its real colour. When it’s ready, the drink pops up with a burst of confetti.
+  </p>
+  <p class="prose">
+    It was important that nothing jumped around whilst this was happening. The drink, the words and the buttons keep their places from one step to the next. If someone has asked their phone for less movement, they get still pictures instead.
+  </p>
+  <div class="img-grid-3">
+    <ThemeImage src={`${B}/guest-shaken`} alt="A cocktail shaker with ice flying around it, and the words Becky’s making your drink" width={780} height={1688} />
+    <ThemeImage src={`${B}/guest-poured`} alt="Pineapple juice being poured into the glass on top of the vodka" width={780} height={1688} />
+    <ThemeImage src={`${B}/guest-ready`} alt="Your drink is ready, a pink French Martini with rays of light and confetti" width={780} height={1688} />
+  </div>
+
+  <h2 class="section-title">Behind the bar</h2>
+  <p class="prose">
+    A new order pops up in the corner of the tablet, whatever page you’re on, and your phone gets a message. You can accept it there and then, or say that you can’t make it.
+  </p>
+  <ThemeImage src={`${B}/tablet-pop`} alt="Base Station’s home page with a new order from Sam in the corner" width={1720} height={1195} class="project-img" />
+  <p class="prose">
+    The orders page shows what’s new, what you’re making and what’s ready to serve. Open the steps from an order and the last button says who the drink is for, which means you don’t have to remember.
+  </p>
+  <ThemeImage src={`${B}/tablet-orders`} alt="The orders page, with two new orders, one being made and one ready to serve" width={1720} height={1195} class="project-img" />
+
+  <h2 class="section-title">The QR code</h2>
+  <p class="prose">
+    I designed a small card to leave out for guests, in light and dark. You can show it on the tablet or print it from a computer, with one or four on a sheet of A4.
+  </p>
+  <ThemeImage src={`${B}/tablet-card`} alt="A card with the becky’s bar logo, a pink cocktail and an example QR code" width={1720} height={1195} class="project-img" />
+
+  <h2 class="section-title">From idea to real app</h2>
+  <p class="prose">
+    Trying it on a real phone changed a few things. An iPhone kept correcting a short name into a different word, so I turned that off for the name box. Phones also have their own text size setting, and I made the menu follow it.
+  </p>
+  <p class="prose">
+    I noticed that a guest’s phone could say a drink was ready whilst nothing on the tablet showed it was still waiting. I added a Served button, and now an order stays on the list until someone has handed the drink over.
+  </p>
+  <p class="prose">
+    Anyone with the link can open the menu, therefore I kept it separate from the rest of the home. The page can show the drinks and send an order, and that’s all.
+  </p>
+  <p class="prose">
+    I designed becky’s bar and built the front end and back end with the help of AI, using JavaScript, CSS and Python. The recipes and orders are kept on Home Assistant, and the bar is a page inside <a href="/base-station/" class="gradient-link">Base Station</a>.
+  </p>
+
+  <h2 class="section-title">More screens</h2>
+  <p class="prose">
+    Everything on the tablet works on a phone too, for when the drinks are being made in another room. The first set follows a recipe and the second follows an order. Tap a screen to see it larger.
+  </p>
+  <ScreenGallery label="More becky’s bar screens" groups={groups} screens={screens} />
+
+</ProjectLayout>

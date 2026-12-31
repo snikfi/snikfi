@@ -1,0 +1,78 @@
+---
+// The glass filling up on becky's bar's square, the same film a guest sees whilst their drink is made.
+// The cover hides the still glass in the picture. Measurements are in the picture's own 1080 x 1080 pixels.
+---
+
+<svg class="pour" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs><clipPath id="pour-screen"><rect x="120" y="267" width="410" height="373" /></clipPath></defs>
+  <g clip-path="url(#pour-screen)">
+  <rect class="pour__cover" x="120" y="267" width="410" height="373" />
+  <g transform="translate(156.8 308.7) scale(1.1213)">
+    <g transform="translate(35 42) scale(1.15)">
+    <defs><clipPath id="pour-glass">
+    <path d="M25 32 100 128 175 32Z" /></clipPath></defs>
+    <radialGradient id="pour-glow">
+    <stop offset="0.3" stop-color="#d9748a" stop-opacity="0.98" />
+    <stop offset="0.47" stop-color="#d9748a" stop-opacity="0.86" />
+    <stop offset="0.625" stop-color="#d9748a" stop-opacity="0.5" />
+    <stop offset="0.78" stop-color="#d9748a" stop-opacity="0.14" />
+    <stop offset="0.94" stop-color="#d9748a" stop-opacity="0.02" />
+    <stop offset="1" stop-color="#d9748a" stop-opacity="0" /></radialGradient>
+    <ellipse class="pour__glow" cx="100" cy="86" rx="147.2" ry="128.0" fill="url(#pour-glow)" opacity="0.24" />
+    <g clip-path="url(#pour-glass)">
+    <g class="pour__rise">
+    <path class="pour__wave2" d="M-120 50q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0V150H-120Z" fill="#f6cfd6" />
+    <path class="pour__wave" d="M-120 50q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0q15 -6 30 0t30 0V150H-120Z" transform="translate(0 4)" fill="#d9748a" /></g>
+    <circle class="pour__bub" style="animation-delay:0s" cx="94" cy="112" r="2.5" fill="#fff" opacity="0" />
+    <circle class="pour__bub" style="animation-delay:0.7s" cx="106" cy="112" r="3" fill="#fff" opacity="0" />
+    <circle class="pour__bub" style="animation-delay:1.3s" cx="86" cy="112" r="2" fill="#fff" opacity="0" />
+    <circle class="pour__bub" style="animation-delay:1.9s" cx="112" cy="112" r="2" fill="#fff" opacity="0" /></g>
+    <path d="M58 60 92 104" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" />
+    <path d="M20 32 100 132 180 32M100 132V212M62 214h76" fill="none" stroke="var(--pour-glass)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="100" cy="32" rx="80" ry="6" fill="none" stroke="var(--pour-glass)" stroke-width="3" />
+    <g class="pour__pine">
+    <g>
+    <path d="M160 14c-3-8-1-12 3-15 1 5 3 8 4 12 2-5 6-8 11-9-1 6-4 10-8 14z" fill="#5fa35a" />
+    <path d="M146 44 158 13a3 3 0 0 1 4-2l22 9a3 3 0 0 1 1 5L150 48a3 3 0 0 1-4-4z" fill="#f6c93f" />
+    <path d="M157 18l24 9M153 28l17 7M164 13l-9 26M174 17l-13 20" stroke="#d99a22" stroke-width="2" stroke-linecap="round" /></g></g>
+    <path class="pour__sp" style="animation-delay:0s" transform-origin="18 8" d="M18 -1q1.5 7.5 9 9q-7.5 1.5-9 9q-1.5-7.5-9-9q7.5-1.5 9-9z" fill="#ffd27a" opacity="0" />
+    <path class="pour__sp" style="animation-delay:0.25s" transform-origin="188 70" d="M188 61q1.5 7.5 9 9q-7.5 1.5-9 9q-1.5-7.5-9-9q7.5-1.5 9-9z" fill="#ffd27a" opacity="0" />
+    <path class="pour__sp" style="animation-delay:0.5s" transform-origin="44 -10" d="M44 -19q1.5 7.5 9 9q-7.5 1.5-9 9q-1.5-7.5-9-9q7.5-1.5 9-9z" fill="#ffd27a" opacity="0" /></g>
+  </g>
+  </g>
+</svg>
+
+<style>
+.pour {
+  --pour-glass: #aeb4bc;
+  --pour-cover: #0e1012;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:global(html[data-theme='light']) .pour { --pour-glass: #8d877c; --pour-cover: #f3f1ec; }
+.pour__cover { fill: var(--pour-cover); }
+
+.pour__rise { animation: pour-rise 7s cubic-bezier(.4, 0, .4, 1) infinite both; }
+.pour__wave2 { animation: pour-wave 2.6s linear infinite; }
+.pour__wave { animation: pour-waveb 2s linear infinite; }
+.pour__bub { animation: pour-bub 2.4s linear infinite; }
+.pour__pine { animation: pour-pine 7s linear infinite both; }
+.pour__sp { animation: pour-sp 7s linear infinite both; }
+.pour__glow { animation: pour-glow 7s linear infinite both; }
+
+@keyframes pour-rise { 0% { transform: translateY(86px) } 62% { transform: translateY(0) } 94% { transform: translateY(0); opacity: 1 } 98% { transform: translateY(0); opacity: 0 } 100% { transform: translateY(86px); opacity: 0 } }
+@keyframes pour-wave { 0% { transform: translateX(0) } 100% { transform: translateX(60px) } }
+@keyframes pour-waveb { 0% { transform: translate(60px,4px) } 100% { transform: translate(0,4px) } }
+@keyframes pour-bub { 0% { transform: translateY(0); opacity: 0 } 25% { opacity: .7 } 80% { opacity: .5 } 100% { transform: translateY(-50px); opacity: 0 } }
+@keyframes pour-pine { 0% { transform: translateY(-70px); opacity: 0 } 62% { transform: translateY(-70px); opacity: 0 } 66% { transform: translateY(4px); opacity: 1 } 68% { transform: translateY(-5px) } 70% { transform: none; opacity: 1 } 94% { transform: none; opacity: 1 } 98% { transform: none; opacity: 0 } 100% { transform: translateY(-70px); opacity: 0 } }
+@keyframes pour-sp { 0% { transform: scale(0); opacity: 0 } 70% { transform: scale(0); opacity: 0 } 75% { transform: scale(1.2); opacity: 1 } 82% { transform: scale(0); opacity: 0 } 100% { transform: scale(0); opacity: 0 } }
+@keyframes pour-glow { 0% { opacity: 0 } 5% { opacity: 0 } 55% { opacity: .26 } 94% { opacity: .26 } 98% { opacity: 0 } 100% { opacity: 0 } }
+
+/* The picture underneath already shows a full glass, so it can stay still. */
+@media (prefers-reduced-motion: reduce) {
+  .pour { display: none; }
+}
+</style>
